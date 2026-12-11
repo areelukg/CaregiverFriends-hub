@@ -1,89 +1,56 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elder CGF - SOS Emergency Medical Guide</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Sarabun', -apple-system, sans-serif; text-align: center; padding: 15px; background: #f8fafc; color: #1e293b; line-height: 1.5; margin: 0; }
-        .top-bar { max-width: 600px; margin: 0 auto 15px; display: flex; justify-content: space-between; align-items: center; }
-        .btn-home { background: #1F4E79; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
-        .critical-area { max-width: 600px; margin: 0 auto 20px; border: 2px solid #9E2A2B; border-radius: 16px; padding: 20px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .btn-confirm-step { border-radius: 50px; display: block; font-weight: bold; text-decoration: none; margin-bottom: 12px; padding: 16px; font-size: 1.2rem; cursor: pointer; border: none; }
-        .btn-call-first { background: #9E2A2B; color: #fff; box-shadow: 0 4px 10px rgba(158,42,43,0.3); }
-        .btn-map { background: #1F4E79; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; display: inline-block; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
-        .script-box { text-align: left; background: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 0.88rem; margin: 15px 0; border-left: 4px solid #1F4E79; }
-        .modal-call { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
-        .modal-call.show { display: flex; }
-        .modal-content { background: #fff; max-width: 450px; width: 100%; border-radius: 12px; padding: 20px; text-align: center; border-top: 5px solid #9E2A2B; }
-        .btn-real-call { background: #dc2626; color: #fff; padding: 14px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; text-decoration: none; display: block; margin: 15px 0 10px; }
-        .btn-cancel { background: #e2e8f0; color: #475569; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; border: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOS Medical Guide — Elder CGF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sarabun', -apple-system, sans-serif; text-align: center; padding: 16px; background: #f8fafc; color: #1e293b; line-height: 1.5; margin: 0; }
+    .critical-area { border: 2px solid #dc2626; border-radius: 16px; padding: 20px; margin-bottom: 20px; background: #fff; box-shadow: 0 4px 6px -1px rgba(220,38,38,0.1); }
+    .btn-call { border-radius: 50px; display: block; font-weight: bold; text-decoration: none; margin-bottom: 12px; padding: 16px; font-size: 1.25rem; background: #dc2626; color: #fff; cursor: pointer; border: none; width: 100%; box-shadow: 0 4px 10px rgba(220,38,38,0.25); }
+    .btn-call:hover { background: #b91c1c; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 16px; max-width: 500px; width: 100%; padding: 20px; text-align: left; max-height: 90vh; overflow-y: auto; }
+    .btn-confirm-call { display: block; width: 100%; background: #dc2626; color: #fff; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 16px; text-align: center; text-decoration: none; margin-top: 12px; }
+    .btn-cancel { display: block; width: 100%; background: #f1f5f9; color: #475569; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; text-align: center; border: none; cursor: pointer; margin-top: 8px; }
+  </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <a href="index.html" class="btn-home">🏠 กลับหน้าหลัก SOS Hub</a>
-        <span style="font-size: 0.85rem; color: #64748b; font-weight: bold;">Elder CGF Emergency Guide</span>
+  <div class="critical-area">
+    <div style="color: #dc2626; font-size: 1.4rem; font-weight: bold;">🚨 สัญญาณวิกฤตฉุกเฉิน (EMERGENCY)</div>
+    <p style="font-size: 0.95rem; margin: 10px 0 16px;">หมดสติ • อาหารติดคอสำลักรุนแรง • ปากเบี้ยวแขนขาอ่อนแรง • หอบเหนื่อยรุนแรง</p>
+    <button type="button" class="btn-call" onclick="openConfirmModal()">📞 โทร 1669 กู้ชีพฉุกเฉิน (EMS)</button>
+    <a href="https://www.google.com/maps/search/hospital+emergency+24+hours+near+me" target="_blank" rel="noopener" style="color: #0284c7; text-decoration: underline; font-size: 0.95rem; font-weight: 600; display: inline-block; margin-top: 8px;">🏥 ค้นหาโรงพยาบาลฉุกเฉิน 24 ชม. ใกล้ฉัน (Google Maps)</a>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <h3 style="color: #dc2626; margin-top: 0;">⚠️ ยืนยันการโทรออก 1669 (EMS Call)</h3>
+      <p style="font-size: 14px; color: #475569;">เพื่อป้องกันการโทรติดโดยไม่ได้ตั้งใจ กรุณาตรวจสอบว่ามีอาการวิกฤตจริง และเตรียมข้อมูลแจ้งเจ้าหน้าที่ดังนี้ค่ะ:</p>
+      <div style="background: #fef2f2; padding: 12px; border-radius: 8px; font-size: 13.5px; border-left: 4px solid #dc2626; margin-bottom: 12px;">
+        <strong>สิ่งที่ต้องแจ้ง 1669:</strong>
+        <br>1. อาการสำคัญของผู้สูงอายุ (เช่น ซึมลง แขนขาอ่อนแรง หายใจไม่ออก)
+        <br>2. โรคประจำตัวและยาสำคัญ (เช่น ทานยาวาร์ฟาริน ยาหัวใจ)
+        <br>3. สถานที่เกิดเหตุและเบอร์โทรติดต่อกลับ
+      </div>
+      <a href="tel:1669" class="btn-confirm-call">🚨 ยืนยันโทรออก 1669 ทันที</a>
+      <button type="button" class="btn-cancel" onclick="closeConfirmModal()">✕ ยกเลิก / ปิดหน้าต่างนี้</button>
     </div>
+  </div>
 
-    <div class="critical-area">
-        <b style="color:#9E2A2B; font-size:1.3rem;">🚨 ปฏิบัติการฉุกเฉิน 1669 (EMERGENCY 1669)</b>
-        <p style="font-size:0.9rem; margin:10px 0; color: #475569;">
-            หมดสติ | สำลักอาหารติดคออุดตัน | หายใจไม่ออกหอบเหนื่อยรุนแรง | ปากเบี้ยว แขนขาอ่อนแรง (FAST)<br>
-            <em style="font-size: 0.82rem;">Unconscious | Severe Choking | Dyspnea | Slurred Speech / Stroke</em>
-        </p>
+  <footer style="margin-top: 30px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+    <p>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> • ผู้ก่อตั้ง <strong>Elder CGF (เพื่อนดูแลผู้สูงวัย)</strong><br>ให้บริการฟรีเพื่อสาธารณประโยชน์ (All Rights Reserved)</p>
+  </footer>
 
-        <!-- Step 1: Open Confirmation Modal (Prevents Accidental Tap) -->
-        <button type="button" class="btn-confirm-step btn-call-first" onclick="showCallConfirm()" style="width: 100%;">
-            ☎️ แตะเพื่อเตรียมโทร 1669 (Tap to Review & Call)
-        </button>
-
-        <a href="https://www.google.com/maps/search/hospital+emergency/" target="_blank" rel="noopener" class="btn-map">
-            📍 ค้นหาห้องฉุกเฉิน รพ. ใกล้ฉันที่สุด (Nearest ER Maps)
-        </a>
-
-        <div class="script-box">
-            <strong>📱 สคริปต์พูด 3 ภาษาสำหรับแจ้งกู้ชีพ / ยื่นให้คนข้างเคียง:</strong>
-            <p style="margin: 6px 0;"><strong>• TH:</strong> "มีผู้สูงอายุมีอาการฉุกเฉิน [ระบุอาการ] และรับประทานยาละลายลิ่มเลือดวาร์ฟาริน (Warfarin) อยู่ด้วยค่ะ/ครับ"</p>
-            <p style="margin: 6px 0;"><strong>• EN:</strong> "Emergency! Senior patient is taking Warfarin (blood thinner) and currently experiencing [symptoms]. Please send assistance."</p>
-            <p style="margin: 6px 0;"><strong>• ZH:</strong> “紧急求助！长者正在服用华法林 (Warfarin 抗凝药)，出现急症，请立即派遣救护车。”</p>
-        </div>
-    </div>
-
-    <!-- Modal: Confirmation Step (Fail-safe) -->
-    <div class="modal-call" id="callModal" role="dialog">
-        <div class="modal-content">
-            <h3 style="color: #9E2A2B; margin-top: 0;">⚠️ ยืนยันการโทรออก 1669</h3>
-            <p style="font-size: 0.95rem; color: #334155; margin-bottom: 5px;">
-                สายด่วนสถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)
-            </p>
-            <p style="font-size: 0.85rem; color: #64748b;">
-                กรุณาเตรียม <strong>"สมุดประจำตัวผู้ป่วยวาร์ฟาริน"</strong> หรือซองยาประจำตัวให้พร้อม
-            </p>
-            <a href="tel:1669" class="btn-real-call">
-                📞 กดยืนยันโทรออก 1669 ตอนนี้
-            </a>
-            <button type="button" class="btn-cancel" onclick="hideCallConfirm()">
-                ✕ ยกเลิก / ปิดหน้าต่าง (Cancel)
-            </button>
-        </div>
-    </div>
-
-    <footer style="background: #1F4E79; color: #FFFFFF; padding: 18px 15px; margin-top: 30px; border-top: 4px solid #C65911; font-family: 'Sarabun', sans-serif; font-size: 12.5px; border-radius: 8px;">
-        <div style="max-width: 600px; margin: 0 auto; line-height: 1.6;">
-            <strong>Elder CGF CaregiverFriends (เพื่อนดูแลผู้สูงวัย)</strong><br>
-            <span>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> — ให้บริการฟรีเพื่อสาธารณประโยชน์ ห้ามบุคคลภายนอกคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยเด็ดขาด (All Rights Reserved)</span>
-        </div>
-    </footer>
-
-    <script>
-        function showCallConfirm() { document.getElementById('callModal').classList.add('show'); }
-        function hideCallConfirm() { document.getElementById('callModal').classList.remove('show'); }
-        document.getElementById('callModal').addEventListener('click', function(e) { if(e.target === this) hideCallConfirm(); });
-    </script>
+  <script>
+    function openConfirmModal() { document.getElementById('confirmModal').classList.add('open'); }
+    function closeConfirmModal() { document.getElementById('confirmModal').classList.remove('open'); }
+  </script>
 </body>
 </html>
+
