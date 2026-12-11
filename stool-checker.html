@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elder CGF - บันทึกและตรวจเช็กสุขภาพการขับถ่ายเบื้องต้น</title>
+    <title>Elder CGF - ตรวจเช็กสุขภาพลำไส้ & ระบบขับถ่าย</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,106 +19,72 @@
         .container {
             max-width: 820px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 20px;
         }
-        /* Top Navigation Bar */
-        .top-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 14px;
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 16px;
-        }
-        .btn-nav {
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #1e40af;
-            background: #eff6ff;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-        .btn-nav:hover { background: #dbeafe; }
-
-        /* Header & Logo */
         .header {
             text-align: center;
-            padding: 20px 15px;
+            padding: 20px 0;
             background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            margin-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+            border-radius: 12px 12px 0 0;
         }
         .header img {
-            max-width: 220px;
+            max-width: 200px;
             height: auto;
         }
-
-        /* Warm Friendly Disclaimer */
-        .banner-friendly {
-            background-color: #f0fdf4;
-            border-left: 5px solid #22c55e;
-            padding: 14px 16px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            color: #166534;
-            font-size: 0.92rem;
-            line-height: 1.6;
-        }
-
-        /* Color Screening Alert Section */
-        .color-check-box {
-            background: #ffffff;
-            border: 2px dashed #cbd5e1;
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 20px;
-        }
-        .color-btn-group {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        .nav-quick-links {
+            display: flex;
+            justify-content: center;
             gap: 10px;
             margin-top: 12px;
+            flex-wrap: wrap;
         }
-        .color-btn {
-            border: 1.5px solid #cbd5e1;
-            background: #f8fafc;
-            border-radius: 10px;
-            padding: 10px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 0.88rem;
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: #f1f5f9;
+            color: #1e293b;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 13px;
             font-weight: 600;
-            transition: all 0.2s ease;
+            border: 1px solid #cbd5e1;
+            transition: all 0.15s ease;
         }
-        .color-btn:hover { border-color: #3b82f6; background: #eff6ff; }
-        .color-btn.dark-tar { background: #334155; color: #ffffff; border-color: #1e293b; }
-        .color-btn.red-blood { background: #fee2e2; color: #991b1b; border-color: #f87171; }
-
-        /* Screening Grid */
+        .nav-btn:hover {
+            background: #1F4E79;
+            color: #ffffff;
+            border-color: #1F4E79;
+        }
+        .banner-friendly {
+            background-color: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            padding: 14px 18px;
+            margin: 18px 0;
+            border-radius: 6px;
+            color: #166534;
+            font-size: 14.5px;
+        }
         .screening-section {
             background-color: #ffffff;
-            padding: 22px;
-            border-radius: 14px;
+            padding: 24px;
+            border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
         }
         .grid-buttons {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
-            gap: 10px;
-            margin-top: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
         }
         .stool-btn {
             background-color: #f8fafc;
             border: 2px solid #e2e8f0;
             border-radius: 12px;
-            padding: 8px;
+            padding: 10px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -126,316 +92,294 @@
         .stool-btn:hover {
             border-color: #3b82f6;
             transform: translateY(-2px);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
         .stool-btn img {
             width: 100%;
             border-radius: 8px;
         }
         .stool-btn p {
-            margin: 6px 0 0 0;
-            font-size: 0.82rem;
+            margin: 8px 0 0 0;
+            font-size: 0.85em;
             line-height: 1.25;
         }
-
-        /* Result Box */
+        .color-alert-section {
+            margin-top: 24px;
+            padding: 18px;
+            background: #fffbeb;
+            border: 1.5px dashed #f59e0b;
+            border-radius: 10px;
+        }
+        .color-chips-wrap {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .color-chip {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .chip-black { background: #1e293b; color: #ffffff; }
+        .chip-red { background: #dc2626; color: #ffffff; }
+        .chip-pale { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
         #result-box {
             display: none;
-            margin-top: 24px;
-            padding: 22px;
-            border-radius: 14px;
+            margin-top: 26px;
+            padding: 24px;
+            border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
-        .status-green { background-color: #f0fdf4; border-left: 6px solid #22c55e; }
-        .status-yellow { background-color: #fefce8; border-left: 6px solid #eab308; }
-        .status-red { background-color: #fef2f2; border-left: 6px solid #ef4444; }
-
+        .status-green { background-color: #f0fdf4; border-left: 6px solid #16a34a; }
+        .status-yellow { background-color: #fffdf5; border-left: 6px solid #eab308; }
+        .status-red { background-color: #fef2f2; border-left: 6px solid #dc2626; }
         .food-item {
             display: flex;
             align-items: flex-start;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             background: rgba(255,255,255,0.7);
-            padding: 10px 12px;
+            padding: 12px;
             border-radius: 8px;
-            border: 1px solid rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.04);
         }
         .food-icon {
-            font-size: 1.4em;
-            margin-right: 10px;
-            flex-shrink: 0;
+            font-size: 1.6em;
+            margin-right: 12px;
         }
         .reason-text {
-            font-size: 0.88em;
+            font-size: 0.9em;
             color: #475569;
-            margin-top: 3px;
+            margin-top: 4px;
             display: block;
         }
-
-        /* Eye & Straining Advice Box */
-        .gentle-tip-box {
-            background: #eff6ff;
-            border: 1.5px solid #bfdbfe;
-            border-radius: 10px;
-            padding: 14px;
+        .caution-box-soft {
             margin-top: 16px;
-            font-size: 0.9rem;
-            color: #1e3a8a;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
             line-height: 1.6;
         }
-
-        /* Color Result Modal / Box */
-        #color-result-box {
-            display: none;
-            margin-top: 14px;
-            padding: 16px;
-            border-radius: 10px;
-            font-size: 0.92rem;
-            line-height: 1.6;
-        }
-
-        /* Universal Friendly Footer */
-        .footer-wrap {
+        .references {
             margin-top: 36px;
-            padding: 20px 16px;
-            background-color: #1F4E79;
-            color: #ffffff;
-            border-radius: 14px;
-            font-size: 0.85rem;
-            line-height: 1.7;
+            padding: 20px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: #64748b;
         }
-        .footer-wrap a { color: #93c5fd; }
+        .references h4 { margin-top: 0; color: #475569; }
     </style>
 </head>
 <body>
-
 <div class="container">
-
-    <!-- Top Navigation -->
-    <div class="top-nav">
-        <a href="index.html" class="btn-nav">🏠 กลับหน้าหลัก (SOS Hub)</a>
-        <div style="font-size: 0.85rem; font-weight: 600; color: #64748b;">Elder CGF เพื่อนดูแลผู้สูงวัย</div>
-        <a href="home-care.html" class="btn-nav">🩺 คู่มือดูแลที่บ้าน</a>
-    </div>
-
-    <!-- Header -->
     <div class="header">
-        <img src="logo.png" alt="Elder CGF Logo">
-        <h1 style="color: #1F4E79; font-size: 1.35rem; margin: 8px 0 2px 0;">บันทึกและตรวจเช็กสุขภาพการขับถ่ายประจำวัน</h1>
-        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">ช่วยสังเกตความชุ่มชื้น กากใยอาหาร และความสบายท้องของผู้สูงอายุ</p>
+        <img src="logo.png" alt="Elder CGF Logo" onerror="this.style.display='none'">
+        <h1 style="color: #1F4E79; margin: 6px 0 0 0; font-size: 20px;">Elder CGF: เครื่องมือประเมินสุขภาพลำไส้ & ระบบขับถ่าย</h1>
+        <p style="color: #64748b; margin: 4px 0 0 0; font-size: 14px;">ดูแลด้วยความอุ่นใจ • ปรับการกินให้สบายท้องตามคำแนะนำนักกำหนดอาหาร • รู้ทันสัญญาณเตือน</p>
+        <div class="nav-quick-links">
+            <a href="index.html" class="nav-btn">🏠 กลับหน้าหลัก SOS Hub</a>
+            <a href="Warfarin.html" class="nav-btn">🥦 เช็กอาหารวาร์ฟาริน & ไต</a>
+            <a href="home-care.html" class="nav-btn">🧘 คู่มือดูแลที่บ้าน & กายบริหาร</a>
+        </div>
     </div>
 
-    <!-- Friendly Medical & Caregiver Disclaimer -->
     <div class="banner-friendly">
-        <strong>💬 อุ่นใจไปด้วยกันนะคะ:</strong> การสังเกตการขับถ่ายเป็นวิธีที่ง่ายและดีที่สุดในการเช็กว่าผู้สูงอายุได้รับน้ำและผักผลไม้เพียงพอหรือไม่ ข้อมูลนี้จัดทำขึ้นตามหลักโภชนาการดูแลที่บ้านเบื้องต้น <em>ไม่ใช่การสั่งการรักษา</em> หากผู้สูงอายุมีอาการปวดเกร็งท้องรุนแรง มีไข้ หรือซึมลง สามารถพาไปพบคุณหมอที่โรงพยาบาลได้เลยนะคะ
+        <strong>💬 คุยกันก่อนนะคะ:</strong> เครื่องมือนี้จัดทำขึ้นเพื่อช่วยให้เพื่อนๆ ผู้ดูแลเข้าใจลักษณะการขับถ่ายของผู้สูงอายุ และปรับเมนูอาหารไทยในบ้านให้สบายท้องขึ้นอย่างปลอดภัย <em>หากพบอาการปวดเกร็งท้องรุนแรง อ่อนเพลียจนลุกไม่ไหว หรือถ่ายเป็นเลือดสด/ดำเหนียว ให้ปรึกษาคุณหมอประจำตัวหรือโทร 1669 ทันทีนะคะ</em>
     </div>
 
-    <!-- Section A: Stool Color Check (ดักจับสัญญาณเลือดออก / วาร์ฟาริน) -->
-    <div class="color-check-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <strong style="color: #0f172a; font-size: 0.95rem;">🎨 สังเกต "สีของอุจจาระ" วันนี้ร่วมด้วยนะคะ:</strong>
-            <span style="font-size: 0.8rem; color: #64748b;">(แตะที่สีเพื่อดูคำแนะนำ)</span>
-        </div>
-        <div class="color-btn-group">
-            <button type="button" class="color-btn" style="background:#fef3c7; color:#92400e;" onclick="checkStoolColor('brown')">🟤 สีน้ำตาล / เหลือง (ปกติ)</button>
-            <button type="button" class="color-btn dark-tar" onclick="checkStoolColor('black')">⚫ สีดำคล้ำเหนียว (ยางมะตอย)</button>
-            <button type="button" class="color-btn red-blood" onclick="checkStoolColor('red')">🔴 สีแดงสด / มีมูกเลือด</button>
-            <button type="button" class="color-btn" style="background:#f1f5f9; color:#475569;" onclick="checkStoolColor('pale')">⚪ สีซีดขาว / เทา</button>
-        </div>
-        <div id="color-result-box"></div>
-    </div>
-
-    <!-- Section B: Shape Screening Area (Bristol Stool Scale 1-7) -->
     <div class="screening-section">
-        <h2 style="text-align: center; color: #0f172a; font-size: 1.15rem; margin-bottom: 4px;">ลักษณะอุจจาระวันนี้ ใกล้เคียงภาพไหนมากที่สุดคะ?</h2>
-        <p style="text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 0;">(แตะเลือก 1 ภาพ เพื่อดูคำแนะนำเรื่องอาหารและวิธีขับถ่ายสบายๆ)</p>
+        <h2 style="text-align: center; color: #0f172a; margin-bottom: 4px; font-size: 18px;">วันนี้การขับถ่ายของผู้สูงอายุเป็นแบบไหนคะ?</h2>
+        <p style="text-align: center; color: #64748b; margin-top: 0; font-size: 13.5px;">(แตะเลือกภาพที่ใกล้เคียงที่สุด 1 ภาพค่ะ)</p>
 
         <div class="grid-buttons">
             <div class="stool-btn" onclick="showResult(1)">
-                <img src="Unji_Type1.jpg" alt="Type 1">
-                <p><strong>แบบที่ 1</strong><br>เม็ดแข็ง เล็กๆ</p>
+                <img src="Unji_Type1.jpg" alt="Type 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 1</text></svg>'">
+                <p><strong>แบบที่ 1</strong><br>เม็ดกลมแข็ง</p>
             </div>
             <div class="stool-btn" onclick="showResult(2)">
-                <img src="Unji_Type2.jpg" alt="Type 2">
-                <p><strong>แบบที่ 2</strong><br>แท่ง ขรุขระแข็ง</p>
+                <img src="Unji_Type2.jpg" alt="Type 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 2</text></svg>'">
+                <p><strong>แบบที่ 2</strong><br>ท่อนขรุขระแข็ง</p>
             </div>
             <div class="stool-btn" onclick="showResult(3)">
-                <img src="Unji_Type3.jpg" alt="Type 3">
-                <p><strong>แบบที่ 3</strong><br>แท่ง มีรอยแตก</p>
+                <img src="Unji_Type3.jpg" alt="Type 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 3</text></svg>'">
+                <p><strong>แบบที่ 3</strong><br>ท่อนผิวมีรอยแตก</p>
             </div>
             <div class="stool-btn" onclick="showResult(4)">
-                <img src="Unji_Type4.jpg" alt="Type 4">
-                <p><strong>แบบที่ 4</strong><br>แท่งเรียบ นุ่มสวย</p>
+                <img src="Unji_Type4.jpg" alt="Type 4" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 4</text></svg>'">
+                <p><strong>แบบที่ 4</strong><br>ผิวเรียบนุ่มดีเยี่ยม</p>
             </div>
             <div class="stool-btn" onclick="showResult(5)">
-                <img src="Unji_Type5.jpg" alt="Type 5">
-                <p><strong>แบบที่ 5</strong><br>ก้อนนุ่ม ขอบชัด</p>
+                <img src="Unji_Type5.jpg" alt="Type 5" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 5</text></svg>'">
+                <p><strong>แบบที่ 5</strong><br>ก้อนนิ่มขอบชัด</p>
             </div>
             <div class="stool-btn" onclick="showResult(6)">
-                <img src="Unji_Type6.jpg" alt="Type 6">
-                <p><strong>แบบที่ 6</strong><br>เหลว เละปนน้ำ</p>
+                <img src="Unji_Type6.jpg" alt="Type 6" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 6</text></svg>'">
+                <p><strong>แบบที่ 6</strong><br>กึ่งเหลวกึ่งเละ</p>
             </div>
             <div class="stool-btn" onclick="showResult(7)">
-                <img src="Unji_Type7.jpg" alt="Type 7">
-                <p><strong>แบบที่ 7</strong><br>น้ำล้วน ไม่มีเนื้อ</p>
+                <img src="Unji_Type7.jpg" alt="Type 7" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'60\'><rect fill=\'%23e2e8f0\' width=\'80\' height=\'60\'/><text x=\'50%25\' y=\\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2364748b\'>Type 7</text></svg>'">
+                <p><strong>แบบที่ 7</strong><br>ถ่ายเป็นน้ำ</p>
             </div>
         </div>
 
-        <!-- Result Box Area -->
+        <div class="color-alert-section">
+            <div style="font-weight: 700; color: #92400e; font-size: 14.5px;">🔍 เช็กสีของอุจจาระร่วมด้วย (จุดสังเกตสำคัญ):</div>
+            <p style="font-size: 13.5px; color: #78350f; margin: 4px 0 8px 0;">หากพบสีที่ผิดปกติเหล่านี้ สามารถแตะเพื่อดูคำแนะนำเฉพาะได้ทันทีค่ะ:</p>
+            <div class="color-chips-wrap">
+                <button type="button" class="color-chip chip-black" onclick="showColorWarning('black')">⚫ สีดำสนิทคล้ายยางมะตอย (เสี่ยงเลือดออกทางเดินอาหาร)</button>
+                <button type="button" class="color-chip chip-red" onclick="showColorWarning('red')">🔴 มีเลือดสดปนในเนื้ออุจจาระ</button>
+                <button type="button" class="color-chip chip-pale" onclick="showColorWarning('pale')">⚪ สีซีดขาวคล้ายดินเหนียว</button>
+            </div>
+        </div>
+
         <div id="result-box">
-            <h3 id="result-title" style="margin-top: 0; font-size: 1.15rem; color: #1e293b;"></h3>
-            <p id="result-status" style="font-size: 0.95rem; margin-bottom: 12px;"></p>
-            
-            <div id="result-gentle-advice"></div>
-
+            <h3 id="result-title" style="margin-top: 0; font-size: 1.25em;"></h3>
+            <p id="result-status" style="font-weight: 600;"></p>
             <hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 15px 0;">
-
-            <p style="font-weight: 700; color: #1F4E79; margin-bottom: 8px;">🍽️ เมนูอาหารและผลไม้เนื้อนุ่มที่แนะนำสำหรับมื้อต่อไป:</p>
+            <p><strong>🍽️ เมนูอาหารและการดูแลที่ช่วยให้สบายตัวขึ้น (ตามหลักโภชนบำบัด):</strong></p>
             <div id="result-food"></div>
-
-            <div id="red-flag-box" style="display: none; background: #fee2e2; padding: 14px; border-radius: 10px; margin-top: 16px; color: #991b1b; font-size: 0.9rem; line-height: 1.6;">
-            </div>
+            <div id="friendly-alert-box"></div>
         </div>
     </div>
 
-    <!-- References & Universal Footer -->
-    <div class="footer-wrap">
-        <div style="font-size: 0.95rem; font-weight: 700; margin-bottom: 6px;">
-            Elder CGF CaregiverFriends (เพื่อนดูแลผู้สูงวัย)
-        </div>
-        <p style="margin: 0 0 10px 0;">
-            สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> — ฟังก์ชันพื้นฐานเปิดให้ประชาชนและผู้ดูแลใช้งานฟรีเพื่อสาธารณประโยชน์ ห้ามนำไปคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยไม่ได้รับอนุญาต (All Rights Reserved)
-        </p>
-        <div style="font-size: 0.8rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px;">
-            <strong>เอกสารอ้างอิงวิชาการ:</strong> มาตรฐาน Bristol Stool Form Scale (Meyers, A., 2010), สมาคมนักกำหนดอาหารแห่งประเทศไทย, คู่มือคลินิกวาร์ฟาริน รพ.ศิริราช, สมาคมแพทย์โรคหัวใจแห่งประเทศไทย, รพ.สถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม และสำนักโภชนาการ กรมอนามัย
-        </div>
+    <div class="references">
+        <h4>📚 เอกสารอ้างอิงและเกณฑ์มาตรฐานทางการแพทย์ (Clinical References):</h4>
+        <ol style="margin-bottom: 0; padding-left: 20px; line-height: 1.7;">
+            <li><strong>การจำแนกลักษณะอุจจาระ:</strong> เกณฑ์มาตรฐานสากล Bristol Stool Form Scale.</li>
+            <li><strong>แนวทางโภชนบำบัดสำหรับผู้สูงอายุและผู้ป่วยโรคเรื้อรัง:</strong> สมาคมนักกำหนดอาหารแห่งประเทศไทย และสำนักโภชนาการ กรมอนามัย.</li>
+            <li><strong>ข้อควรระวังการขับถ่ายในผู้สูงอายุโรคหัวใจและหลอดเลือด:</strong> สมาคมแพทย์โรคหัวใจแห่งประเทศไทยฯ (การป้องกันภาวะ Valsalva Maneuver จากการเบ่งถ่าย).</li>
+            <li><strong>อันตรกิริยาระหว่างสมุนไพร อาหาร และยาวาร์ฟาริน:</strong> คณะแพทยศาสตร์ศิริราชพยาบาล, ศูนย์ข้อมูลสมุนไพร มหาวิทยาลัยมหิดล (MedPlant) และสภาเภสัชกรรม.</li>
+            <li><strong>แนวทางโภชนบำบัดสำหรับผู้ป่วยโรคไตเรื้อรัง:</strong> สมาคมโรคไตแห่งประเทศไทย และโรงพยาบาลสถาบันโรคไตภูมิราชนครินทร์.</li>
+        </ol>
     </div>
-
 </div>
 
+<footer style="background: #1F4E79; color: #FFFFFF; padding: 22px 20px; margin-top: 40px; border-top: 4px solid #C65911; font-family: 'Sarabun', sans-serif;">
+  <div style="max-width: 820px; margin: 0 auto; font-size: 13.5px; line-height: 1.7;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 12px;">
+      <div>
+        <strong style="font-size: 15px;">🛡️ ประกาศลิขสิทธิ์และข้อกำหนดการใช้งาน</strong><br>
+        <span>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> • ผู้ก่อตั้งโครงการ <strong>Elder CGF (เพื่อนดูแลผู้สูงวัย)</strong></span>
+      </div>
+      <div style="background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;">
+        FREE CORE FEATURES
+      </div>
+    </div>
+    <p style="margin: 0 0 10px 0;">
+      <strong>เงื่อนไขการใช้งาน:</strong> ฟังก์ชันพื้นฐานเปิดให้ประชาชนและผู้ดูแลใช้งานฟรีเพื่อสาธารณประโยชน์ ห้ามบุคคลภายนอกนำไปคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยเด็ดขาด (All Rights Reserved by Areeluk Gantuptim)
+    </p>
+    <p style="margin: 0; font-size: 12.5px; color: #D9E2EC;">
+      <strong>เอกสารอ้างอิง:</strong> รพ.ศิริราช, รพ.สถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม, MedPlant ม.มหิดล, กรมอนามัย และ อย. จัดทำเพื่อเป็นคู่มือดูแลเบื้องต้น ไม่ใช่การสั่งการรักษา ในภาวะวิกฤตให้โทร <strong>1669</strong> ทันที
+    </p>
+  </div>
+</footer>
+
 <script>
-    // ข้อมูลการประเมิน 7 แบบ (ปรับภาษาให้เป็นมิตร อบอุ่น สไตล์คุณหมอใจดี)
     const stoolData = {
         1: {
-            title: "ผลประเมิน: แบบที่ 1 (ก้อนแข็ง เล็กคล้ายกระสุน)",
-            status: "🌿 ลำไส้กำลังบอกว่า 'ขอจิบน้ำและกากใยเพิ่มอีกนิดนะคะ' อุจจาระแข็งตัวเพราะค้างอยู่นาน ทำให้ขับถ่ายยากค่ะ",
+            title: "ผลประเมิน: แบบที่ 1 (ก้อนแข็ง เล็กเป็นเม็ดกระสุน)",
+            status: "🌿 มีภาวะท้องผูกและอุจจาระค่อนข้างแห้งแข็งค่ะ ค่อยๆ ปรับอาหารและน้ำเพื่อให้อุจจาระนุ่มขึ้นนะคะ",
             colorClass: "status-yellow",
-            strainingWarning: true,
             food: [
-                { icon: "🥭", text: "มะละกอสุก 3–4 ชิ้นคำพอดี", reason: "มีใยอาหารละลายน้ำและเอนไซม์นุ่มนวล ช่วยให้อุจจาระนิ่มเคี้ยวง่าย สบายท้อง (ผู้ทานวาร์ฟารินทานปริมาณนี้ปลอดภัยค่ะ)" },
-                { icon: "🥣", text: "แกงจืดบวบ หรือต้มจืดฟักเขียวต้มเปื่อย", reason: "เนื้อผักอุ้มน้ำได้ดี ให้กากใยที่นุ่มมาก และปลอดภัยต่อทั้งผู้ป่วยโรคไตและผู้ทานยาวาร์ฟาริน" },
-                { icon: "💧", text: "ชวนจิบน้ำอุ่นบ่อยๆ ตลอดวัน (ครั้งละ 2–3 อึก)", reason: "การจิบทีละน้อยช่วยให้ลำไส้ดูดซึมน้ำได้ดีกว่าการดื่มทีละแก้วใหญ่ (หากมีโรคไต/หัวใจที่หมอสั่งจำกัดน้ำ ให้ดื่มตามเกณฑ์ที่คุณหมอกำหนดนะคะ)" }
+                { icon: "🦶", text: "เทคนิคสำคัญ: นั่งถ่ายโดยใช้เก้าอี้เตี้ยรองเท้า", reason: "วางเท้าบนเก้าอี้สูง 6-8 นิ้ว ให้เข่าสูงกว่าสะโพก ลำไส้จะเปิดตรง ขับถ่ายได้โดยไม่ต้องเบ่ง" },
+                { icon: "🥭", text: "มะละกอสุก 3-4 ชิ้นคำ หรือแอปเปิ้ลปอกเปลือก", reason: "มีกากใยที่นุ่ม ย่อยง่าย ช่วยให้อุจจาระชุ่มชื้นโดยไม่รบกวนยาวาร์ฟาริน" },
+                { icon: "🫘", text: "ถั่วต้มเปื่อย / ธัญพืชย่อยง่าย (ถั่วลันเตาต้มสุก หรือลูกเดือยต้มสุก)", reason: "นักกำหนดอาหารแนะนำใยอาหารละลายน้ำช่วยอุ้มน้ำในอุจจาระ (⚠️ หากมีโรคไตระยะ 3b-5 ควรจำกัดถั่วเมล็ดแห้งเพราะฟอสฟอรัสสูง)" },
+                { icon: "🥣", text: "จิบน้ำต้มมะขามเปียกอุ่นๆ เจือจางในตอนเช้า", reason: "ช่วยหล่อลื่นลำไส้ตามธรรมชาติ ทำให้อุจจาระเคลื่อนตัวได้นุ่มนวล" },
+                { icon: "💧", text: "ค่อยๆ จิบน้ำเปล่าอุ่นๆ สม่ำเสมอระหว่างวัน", reason: "ช่วยเติมน้ำให้อุจจาระไม่แห้งแข็ง (หากคุณหมอไม่ได้สั่งจำกัดน้ำจากโรคหัวใจหรือไต)" }
             ],
-            alertMsg: "💡 <strong>ข้อสังเกตดูแล:</strong> หากไม่ถ่ายติดต่อกันเกิน 3–4 วัน และเริ่มแน่นอึดอัดท้อง สามารถปรึกษาคุณหมอหรือเภสัชกรใกล้บ้านเรื่องยาระบายเพิ่มกากใยสูตรอ่อนโยนได้นะคะ"
+            alertMsg: `
+                <div class="caution-box-soft" style="background:#fef2f2; border:1px solid #f87171; color:#991b1b;">
+                    <strong>⚠️ คำเตือนเรื่องการออกแรงเบ่ง & เส้นเลือดในตาแตก:</strong><br>
+                    • ขอความกรุณา <strong>ห้ามผู้สูงอายุออกแรงเบ่งถ่ายสุดแรงเด็ดขาดนะคะ</strong> เพราะแรงเบ่ง (Valsalva) จะทำให้ความดันพุ่งเฉียบพลัน ดันเส้นเลือดฝอยในตาขาวแตก และเสี่ยงต่อหลอดเลือดสมองค่ะ<br>
+                    • หากมีอาการเส้นเลือดในตาแตก หรือท้องอืดมาก สามารถ <a href="home-care.html" style="color:#b91c1c; font-weight:700; text-decoration:underline;">เปิดดูวิธีแก้อาการเบื้องต้นที่บ้าน & ท่ากายบริหารได้ที่นี่ค่ะ</a>
+                </div>
+            `
         },
         2: {
-            title: "ผลประเมิน: แบบที่ 2 (เป็นแท่ง ผิวขรุขระ แข็งแน่น)",
-            status: "🌼 อุจจาระเริ่มจับตัวแน่นไปนิด ชวนเพิ่มผักต้มสุกเปื่อยและน้ำซุปอุ่นๆ ในมื้ออาหารนะคะ",
+            title: "ผลประเมิน: แบบที่ 2 (เป็นแท่ง ผิวขรุขระ ค่อนข้างแน่น)",
+            status: "🌿 เริ่มมีอุจจาระตกค้างในลำไส้นานไปนิดนึงค่ะ เพิ่มผักต้มเปื่อยและน้ำอุ่นเพื่อช่วยระบายนะคะ",
             colorClass: "status-yellow",
-            strainingWarning: true,
             food: [
-                { icon: "🍲", text: "ต้มจืดแตงกวาปอกเปลือก หรือต้มฟักใส่อกไก่สับ", reason: "ช่วยเติมความชุ่มชื้นให้ระบบทางเดินอาหาร ย่อยง่าย สบายกระเพาะ" },
-                { icon: "🍎", text: "แอปเปิลหรือสาลี่ ปอกเปลือกหั่นชิ้นเล็ก", reason: "มีเพกตินธรรมชาติช่วยกวาดเมือกในลำไส้ เคี้ยวง่ายและปลอดภัยต่อยาประจำตัว" },
-                { icon: "🍵", text: "น้ำอุ่น 1 แก้วหลังตื่นนอนตอนเช้า", reason: "ช่วยปลุกการทำงานของลำไส้ใหญ่ตามธรรมชาติ ขับถ่ายได้นุ่มนวลขึ้นค่ะ" }
+                { icon: "💧", text: "ดื่มน้ำอุ่นสบายๆ 1 แก้วหลังตื่นนอน", reason: "ช่วยปลุกการทำงานของลำไส้ใหญ่ในตอนเช้าอย่างนุ่มนวล" },
+                { icon: "🍲", text: "แกงเลียงใส่บวบและฟักทอง (ลดเค็ม) หรือต้มจืดฟักเขียวใส่หมูสับ", reason: "คนไทยนิยมต้มฟักหรือแกงเลียงใส่บวบ เป็นผักไฟเขียวที่มีกากใยอ่อนนุ่ม เคี้ยวง่าย สบายท้อง และปลอดภัยต่อวาร์ฟาริน" },
+                { icon: "🫛", text: "ผัดบวบใส่ไข่ หรือ ถั่วลันเตาลวกนิ่ม", reason: "ให้กากใยนุ่มละเอียด เคี้ยวง่ายสำหรับผู้สูงอายุ ช่วยเพิ่มมวลอุจจาระ" },
+                { icon: "🤲", text: "นวดท้องวนเบาๆ ตามเข็มนาฬิกา (สูตร I-L-U)", reason: "ช่วยผ่อนคลายลมในท้องและกระตุ้นการเคลื่อนตัวของลำไส้" }
             ],
-            alertMsg: ""
+            alertMsg: `
+                <div class="caution-box-soft" style="background:#fffdf5; border:1px solid #fde047; color:#854d0e;">
+                    💡 <em>เคล็ดลับดูแล:</em> ปรับท่านั่งโดยใช้ม้านั่งเล็กๆ รองเท้า จะช่วยให้ขับถ่ายได้สบายขึ้นมากโดยไม่ต้องออกแรงเบ่งเลยค่ะ
+                </div>
+            `
         },
         3: {
-            title: "ผลประเมิน: แบบที่ 3 (เป็นแท่ง มีรอยแตกที่ผิว)",
-            status: "😊 สุขภาพลำไส้อยู่ในเกณฑ์ดีเลยค่ะ เพียงแค่เพิ่มน้ำเปล่าระหว่างวันอีกนิดจะนุ่มเนียนพอดีเลยค่ะ",
+            title: "ผลประเมิน: แบบที่ 3 (เป็นแท่ง ผิวมีรอยแตกเล็กน้อย)",
+            status: "✅ ระบบขับถ่ายทำงานได้ดีและอยู่ในเกณฑ์ปกติค่ะ จิบน้ำเพิ่มอีกนิดจะยิ่งนุ่มขึ้นนะคะ",
             colorClass: "status-green",
-            strainingWarning: false,
             food: [
-                { icon: "🥗", text: "ทานผักต้มสุกตามมื้ออาหารปกติ", reason: "เช่น บวบผัดไข่ หรือต้มจืดสายบัว รักษาความสมดุลที่ดีนี้ไว้ได้เลยค่ะ" },
-                { icon: "💧", text: "จิบน้ำเปล่าสม่ำเสมอระหว่างวัน", reason: "ช่วยให้อุจจาระนิ่มสวยและขับถ่ายได้ตรงเวลา" }
+                { icon: "🍎", text: "แอปเปิ้ลปอกเปลือก หรือ สาลี่ หั่นชิ้นพอดีคำ", reason: "มีเพกตินและกากใยสุขภาพ ช่วยรักษาความชุ่มชื้นในทางเดินอาหาร" },
+                { icon: "🍚", text: "ข้าวต้มปลาใส่คื่นช่าย/ขิงซอยเล็กน้อย หรือข้าวกล้องหุงนิ่ม", reason: "ย่อยง่าย ได้พลังงาน และสบายท้องตลอดวัน" }
             ],
             alertMsg: ""
         },
         4: {
-            title: "ผลประเมิน: แบบที่ 4 (ทรงแท่งยาว ผิวเรียบเนียนนุ่ม)",
-            status: "🌟 เยี่ยมยอดเลยค่ะ! สุขภาพลำไส้สมดุลดีมาก (Ideal Stool) ขับถ่ายสบาย ไม่ต้องออกแรง",
+            title: "ผลประเมิน: แบบที่ 4 (ทรงแท่ง ผิวเรียบเนียนนุ่ม สบายตัว)",
+            status: "🌟 เยี่ยมมากเลยค่ะ! สุขภาพลำไส้และอาหารที่คุณทานอยู่ในสมดุลที่สมบูรณ์แบบมากค่ะ",
             colorClass: "status-green",
-            strainingWarning: false,
             food: [
-                { icon: "👍", text: "ทานอาหารตามกิจวัตรประจำวันที่ทำอยู่นี้ได้เลยค่ะ", reason: "ปริมาณน้ำและกากใยอาหารที่คุณดูแลให้ผู้สูงอายุตอนนี้เหมาะสมและดีมากๆ แล้วค่ะ" }
+                { icon: "✨", text: "รักษารูปแบบอาหารและกิจวัตรเดิมไว้ได้เป็นอย่างดีเลยค่ะ", reason: "ร่างกายได้รับปริมาณน้ำ กากใย และการเคลื่อนไหวที่เหมาะสมลงตัวมาก" },
+                { icon: "🥣", text: "โยเกิร์ตรสธรรมชาติ หรือ ไข่ตุ๋นเนื้อเนียน", reason: "ช่วยรักษาสมดุลจุลินทรีย์ที่ดีในลำไส้อย่างปลอดภัย" }
             ],
             alertMsg: ""
         },
         5: {
-            title: "ผลประเมิน: แบบที่ 5 (ก้อนนุ่ม ขอบชัด แตกตัวง่าย)",
-            status: "🌤️ อุจจาระเริ่มค่อนข้างนิ่ม อาจเกิดจากทานผักผลไม้เยอะขึ้น หรือลำไส้บีบตัวไวนิดหน่อยค่ะ",
+            title: "ผลประเมิน: แบบที่ 5 (ก้อนนิ่ม ขอบชัด แตกตัวง่าย)",
+            status: "🌿 ลำไส้อาจเริ่มบีบตัวเร็วขึ้นเล็กน้อยค่ะ ลองพักอาหารมันและเน้นอาหารย่อยง่ายดูนะคะ",
             colorClass: "status-yellow",
-            strainingWarning: false,
             food: [
-                { icon: "🍲", text: "เน้นอาหารอุ่น ย่อยง่าย เช่น ข้าวต้ม หรือไข่ตุ๋น", reason: "ช่วยให้ลำไส้ได้พักฟื้นตัว ลดการระคายเคือง" },
-                { icon: "🚫", text: "พักของมัน ของทอด และอาหารรสจัดไว้ก่อนนะคะ", reason: "อาหารที่มีไขมันสูงจะกระตุ้นให้ลำไส้บีบตัวเร็วเกินไป" }
+                { icon: "🍳", text: "เน้นอาหารนึ่งหรือต้ม เช่น ไข่ตุ๋น ปลานึ่ง ฟักทองนึ่ง", reason: "โปรตีนนุ่มละเอียด ย่อยง่าย ดูดซึมไว ไม่ทำให้ลำไส้ทำงานหนัก" },
+                { icon: "🚫", text: "พักอาหารทอด อาหารมันๆ กะทิข้น หรือของหวานจัดไว้ก่อน", reason: "ช่วยลดการระคายเคืองของเยื่อบุลำไส้ใหญ่" }
             ],
             alertMsg: ""
         },
         6: {
             title: "ผลประเมิน: แบบที่ 6 (เนื้อเหลวเละ ขอบไม่ชัดเจน)",
-            status: "⚠️ ลำไส้กำลังบีบตัวเร็วและดูดซึมน้ำไม่ทัน ชวนผู้สูงอายุพักผ่อนและจิบน้ำเกลือแร่นะคะ",
+            status: "⚠️ ลำไส้กำลังระคายเคืองและบีบตัวเร็วไปค่ะ เน้นชดเชยน้ำและให้ลำไส้ได้พักผ่อนนะคะ",
             colorClass: "status-red",
-            strainingWarning: false,
             food: [
-                { icon: "🥣", text: "ข้าวต้มขาว หรือโจ๊กใส่เกลือเล็กน้อย", reason: "ให้พลังงาน ย่อยง่าย และช่วยดูดซับน้ำในลำไส้ได้ดี (หลัก BRAT Diet)" },
-                { icon: "🥤", text: "จิบน้ำเกลือแร่สำหรับท้องเสีย (ORS) ทีละน้อย", reason: "ชดเชยน้ำและเกลือแร่ ป้องกันอาการอ่อนเพลีย วิงเวียน" }
+                { icon: "🥣", text: "โจ๊กอุ่นๆ ข้าวต้มปลา หรือน้ำข้าวต้มใส่เกลือแตะปลายนิ้ว", reason: "แป้งต้มเปื่อยช่วยเคลือบและดูดซับสารน้ำในลำไส้อย่างอ่อนโยน (ตามหลัก BRAT Diet)" },
+                { icon: "🍌", text: "กล้วยน้ำว้าห่าม (เปลือกเขียวอมเหลือง) ครึ่งลูก", reason: "มีสารแทนนินธรรมชาติ ช่วยสมานเยื่อบุลำไส้และลดการถ่ายเหลว" },
+                { icon: "🥤", text: "จิบน้ำเกลือแร่ (ORS) สำหรับท้องเสียทีละนิดตลอดวัน", reason: "ชดเชยน้ำและเกลือแร่ ป้องกันอาการอ่อนเพลียหมดแรง" }
             ],
-            alertMsg: "💡 <strong>คำแนะนำดูแล:</strong> ให้งดผักผลไม้สดและนมวัวชั่วคราว หากถ่ายเหลวเกินวันละ 3 ครั้ง หรือมีไข้ ควรพาไปพบแพทย์เพื่อตรวจดูอาการนะคะ"
+            alertMsg: `
+                <div class="caution-box-soft" style="background:#fef2f2; border:1px solid #f87171; color:#991b1b;">
+                    🚨 <strong>จุดที่ต้องสังเกต:</strong> พักผักสด ผลไม้รสเปรี้ยว นมวัว และถั่วทุกชนิดไว้ก่อนนะคะ หากถ่ายบ่อยเกิน 3 ครั้งหรือมีไข้ ควรปรึกษาคุณหมอค่ะ
+                </div>
+            `
         },
         7: {
-            title: "ผลประเมิน: แบบที่ 7 (เป็นน้ำล้วน ไม่มีเนื้อปน)",
-            status: "🚨 ลำไส้อยู่ในภาวะอักเสบและสูญเสียน้ำเร็ว แนะนำให้พาไปพบคุณหมอที่โรงพยาบาลนะคะ",
+            title: "ผลประเมิน: แบบที่ 7 (ถ่ายเป็นน้ำ ไม่มีเนื้อผสม)",
+            status: "🚨 ร่างกายกำลังสูญเสียน้ำและเกลือแร่อย่างรวดเร็วค่ะ ต้องรีบดูแลชดเชยน้ำทันทีนะคะ",
             colorClass: "status-red",
-            strainingWarning: false,
             food: [
-                { icon: "💧", text: "จิบน้ำเกลือแร่ (ORS) ต่อเนื่องทีละนิดระหว่างพาไป รพ.", reason: "ป้องกันภาวะขาดน้ำเฉียบพลันในผู้สูงอายุ" },
-                { icon: "🚫", text: "งดอาหารแข็งทุกชนิดชั่วคราว", reason: "เพื่อให้ทางเดินอาหารได้พักอย่างเต็มที่" }
+                { icon: "🥤", text: "จิบน้ำเกลือแร่ (ORS) อย่างต่อเนื่องทีละช้อนโต๊ะ", reason: "สิ่งสำคัญที่สุดคือการป้องกันไม่ให้ร่างกายขาดน้ำและความดันตก" },
+                { icon: "🚫", text: "พักอาหารแข็งทุกชนิดชั่วคราว", reason: "เพื่อให้ทางเดินอาหารได้พักฟื้นตัวอย่างเต็มที่" }
             ],
-            alertMsg: "🚨 <strong>ข้อควรระวัง:</strong> ผู้สูงอายุที่ถ่ายเป็นน้ำอาจเกิดภาวะขาดน้ำจนความดันตกได้ง่าย หากมีอาการปากแห้ง ซึม เพลียมาก ควรรีบพาไปโรงพยาบาลค่ะ"
+            alertMsg: `
+                <div class="caution-box-soft" style="background:#fee2e2; border:2px solid #ef4444; color:#991b1b; font-weight:600;">
+                    🚨 <strong>สัญญาณที่ต้องรีบพบแพทย์:</strong> หากผู้สูงอายุมีอาการซึมลง ปากแห้ง ปัสสาวะไม่ออก ชีพจรเต้นเร็ว หรือถ่ายเป็นน้ำไม่หยุดเกิน 2 รอบ ให้รีบพาไปโรงพยาบาลหรือโทร 1669 นะคะ
+                </div>
+            `
         }
     };
 
-    // ฟังก์ชันตรวจสีอุจจาระ (Color Screening)
-    function checkStoolColor(color) {
-        const box = document.getElementById('color-result-box');
-        box.style.display = 'block';
-
-        if (color === 'brown') {
-            box.style.background = '#f0fdf4';
-            box.style.border = '1px solid #86efac';
-            box.style.color = '#166534';
-            box.innerHTML = `
-                <strong>✅ สีน้ำตาล หรือสีเหลืองทอง:</strong> เป็นสีปกติและสุขภาพดีของน้ำดีในตับค่ะ สบายใจได้เลยนะคะ
-            `;
-        } else if (color === 'black') {
-            box.style.background = '#fef2f2';
-            box.style.border = '2px solid #ef4444';
-            box.style.color = '#991b1b';
-            box.innerHTML = `
-                <strong>⚠️ ข้อควรสังเกต (อุจจาระสีดำคล้ำเหนียวเหมือนยางมะตอย - Melena):</strong><br>
-                หากไม่ได้ทานยาบำรุงเลือด (ธาตุเหล็ก) หรือขนมเปียกปูนสีดำ อาจเป็นสัญญาณเตือนว่า <strong>มีเลือดออกในทางเดินอาหารส่วนต้น</strong> โดยเฉพาะผู้ที่รับประทาน <strong>ยาละลายลิ่มเลือด (วาร์ฟาริน)</strong> หรือทานสมุนไพรเสริมฤทธิ์ยา (น้ำขิงเข้มข้น, กระเทียมสกัด, แปะก๊วย)<br>
-                👉 <em>คำแนะนำ:</em> ควรรีบพาผู้สูงอายุไปพบแพทย์ที่โรงพยาบาล เพื่อตรวจเช็กค่าเลือด INR และกระเพาะอาหารอย่างปลอดภัยนะคะ
-            `;
-        } else if (color === 'red') {
-            box.style.background = '#fff7ed';
-            box.style.border = '1.5px solid #fdba74';
-            box.style.color = '#9a3412';
-            box.innerHTML = `
-                <strong>🩸 มีสีแดงสด หรือเลือดปนออกมา:</strong><br>
-                ส่วนใหญ่มักเกิดจากแผลรอยปริที่ขอบทวารหนักจากการเบ่งอุจจาระแข็ง หรือริดสีดวงทวารกำเริบค่ะ ไม่ต้องตกใจนะคะ แต่หากมีเลือดไหลออกมาปริมาณมาก หรือทานยาวาร์ฟารินอยู่ ควรพาไปให้คุณหมอตรวจดูเพื่อความอุ่นใจค่ะ
-            `;
-        } else if (color === 'pale') {
-            box.style.background = '#f8fafc';
-            box.style.border = '1px solid #cbd5e1';
-            box.style.color = '#334155';
-            box.innerHTML = `
-                <strong>⚪ สีซีดขาว หรือเทาเหมือนดินเหนียว:</strong><br>
-                อาจเกิดจากน้ำดีลงมาสู่ลำไส้น้อยกว่าปกติ หากสังเกตพบตาเหลือง ตัวเหลือง หรือปัสสาวะสีชาเข้มร่วมด้วย ควรพาไปพบแพทย์เพื่อตรวจระบบตับและท่อน้ำดีนะคะ
-            `;
-        }
-    }
-
-    // ฟังก์ชันแสดงผลลักษณะอุจจาระ 1-7
     function showResult(type) {
         try {
             const data = stoolData[type];
@@ -448,24 +392,6 @@
             document.getElementById('result-title').innerText = data.title;
             document.getElementById('result-status').innerText = data.status;
 
-            // กล่องแนะนำเรื่องการเบ่งถ่ายและเส้นเลือดในตาแตก (เฉพาะแบบ 1 และ 2)
-            const adviceDiv = document.getElementById('result-gentle-advice');
-            if (data.strainingWarning) {
-                adviceDiv.innerHTML = `
-                    <div class="gentle-tip-box">
-                        <strong>❤️ เคล็ดลับห่วงใยจากใจเพื่อน: "อย่าให้ผู้สูงอายุออกแรงเบ่งสุดตัวนะคะ"</strong><br>
-                        • เวลาท้องผูก การออกแรงเบ่งจะดันให้ความดันในกะโหลกศีรษะและเบ้าตาพุ่งสูงเฉียบพลัน อาจทำให้ <strong>เส้นเลือดฝอยในตาขาวแตกเป็นปื้นแดง</strong> หรือเวียนศีรษะได้ง่าย (โดยเฉพาะผู้ที่ทานยาวาร์ฟาริน)<br>
-                        • <strong>วิธีช่วยให้ขับถ่ายง่ายขึ้นโดยไม่ต้องเบ่ง:</strong><br>
-                          1. <em>หาเก้าอี้เตี้ย (สูง 15–20 ซม.) มารองเท้าขณะนั่งชักโครก</em> ให้หัวเข่าสูงกว่าสะโพก ลำไส้จะเปิดตรง ขับถ่ายลื่นขึ้นทันทีค่ะ<br>
-                          2. <em>นวดท้องเบาๆ ตามเข็มนาฬิกา (I-L-U)</em> ก่อนเข้าห้องน้ำ 5 นาที ช่วยกระตุ้นการเคลื่อนตัวของลำไส้<br>
-                        👉 <a href="home-care.html" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">เปิดดูภาพวิธีนวดท้องและดูแลตาแตกใน "คู่มือดูแลที่บ้าน" ➔</a>
-                    </div>
-                `;
-            } else {
-                adviceDiv.innerHTML = '';
-            }
-
-            // แสดงรายการอาหาร
             const foodList = document.getElementById('result-food');
             foodList.innerHTML = '';
             data.food.forEach(item => {
@@ -474,24 +400,17 @@
                 div.innerHTML = `
                     <div class="food-icon">${item.icon}</div>
                     <div>
-                        <strong style="color:#0f172a;">${item.text}</strong>
+                        <strong>${item.text}</strong>
                         ${item.reason ? `<span class="reason-text">${item.reason}</span>` : ''}
                     </div>
                 `;
                 foodList.appendChild(div);
             });
 
-            // กล่องแจ้งเตือน Red Flag
-            const redFlagBox = document.getElementById('red-flag-box');
-            if (data.alertMsg) {
-                redFlagBox.style.display = 'block';
-                redFlagBox.innerHTML = data.alertMsg;
-            } else {
-                redFlagBox.style.display = 'none';
-            }
+            const alertBox = document.getElementById('friendly-alert-box');
+            alertBox.innerHTML = data.alertMsg || '';
 
             resultBox.style.display = 'block';
-
             setTimeout(() => {
                 resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
@@ -499,7 +418,67 @@
             console.error("Error in showResult:", error);
         }
     }
-</script>
 
+    function showColorWarning(colorType) {
+        const resultBox = document.getElementById('result-box');
+        resultBox.className = 'status-red';
+        const foodList = document.getElementById('result-food');
+        const alertBox = document.getElementById('friendly-alert-box');
+
+        if (colorType === 'black') {
+            document.getElementById('result-title').innerText = "⚫ สัญญาณเตือน: อุจจาระสีดำเข้มคล้ายยางมะตอย (Melena)";
+            document.getElementById('result-status').innerText = "⚠️ อาการนี้ต้องได้รับการตรวจเช็กทางการแพทย์โดยเร็วค่ะ";
+            foodList.innerHTML = `
+                <div class="food-item">
+                    <div class="food-icon">🩸</div>
+                    <div>
+                        <strong>ข้อเท็จจริงทางการแพทย์ (โดยเฉพาะผู้ทานยาวาร์ฟาริน):</strong>
+                        <span class="reason-text">อุจจาระสีดำเข้ม เหนียว และมีกลิ่นคาวจัด มักเกิดจาก <strong>เลือดออกในทางเดินอาหารส่วนต้น</strong> ซึ่งอาจเป็นผลจากฤทธิ์ยาวาร์ฟารินสูงเกินไป จากการทานสมุนไพรเสริมฤทธิ์ยา เช่น น้ำขิงเข้มข้น กระเทียมสกัด หรือขมิ้นชันแคปซูล</span>
+                    </div>
+                </div>
+            `;
+            alertBox.innerHTML = `
+                <div class="caution-box-soft" style="background:#fee2e2; border:2px solid #ef4444; color:#991b1b; font-weight:600;">
+                    🚨 <strong>คำแนะนำเร่งด่วน:</strong> ให้เตรียมสมุดประจำตัวผู้ป่วยวาร์ฟาริน ซองยา และพาผู้สูงอายุไปพบแพทย์ที่ห้องฉุกเฉินเพื่อตรวจค่าเลือด INR ทันทีค่ะ (หรือโทร 1669 หากมีอาการวิงเวียน อ่อนแรงร่วมด้วย)
+                </div>
+            `;
+        } else if (colorType === 'red') {
+            document.getElementById('result-title').innerText = "🔴 สัญญาณเตือน: มีเลือดสีแดงสดปนในอุจจาระ";
+            document.getElementById('result-status').innerText = "⚠️ บ่งบอกถึงการมีแผลหรือการฉีกขาดบริเวณปลายลำไส้หรือริดสีดวงทวารค่ะ";
+            foodList.innerHTML = `
+                <div class="food-item">
+                    <div class="food-icon">🏥</div>
+                    <div>
+                        <strong>คำแนะนำการดูแล:</strong>
+                        <span class="reason-text">งดการออกแรงเบ่งสุดแรงเด็ดขาด ล้างทำความสะอาดด้วยน้ำสะอาดอย่างนุ่มนวล และควรพาไปพบแพทย์เพื่อตรวจดูตำแหน่งที่มีรอยเลือดออกค่ะ</span>
+                    </div>
+                </div>
+            `;
+            alertBox.innerHTML = `
+                <div class="caution-box-soft" style="background:#fee2e2; border:1px solid #f87171; color:#991b1b;">
+                    หากผู้ป่วยทานยาวาร์ฟารินและมีเลือดออกสดไม่หยุด ให้ไปพบแพทย์ที่โรงพยาบาลทันทีนะคะ
+                </div>
+            `;
+        } else if (colorType === 'pale') {
+            document.getElementById('result-title').innerText = "⚪ สัญญาณเตือน: อุจจาระสีซีดขาวคล้ายดินเหนียว";
+            document.getElementById('result-status').innerText = "⚠️ บ่งบอกถึงภาวะท่อน้ำดีทำงานได้ไม่เต็มที่หรือมีการอุดกั้นของน้ำดีค่ะ";
+            foodList.innerHTML = `
+                <div class="food-item">
+                    <div class="food-icon">🩺</div>
+                    <div>
+                        <strong>คำแนะนำ:</strong>
+                        <span class="reason-text">สังเกตดูว่ามีอาการตาเหลือง ตัวเหลือง หรือปัสสาวะสีชาเข้มร่วมด้วยหรือไม่ และควรนำผู้สูงอายุไปตรวจเช็กตับและทางเดินน้ำดีกับคุณหมอค่ะ</span>
+                    </div>
+                </div>
+            `;
+            alertBox.innerHTML = "";
+        }
+
+        resultBox.style.display = 'block';
+        setTimeout(() => {
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+</script>
 </body>
 </html>
