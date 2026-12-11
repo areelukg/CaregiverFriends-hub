@@ -3,96 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOS Medical Guide - เพื่อนดูแลผู้สูงวัย Caregiver Friends</title>
+    <title>Elder CGF - SOS Emergency Medical Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: -apple-system, sans-serif; text-align: center; padding: 15px; background: #fff; color: #2d3436; line-height: 1.4; }
-        .critical-area { border: 2px solid #dc3545; border-radius: 20px; padding: 20px; margin-bottom: 20px; background: #fffcfc; }
-        .btn { border-radius: 50px; display: block; font-weight: bold; text-decoration: none; margin-bottom: 12px; padding: 18px; font-size: 1.3rem; }
-        .btn-call { background: #dc3545; color: #fff; box-shadow: 0 4px 10px rgba(220,35,69,0.3); }
-        
-        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; }
-        .mission-card { border: 1px solid #eee; border-radius: 12px; padding: 12px; text-decoration: none; color: inherit; text-align: left; background: #fafafa; border-left: 6px solid #ddd; }
-        .mission-card b { display: block; font-size: 0.9rem; margin-bottom: 3px; }
-
-        .action-details { margin-top: 20px; text-align: left; padding: 10px; }
-        .action-box { margin-bottom: 30px; padding: 15px; border-radius: 15px; background: #fdfdfd; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .med-title { font-weight: bold; font-size: 1.1rem; color: #2d3436; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
-        .self-care-list { font-size: 0.9rem; margin-bottom: 10px; list-style-type: none; padding-left: 0; }
-        .self-care-list li { margin-bottom: 5px; padding-left: 18px; position: relative; }
-        .self-care-list li::before { content: "•"; position: absolute; left: 0; color: #007bff; font-weight: bold; }
-        .lang-sub { font-size: 0.8rem; color: #636e72; border-top: 1px dashed #ddd; padding-top: 8px; margin-top: 10px; }
+        body { font-family: 'Sarabun', -apple-system, sans-serif; text-align: center; padding: 15px; background: #f8fafc; color: #1e293b; line-height: 1.5; margin: 0; }
+        .top-bar { max-width: 600px; margin: 0 auto 15px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-home { background: #1F4E79; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+        .critical-area { max-width: 600px; margin: 0 auto 20px; border: 2px solid #9E2A2B; border-radius: 16px; padding: 20px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .btn-confirm-step { border-radius: 50px; display: block; font-weight: bold; text-decoration: none; margin-bottom: 12px; padding: 16px; font-size: 1.2rem; cursor: pointer; border: none; }
+        .btn-call-first { background: #9E2A2B; color: #fff; box-shadow: 0 4px 10px rgba(158,42,43,0.3); }
+        .btn-map { background: #1F4E79; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; display: inline-block; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
+        .script-box { text-align: left; background: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 0.88rem; margin: 15px 0; border-left: 4px solid #1F4E79; }
+        .modal-call { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .modal-call.show { display: flex; }
+        .modal-content { background: #fff; max-width: 450px; width: 100%; border-radius: 12px; padding: 20px; text-align: center; border-top: 5px solid #9E2A2B; }
+        .btn-real-call { background: #dc2626; color: #fff; padding: 14px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; text-decoration: none; display: block; margin: 15px 0 10px; }
+        .btn-cancel { background: #e2e8f0; color: #475569; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; border: none; }
     </style>
 </head>
 <body>
 
+    <div class="top-bar">
+        <a href="index.html" class="btn-home">🏠 กลับหน้าหลัก SOS Hub</a>
+        <span style="font-size: 0.85rem; color: #64748b; font-weight: bold;">Elder CGF Emergency Guide</span>
+    </div>
+
     <div class="critical-area">
-        <b style="color:#dc3545; font-size: 1.3rem;">🚨 EMERGENCY? CALL 1669</b>
-        <p style="font-size: 0.9rem; margin: 10px 0;">Unconscious | Severe Choking | Anaphylaxis | Dyspnea</p>
-        <a href="tel:1669" class="btn btn-call">📞 CALL 1669 (EMS)</a>
-        <a href="https://www.google.com/maps/search/private+hospital+near+me" style="color:#007bff; text-decoration:none; font-size:0.9rem;">🔍 Find Private Hospital Near Me</a>
-    </div>
+        <b style="color:#9E2A2B; font-size:1.3rem;">🚨 ปฏิบัติการฉุกเฉิน 1669 (EMERGENCY 1669)</b>
+        <p style="font-size:0.9rem; margin:10px 0; color: #475569;">
+            หมดสติ | สำลักอาหารติดคออุดตัน | หายใจไม่ออกหอบเหนื่อยรุนแรง | ปากเบี้ยว แขนขาอ่อนแรง (FAST)<br>
+            <em style="font-size: 0.82rem;">Unconscious | Severe Choking | Dyspnea | Slurred Speech / Stroke</em>
+        </p>
 
-    <div class="mission-grid">
-        <a href="#edema" class="mission-card" style="border-left-color: #007bff;"><b>🦶 Edema / Dyspnea</b><span>บวม / หอบเหนื่อย</span></a>
-        <a href="#choking" class="mission-card" style="border-left-color: #fd7e14;"><b>🍞 Choking / FBAO</b><span>การสำลัก</span></a>
-        <a href="#allergy" class="mission-card" style="border-left-color: #e83e8c;"><b>🦐 Anaphylaxis</b><span>แพ้รุนแรง</span></a>
-        <a href="#heat" class="mission-card" style="border-left-color: #ffc107;"><b>🌡️ Heat Stroke</b><span>ตัวร้อนจัด</span></a>
-    </div>
+        <!-- Step 1: Open Confirmation Modal (Prevents Accidental Tap) -->
+        <button type="button" class="btn-confirm-step btn-call-first" onclick="showCallConfirm()" style="width: 100%;">
+            ☎️ แตะเพื่อเตรียมโทร 1669 (Tap to Review & Call)
+        </button>
 
-    <div class="action-details">
-        
-        <div id="edema" class="action-box" style="border-left: 6px solid #007bff;">
-            <div class="med-title">🦶 Edema / Dyspnea | บวม / หอบเหนื่อย | 水肿 / 呼吸困难</div>
-            <p style="font-weight: bold; font-size: 0.85rem; color: #007bff;">Self-care / การดูแลเบื้องต้น:</p>
-            <ul class="self-care-list">
-                <li><b>Elevation:</b> ยกขา/แขนสูงกว่าระดับหัวใจ (抬高患肢)</li>
-                <li><b>Movement:</b> ระบำนิ้วเท้า/ขยับร่างกายลดน้ำคั่ง (踝泵运动)</li>
-                <li><b>Reduce Salt:</b> ลดเค็ม/โซเดียม (减少盐摄入)</li>
-                <li><b>Compression:</b> สวมถุงน่องพยุงหากบวมที่ขา (穿弹力袜)</li>
-            </ul>
-            <div class="lang-sub">
-                *หากนอนราบไม่ได้ หายใจเสียงดัง หรือบวมฉับพลัน รีบพบแพทย์ทันที
-            </div>
-        </div>
-
-        <div id="choking" class="action-box" style="border-left: 6px solid #fd7e14;">
-            <div class="med-title">🍞 Choking (FBAO) | การสำลัก | 窒息 (气道异物梗阻)</div>
-            <p style="font-weight: bold; font-size: 0.85rem; color: #fd7e14;">Emergency Action / การปฐมพยาบาล:</p>
-            <ul class="self-care-list">
-                <li><b>Encourage Cough:</b> หากยังพอไอได้ ให้ไอแรงๆ (鼓励咳嗽)</li>
-                <li><b>Heimlich Maneuver:</b> หากไอไม่ออก ให้รัดใต้ลิ้นปี่และกระทุ้งขึ้น (海姆立克急救法)</li>
-                <li><b>Oxygen:</b> ย้ายไปที่อากาศถ่ายเท (移至空气流通处)</li>
-            </ul>
-        </div>
-
-        <div id="allergy" class="action-box" style="border-left: 6px solid #e83e8c;">
-            <div class="med-title">🦐 Anaphylaxis | การแพ้รุนแรง | 严重过敏反应</div>
-            <p style="font-weight: bold; font-size: 0.85rem; color: #e83e8c;">Observation / การเฝ้าระวัง:</p>
-            <ul class="self-care-list">
-                <li><b>Remove Allergen:</b> หยุดสิ่งที่สงสัยว่าแพ้ทันที (远离过敏原)</li>
-                <li><b>Airway Check:</b> เช็กหน้าบวม/เสียงหายใจวี๊ด (检查呼吸道)</li>
-                <li><b>Positioning:</b> นอนหงายยกขาสูงหากมีอาการช็อก (平卧并抬高双腿)</li>
-            </ul>
-        </div>
-
-        <div id="heat" class="action-box" style="border-left: 6px solid #ffc107;">
-            <div class="med-title">🌡️ Heat Stroke | ลมแดด / ตัวร้อนจัด | 中暑 (热射病)</div>
-            <p style="font-weight: bold; font-size: 0.85rem; color: #f39c12;">Rapid Cooling / วิธีลดอุณหภูมิ:</p>
-            <ul class="self-care-list">
-                <li><b>Pulse Point Cooling:</b> เช็ดตัวเน้นซอกคอ รักแร้ ขาหนีบ (脉搏点降温)</li>
-                <li><b>Airflow:</b> ใช้พัดลมเป่าระบายความร้อน (增加空气流通)</li>
-                <li><b>Hydration:</b> จิบน้ำเปล่าหากยังรู้สึกตัว (若意识清醒可少量饮水)</li>
-            </ul>
-        </div>
-
-    </div>
-
-    <div style="margin-top: 30px; padding: 20px; background: #f0f7ff; border-radius: 15px; border: 1px solid #d0e7ff;">
-        <a href="https://www.facebook.com/profile.php?id=61570530366624" target="_blank" style="text-decoration: none; color: #1a73e8; font-weight: bold; font-size: 1rem;">
-            🏠 เพจ เพื่อนดูแลผู้สูงวัยCaregiverFriends
+        <a href="https://www.google.com/maps/search/hospital+emergency/" target="_blank" rel="noopener" class="btn-map">
+            📍 ค้นหาห้องฉุกเฉิน รพ. ใกล้ฉันที่สุด (Nearest ER Maps)
         </a>
+
+        <div class="script-box">
+            <strong>📱 สคริปต์พูด 3 ภาษาสำหรับแจ้งกู้ชีพ / ยื่นให้คนข้างเคียง:</strong>
+            <p style="margin: 6px 0;"><strong>• TH:</strong> "มีผู้สูงอายุมีอาการฉุกเฉิน [ระบุอาการ] และรับประทานยาละลายลิ่มเลือดวาร์ฟาริน (Warfarin) อยู่ด้วยค่ะ/ครับ"</p>
+            <p style="margin: 6px 0;"><strong>• EN:</strong> "Emergency! Senior patient is taking Warfarin (blood thinner) and currently experiencing [symptoms]. Please send assistance."</p>
+            <p style="margin: 6px 0;"><strong>• ZH:</strong> “紧急求助！长者正在服用华法林 (Warfarin 抗凝药)，出现急症，请立即派遣救护车。”</p>
+        </div>
     </div>
 
+    <!-- Modal: Confirmation Step (Fail-safe) -->
+    <div class="modal-call" id="callModal" role="dialog">
+        <div class="modal-content">
+            <h3 style="color: #9E2A2B; margin-top: 0;">⚠️ ยืนยันการโทรออก 1669</h3>
+            <p style="font-size: 0.95rem; color: #334155; margin-bottom: 5px;">
+                สายด่วนสถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)
+            </p>
+            <p style="font-size: 0.85rem; color: #64748b;">
+                กรุณาเตรียม <strong>"สมุดประจำตัวผู้ป่วยวาร์ฟาริน"</strong> หรือซองยาประจำตัวให้พร้อม
+            </p>
+            <a href="tel:1669" class="btn-real-call">
+                📞 กดยืนยันโทรออก 1669 ตอนนี้
+            </a>
+            <button type="button" class="btn-cancel" onclick="hideCallConfirm()">
+                ✕ ยกเลิก / ปิดหน้าต่าง (Cancel)
+            </button>
+        </div>
+    </div>
+
+    <footer style="background: #1F4E79; color: #FFFFFF; padding: 18px 15px; margin-top: 30px; border-top: 4px solid #C65911; font-family: 'Sarabun', sans-serif; font-size: 12.5px; border-radius: 8px;">
+        <div style="max-width: 600px; margin: 0 auto; line-height: 1.6;">
+            <strong>Elder CGF CaregiverFriends (เพื่อนดูแลผู้สูงวัย)</strong><br>
+            <span>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> — ให้บริการฟรีเพื่อสาธารณประโยชน์ ห้ามบุคคลภายนอกคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยเด็ดขาด (All Rights Reserved)</span>
+        </div>
+    </footer>
+
+    <script>
+        function showCallConfirm() { document.getElementById('callModal').classList.add('show'); }
+        function hideCallConfirm() { document.getElementById('callModal').classList.remove('show'); }
+        document.getElementById('callModal').addEventListener('click', function(e) { if(e.target === this) hideCallConfirm(); });
+    </script>
 </body>
 </html>
-
