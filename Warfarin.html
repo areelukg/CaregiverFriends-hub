@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elder CGF — ระบบคัดแยกอาหารผู้ทานยาวาร์ฟาริน (Warfarin Clinical Guide)</title>
+  <title>Elder CGF — ระบบคัดแยกอาหารและสมุนไพรสำหรับผู้ทานยาวาร์ฟาริน (Warfarin & CKD Guide)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,123 +15,173 @@
       --brand-amber: #C65911;
       --bg-main: #F4F7F9;
       --surface: #FFFFFF;
-      --surface-green: #F0F9F4;
-      --surface-yellow: #FFFDF2;
-      --surface-red: #FDF4F2;
+      --surface-green: #F2F9F2;
+      --surface-yellow: #FFFDF6;
+      --surface-red: #FDF5F2;
+      --surface-peach: #FCE4D6;
       --ink: #1F2937;
-      --ink-sub: #4B5563;
-      --border: #D1D5DB;
+      --ink-secondary: #4B5563;
+      --border: #D9E2EC;
       --radius: 12px;
-      --shadow: 0 2px 5px rgba(0,0,0,0.06);
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
+      font-family: 'Sarabun', sans-serif;
       background-color: var(--bg-main);
+      color: var(--ink);
       line-height: 1.6;
-      font-size: 16px;
+      font-size: 15.5px;
     }
-    .disclaimer-bar {
+    .top-disclaimer {
       background: var(--brand-navy);
       color: #FFFFFF;
-      padding: 10px 16px;
-      font-size: 13.5px;
+      padding: 9px 16px;
+      font-size: 13px;
       border-bottom: 3px solid var(--brand-amber);
     }
-    .disclaimer-inner {
+    .top-disclaimer-inner {
       max-width: 1200px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
     }
-    header.main-header {
+    .header-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      z-index: 50;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
     }
-    .header-box {
+    .header-inner {
       max-width: 1200px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 14px;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      background: var(--brand-navy);
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--brand-navy), var(--brand-teal));
       color: #fff;
       font-weight: 700;
+      border-radius: 10px;
       padding: 8px 12px;
-      border-radius: 8px;
       font-size: 18px;
     }
-    .lang-btn-group {
-      display: inline-flex;
-      background: #E5E7EB;
-      padding: 3px;
-      border-radius: 8px;
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+    .brand-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .lang-btn {
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
       padding: 6px 12px;
       border-radius: 6px;
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
-      color: var(--ink-sub);
     }
     .lang-btn.active {
       background: var(--brand-navy);
-      color: #FFFFFF;
+      color: #fff;
+      border-color: var(--brand-navy);
     }
-    .btn-emergency-nav {
+    .btn-sos {
       background: var(--brand-crimson);
       color: #fff;
-      text-decoration: none;
+      border: none;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-weight: 700;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 13.5px;
+      cursor: pointer;
     }
-    .container {
+    .main-wrap {
       max-width: 1200px;
       margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--brand-navy);
+      color: #fff;
+      border-color: var(--brand-navy);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
       padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
-    .rule-card {
+    .rule-item {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-left: 4px solid var(--brand-navy);
+      border-radius: var(--radius-sm);
+      padding: 14px;
       box-shadow: var(--shadow);
-      border-left: 5px solid var(--brand-navy);
+      border: 1px solid var(--border);
+      border-left-width: 5px;
     }
-    .rule-card.warn { border-left-color: var(--brand-crimson); background: var(--surface-red); }
-    .rule-card.teal { border-left-color: var(--brand-teal); background: var(--surface-green); }
-    .rule-card.amber { border-left-color: var(--brand-amber); background: var(--surface-yellow); }
-    .rule-title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .rule-desc { font-size: 13.5px; color: var(--ink-sub); margin: 0; }
+    .rule-item.teal { border-left-color: var(--brand-teal); background: var(--surface-green); }
+    .rule-item.amber { border-left-color: var(--brand-amber); background: var(--surface-yellow); }
+    .rule-item.crimson { border-left-color: var(--brand-crimson); background: var(--surface-red); }
+    .rule-title { font-weight: 700; font-size: 15px; margin-bottom: 5px; color: var(--ink); }
+    .rule-desc { font-size: 13.5px; color: var(--ink-secondary); margin: 0; }
     .filter-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -140,51 +190,74 @@
       margin-bottom: 20px;
       box-shadow: var(--shadow);
     }
-    .search-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
-      outline: none;
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
+    .search-input {
+      flex: 1 1 320px;
+      padding: 11px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
     .search-input:focus { border-color: var(--brand-navy); }
-    .chips-group {
+    .condition-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
     }
-    .chip {
+    .chip-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 8px 14px;
-      background: #F3F4F6;
-      border-radius: 999px;
+      background: #F8FAFC;
       border: 1.5px solid var(--border);
-      font-size: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .chip input { accent-color: var(--brand-teal); width: 16px; height: 16px; }
-    .chip.active-ckd { background: var(--surface-green); border-color: var(--brand-teal); color: var(--brand-teal); }
-    .chip.active-valve { background: #FEF3C7; border-color: var(--brand-amber); color: var(--brand-amber); }
-    .traffic-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .traffic-btn {
-      border: 1.5px solid var(--border);
+    .chip-label input { accent-color: var(--brand-teal); width: 16px; height: 16px; }
+    .traffic-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-tf {
       background: var(--surface);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: 700;
+      border: 1.5px solid var(--border);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
       font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .traffic-btn.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
-    .table-box {
+    .btn-tf.active-all { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .btn-tf.active-green { background: var(--brand-teal); color: #fff; border-color: var(--brand-teal); }
+    .btn-tf.active-yellow { background: var(--brand-amber); color: #fff; border-color: var(--brand-amber); }
+    .btn-tf.active-red-low { background: #991B1B; color: #fff; border-color: #991B1B; }
+    .btn-tf.active-red-high { background: var(--brand-crimson); color: #fff; border-color: var(--brand-crimson); }
+    .counter-text { font-size: 13px; font-weight: 700; color: var(--ink-secondary); }
+    .alert-banner {
+      display: none;
+      background: var(--surface-green);
+      border-left: 4px solid var(--brand-teal);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .alert-banner.show { display: block; }
+    .table-responsive {
       overflow-x: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -194,391 +267,1009 @@
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
-      min-width: 800px;
+      min-width: 860px;
     }
     table.data-table th {
       background: var(--brand-navy);
       color: #fff;
       padding: 12px 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      text-align: left;
     }
     table.data-table td {
-      padding: 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
       font-size: 14px;
+      vertical-align: top;
     }
-    .row-green { background: var(--surface-green); }
-    .row-yellow { background: var(--surface-yellow); }
-    .row-red { background: var(--surface-red); }
-    .pill {
+    table.data-table tr.row-green { background-color: var(--surface-green); }
+    table.data-table tr.row-yellow { background-color: var(--surface-yellow); }
+    table.data-table tr.row-red { background-color: var(--surface-red); }
+    .status-badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      color: #fff;
       font-size: 12px;
       font-weight: 700;
+      color: #fff;
       white-space: nowrap;
     }
-    .pill-green { background: var(--brand-teal); }
-    .pill-yellow { background: var(--brand-amber); }
-    .pill-red { background: var(--brand-crimson); }
+    .status-badge.green { background: var(--brand-teal); }
+    .status-badge.yellow { background: var(--brand-amber); }
+    .status-badge.red { background: var(--brand-crimson); }
+    .name-main { font-size: 15.5px; font-weight: 700; color: var(--brand-navy); margin-bottom: 3px; }
+    .name-sub { font-size: 12.5px; color: var(--ink-secondary); }
+    .ref-tag {
+      display: inline-block;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      margin-top: 5px;
+    }
     .ckd-tag {
       display: inline-block;
-      margin-top: 6px;
-      padding: 3px 6px;
+      padding: 3px 8px;
       border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .ckd-tag.low { background: #E6F4EA; color: #137333; }
+    .ckd-tag.med { background: #FEF7E0; color: #B06000; }
+    .ckd-tag.high { background: #FCE8E6; color: #C5221F; }
+    .warn-badge-ckd {
+      background: #FADBD8;
+      color: #9E2A2B;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .warn-badge-valve {
+      background: var(--surface-peach);
+      color: var(--brand-amber);
+      border-radius: 4px;
+      padding: 4px 8px;
       font-size: 12px;
       font-weight: 600;
-      background: #E5E7EB;
+      margin-top: 5px;
     }
-    .ckd-alert {
-      margin-top: 6px;
-      padding: 6px;
-      background: #FEE2E2;
-      color: #991B1B;
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-top: 6px solid var(--brand-crimson);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .btn-close {
+      background: #E2E8F0;
+      border: none;
+      padding: 6px 12px;
       border-radius: 6px;
-      font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
     }
+    .footer-bar {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 24px 20px;
+      margin-top: 40px;
+      border-top: 4px solid var(--brand-amber);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
   </style>
 </head>
 <body>
 
-  <!-- แถบแจ้งเตือนกฎหมายและการแพทย์ -->
-  <div class="disclaimer-bar">
-    <div class="disclaimer-inner">
-      <div id="txtDisclaimer">
-        ⚖️ <strong>ข้อกำหนดความปลอดภัย:</strong> คู่มือช่วยคัดกรองเบื้องต้นสำหรับผู้ดูแล อ้างอิง รพ.ศิริราช และสภาเภสัชกรรม <strong>ห้ามปรับลดหรือหยุดยาวาร์ฟารินเองโดยเด็ดขาด</strong>
+  <!-- Medical Disclaimer Header -->
+  <div class="top-disclaimer">
+    <div class="top-disclaimer-inner">
+      <div id="disclaimerTxt">
+        <strong>⚖️ ข้อกำหนดทางการแพทย์:</strong> แอปพลิเคชันนี้จัดทำขึ้นเพื่อช่วยคัดกรองเบื้องต้นตามคู่มือมาตรฐานของ รพ.ศิริราช และสถาบันโรคไตฯ <strong>มิใช่การสั่งการรักษา</strong> ห้ามปรับลดหรือหยุดยาวาร์ฟารินเองโดยเด็ดขาด
       </div>
-      <span style="font-family: monospace; font-size: 12px;">UPDATE: 11/12/2026</span>
+      <span style="font-size:11.5px; background:rgba(255,255,255,0.18); padding:2px 8px; border-radius:4px;">AUDIT: 11/12/2026</span>
     </div>
   </div>
 
-  <!-- แถบด้านบนของหน้าเว็บ -->
-  <header class="main-header">
-    <div class="header-box">
-      <div class="brand-wrap">
-        <span class="brand-logo">CGF</span>
+  <!-- Header -->
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">CGF</div>
         <div>
-          <h1 style="margin: 0; font-size: 18px; color: var(--brand-navy);" id="txtTitle">
-            Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน
-          </h1>
-          <p style="margin: 0; font-size: 12.5px; color: var(--ink-sub);">
-            อ้างอิง: คลินิกวาร์ฟาริน รพ.ศิริราช • MedPlant ม.มหิดล • สมาคมโรคไตแห่งประเทศไทย
-          </p>
+          <h1 class="brand-title" id="appHeadTitle">Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน</h1>
+          <p class="brand-subtitle" id="appHeadSub">อ้างอิง: คลินิกวาร์ฟาริน รพ.ศิริราช • MedPlant ม.มหิดล • สภาเภสัชกรรม • สถาบันโรคไตภูมิราชนครินทร์</p>
         </div>
       </div>
-      <div style="display: flex; gap: 10px; align-items: center;">
-        <div class="lang-btn-group">
-          <button class="lang-btn active" onclick="changeLang('th')">ไทย</button>
-          <button class="lang-btn" onclick="changeLang('en')">EN</button>
-          <button class="lang-btn" onclick="changeLang('zh')">中文</button>
+      <div class="header-actions">
+        <div style="background:#F1F5F9; padding:3px; border-radius:6px; display:inline-flex; gap:3px;">
+          <button type="button" class="lang-btn active" data-lang="th" onclick="setLang('th')">ไทย</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
         </div>
-        <a href="index.html" class="btn-emergency-nav">🚨 กลับหน้าฉุกเฉิน 1669</a>
+        <button type="button" class="btn-sos" onclick="openSosModal()" id="btnSosTxt">🚨 ฉุกเฉิน 1669 / สัญญาณเตือน</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- กฎเหล็ก 4 ข้อ -->
-    <div class="rules-grid">
-      <div class="rule-card teal">
-        <div class="rule-title" id="r1Title">1. ผักใบเขียวทานได้ แต่ต้องสม่ำเสมอเท่าเดิม</div>
-        <p class="rule-desc" id="r1Desc">ผักใบเขียวไม่ได้ห้ามกิน แต่ต้องกินปริมาณคงที่ทุกสัปดาห์ ห้ามกินเจกะทันหัน หรือดื่มน้ำผักปั่นเข้มข้นติดกันหลายวัน เพราะจะทำให้ค่าเลือด INR แกว่ง</p>
-      </div>
-      <div class="rule-card warn">
-        <div class="rule-title" id="r2Title">2. งดสมุนไพรสกัด แคปซูล และยาต้มหม้อ</div>
-        <p class="rule-desc" id="r2Desc">อันตรายเลือดออกในสมองหรือกระเพาะอาหาร มักเกิดจากสมุนไพรแคปซูล เช่น ขิงสกัด กระเทียมอัดเม็ด ขมิ้นชันสกัด หรือบอระเพ็ด</p>
-      </div>
-      <div class="rule-card amber">
-        <div class="rule-title" id="r3Title">3. ลิ้นหัวใจรั่ว: ต้องลวกสุก 100%</div>
-        <p class="rule-desc" id="r3Desc">ผักทุกชนิดที่จะรับประทานหรือทำน้ำปั่น ต้องลวกน้ำเดือดจัด 10-15 วินาที เพื่อฆ่าเชื้อแบคทีเรียไม่ให้เข้าสู่กระแสเลือดไปเกาะที่ลิ้นหัวใจ</p>
-      </div>
-      <div class="rule-card">
-        <div class="rule-title" id="r4Title">4. ห้ามนวดกดจุดรุนแรง หรือประคบร้อนจัด</div>
-        <p class="rule-desc" id="r4Desc">ยานวดสมุนไพร (เช่น น้ำมันไพล) ทาผิวเบาๆ ได้ แต่ห้ามบีบนวดกล้ามเนื้อแรงๆ เพราะจะเกิดรอยช้ำและเลือดออกในกล้ามเนื้อขนาดใหญ่ได้ง่าย</p>
-      </div>
-    </div>
+  <main class="main-wrap">
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="switchNavTab('tab-veg')" id="tBtn1">🚦 1. ผักกับข้าวประจำวัน (สารบบพืชผักไทย)</button>
+      <button type="button" class="tab-btn" onclick="switchNavTab('tab-herbs')" id="tBtn2">⚠️ 2. สมุนไพร & เครื่องเทศเสริมฤทธิ์ยา (เสี่ยงเลือดออก/ตาแตก)</button>
+      <button type="button" class="tab-btn" onclick="switchNavTab('tab-smoothie')" id="tBtn3">🍹 3. ผลไม้ & สูตรน้ำปั่นสมดุล 70:30 (ลิ้นหัวใจรั่ว)</button>
+      <button type="button" class="tab-btn" onclick="switchNavTab('tab-ckd')" id="tBtn4">🛡️ 4. สรุปอาหารปลอดภัย (วาร์ฟาริน + โรคไตเรื้อรัง)</button>
+    </nav>
 
-    <!-- ส่วนค้นหาและตัวกรอง -->
-    <div class="filter-panel">
-      <input type="search" id="txtSearch" class="search-input" placeholder="🔍 พิมพ์ชื่อผัก สมุนไพร หรือผลไม้ (เช่น บวบ, ฟัก, ขิง, ตำลึง, Gourd, Ginger, 丝瓜)..." oninput="renderTable()">
-      
-      <div class="chips-group">
-        <label class="chip" id="chipCkd">
-          <input type="checkbox" id="chkCkd" onchange="toggleFilterState()">
-          <span id="lblCkd">ผู้สูงอายุมีโรคไตเรื้อรังร่วมด้วย (ระวังโพแทสเซียม)</span>
-        </label>
-        <label class="chip" id="chipValve">
-          <input type="checkbox" id="chkValve" onchange="toggleFilterState()">
-          <span id="lblValve">มีโรคลิ้นหัวใจรั่ว (เน้นผักลวกสุก 100%)</span>
-        </label>
+    <!-- TAB 1 & 2 CONTAINER: VEGETABLES & HERBS SCREENING -->
+    <section id="tab-veg" class="tab-panel active">
+      <!-- 4 Golden Rules -->
+      <div class="rules-grid">
+        <div class="rule-item teal">
+          <div class="rule-title" id="r1T">1. กินผักใบเขียวในปริมาณเท่าเดิม สม่ำเสมอ</div>
+          <p class="rule-desc" id="r1D">ผักใบเขียวไม่ได้ห้ามกินเด็ดขาด แต่ต้องคุมปริมาณให้คงที่ทุกสัปดาห์ ไม่โหมกินเจหรือปั่นน้ำสดดื่ม เพราะทำให้ค่า INR แกว่ง</p>
+        </div>
+        <div class="rule-item crimson">
+          <div class="rule-title" id="r2T">2. งดสมุนไพรสกัด แคปซูล ยาต้มหม้อ</div>
+          <p class="rule-desc" id="r2D">อันตรายเลือดออกในสมองหรือกระเพาะ มักเกิดจากสมุนไพรกลุ่มเหง้าหรือเครื่องเทศในรูปสกัดเข้มข้น</p>
+        </div>
+        <div class="rule-item amber">
+          <div class="rule-title" id="r3T">3. ลิ้นหัวใจรั่ว: ต้องลวกเดือดจัด 10–15 วิ หรือปรุงสุก 100%</div>
+          <p class="rule-desc" id="r3D">เพื่อป้องกันแบคทีเรียเข้ากระแสเลือดไปที่ลิ้นหัวใจ (Infective Endocarditis)</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title" id="r4T">4. ห้ามนวดกดจุดรุนแรง หรือประคบร้อนจัด</div>
+          <p class="rule-desc" id="r4D">น้ำมันไพลทาผิวเบาๆ ได้ แต่ห้ามบีบนวดกล้ามเนื้อรุนแรงเพราะจะเกิดจ้ำเลือดขนาดใหญ่ใต้ผิวหนัง</p>
+        </div>
       </div>
 
-      <div class="traffic-btns">
-        <button class="traffic-btn active" id="btnAll" onclick="setTraffic('ALL')">ทั้งหมด</button>
-        <button class="traffic-btn" id="btnG" onclick="setTraffic('GREEN')">🟢 ไฟเขียว (วิตามินเคน้อย/ปลอดภัย)</button>
-        <button class="traffic-btn" id="btnY" onclick="setTraffic('YELLOW')">🟡 ไฟเหลือง (ทานคงที่/เว้นห่างยา 2 ชม.)</button>
-        <button class="traffic-btn" id="btnRL" onclick="setTraffic('RED_L')">🔴 ไฟแดง 3.1 (ต้านยา / เสี่ยงลิ่มเลือด)</button>
-        <button class="traffic-btn" id="btnRH" onclick="setTraffic('RED_H')">🔴 ไฟแดง 3.2 (เพิ่มฤทธิ์ยา / เสี่ยงเลือดออก)</button>
-      </div>
-    </div>
+      <!-- Filter Panel -->
+      <div class="filter-panel">
+        <div class="filter-row">
+          <input type="search" id="foodSearch" class="search-input" placeholder="🔍 ค้นหาชื่อผัก ผลไม้ สมุนไพร (เช่น บวบ, ตำลึง, ขิง, ขี้เหล็ก, Luffa, Ginger)..." oninput="renderTable()">
+          <div class="condition-chips">
+            <label class="chip-label" id="chipCkdLabel">
+              <input type="checkbox" id="chkCkdFilter" onchange="onConditionChange()">
+              <span id="lblCkdTxt">มีโรคไตเรื้อรังร่วมด้วย (CKD Filter)</span>
+            </label>
+            <label class="chip-label" id="chipValveLabel">
+              <input type="checkbox" id="chkValveFilter" onchange="onConditionChange()">
+              <span id="lblValveTxt">มีโรคลิ้นหัวใจรั่ว (เน้นลวกสุก 100%)</span>
+            </label>
+          </div>
+        </div>
 
-    <!-- ตารางแสดงผลข้อมูลอาหาร -->
-    <div class="table-box">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th style="width: 15%;">ระดับความปลอดภัย</th>
-            <th style="width: 25%;">ชื่อผัก / สมุนไพร</th>
-            <th style="width: 35%;">ผลต่อยาวาร์ฟาริน & วิธีเตรียมให้ปลอดภัย</th>
-            <th style="width: 25%;">คำแนะนำสำหรับโรคไต (CKD)</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div class="traffic-filters">
+            <button type="button" class="btn-tf active-all" id="fAll" onclick="setFilter('ALL')">ทั้งหมด</button>
+            <button type="button" class="btn-tf" id="fGreen" onclick="setFilter('GREEN')">🟢 ไฟเขียว (ปลอดภัย)</button>
+            <button type="button" class="btn-tf" id="fYellow" onclick="setFilter('YELLOW')">🟡 ไฟเหลือง (ทานคงที่/เว้น 2 ชม.)</button>
+            <button type="button" class="btn-tf" id="fRedLow" onclick="setFilter('RED_LOWER')">🔴 ไฟแดง 3.1 (ต้านยา / ลิ่มเลือด)</button>
+            <button type="button" class="btn-tf" id="fRedHigh" onclick="setFilter('RED_RAISE')">🔴 ไฟแดง 3.2 (เสริมยา / เลือดออก)</button>
+          </div>
+          <span class="counter-text" id="recordCount">แสดงรายการ</span>
+        </div>
+
+        <div class="alert-banner" id="condBanner"></div>
+      </div>
+
+      <!-- Main Data Table -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;" id="th1">ระดับความปลอดภัย</th>
+              <th style="width: 25%;" id="th2">รายชื่อผัก / สมุนไพร (TH / EN / ZH)</th>
+              <th style="width: 23%;" id="th3">ผลต่อยาวาร์ฟาริน & แหล่งอ้างอิง</th>
+              <th style="width: 24%;" id="th4">วิธีปรุง & ปริมาณที่ปลอดภัยต่อมื้อ</th>
+              <th style="width: 14%;" id="th5">เกณฑ์โรคไต (โพแทสเซียม)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: SMOOTHIE & FRUITS -->
+    <section id="tab-smoothie" class="tab-panel">
+      <div class="card">
+        <h2 style="color:var(--brand-navy); margin-top:0;">🍹 ผลไม้ปลอดภัย & สูตรน้ำปั่นสมดุล 70:30 สำหรับผู้ทานยาวาร์ฟาริน</h2>
+        <p style="color:var(--ink-secondary); font-size:14px;">อ้างอิง: คู่มือคลินิกวาร์ฟาริน คณะแพทยศาสตร์ศิริราชพยาบาล</p>
+        
+        <div class="rules-grid">
+          <div class="rule-item teal">
+            <div class="rule-title">มะละกอสุก (3–4 ชิ้นคำ)</div>
+            <p class="rule-desc">ในมะละกอสุก เอนไซม์ปาเปนลดลงเหลือน้อยมาก ทานเป็นชิ้นคำหลังอาหารช่วยขับถ่ายได้ดีและปลอดภัย (แต่ต้องงดส้มตำมะละกอดิบเพราะยางปาเปนเสริมฤทธิ์ยา)</p>
+          </div>
+          <div class="rule-item teal">
+            <div class="rule-title">สับปะรดภูแล/ตราดสีทอง (เฉือนแกนทิ้ง)</div>
+            <p class="rule-desc">เอนไซม์โบรมีเลนต้านเกล็ดเลือดจะเข้มข้นที่สุดที่แกนกลาง ให้เฉือนแกนกลางทิ้ง ทานเฉพาะเนื้อผลครั้งละ 3–5 ชิ้นคำ</p>
+          </div>
+          <div class="rule-item amber">
+            <div class="rule-title">กล้วยน้ำว้าสุก (วันละ 1/2 ถึง 1 ลูก)</div>
+            <p class="rule-desc">ทานในปริมาณพอเหมาะและสม่ำเสมอ เพื่อไม่ให้รบกวนฤทธิ์ยา (หากมีโรคไตระยะ 4–5 ควรงดเพราะโพแทสเซียมสูง)</p>
+          </div>
+          <div class="rule-item crimson">
+            <div class="rule-title">⛔ ผลไม้ที่ต้องหลีกเลี่ยงเด็ดขาด</div>
+            <p class="rule-desc"><strong>ส้มโอ, เกรปฟรุต, แครนเบอร์รี, ทับทิมเข้มข้น, มะม่วงสุกปริมาณมาก</strong> เนื่องจากยับยั้งเอนไซม์ตับ CYP2C9 ทำให้ยาวาร์ฟารินคั่งในเลือด เสี่ยงเลือดออกรุนแรง</p>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-green); border:2px solid var(--brand-teal); border-radius:8px; padding:18px; margin-top:16px;">
+          <h3 style="color:var(--brand-teal); margin-top:0;">สูตรน้ำปั่นสมดุลฤทธิ์เย็น 70% : อุ่น 30% (แก้วเล็ก 150–200 มล.)</h3>
+          <p style="font-size:14px;"><strong>🌿 กลุ่มฤทธิ์เย็น (70%):</strong> ใบอ่อมแซบ 4 ใบ + ใบโสมไทย 3 ใบ + ใบเสลดพังพอนตัวเมีย 2 ใบ <span style="color:var(--brand-crimson); font-weight:700;">(ต้องนำทั้ง 9 ใบนี้ไปลวกน้ำเดือดจัด 10 วินาทีก่อนปั่นเสมอเพื่อฆ่าเชื้อโรค)</span> + กล้วยน้ำว้าสุก 1/2 ลูก + มะละกอสุก 3 ชิ้นคำ + น้ำมะนาว 1 ช้อนชา + น้ำต้มใบเตย 100 มล.</p>
+          <p style="font-size:14px;"><strong>🔥 กลุ่มฤทธิ์อุ่น (30% เพื่อไม่ให้อืดท้อง):</strong> สับปะรดเฉือนแกนทิ้ง 2 ชิ้นคำ + น้ำมะขามเปียกต้มสุก 1 ช้อนโต๊ะ + ใบโหระพาลวกผ่านน้ำร้อน 2 ใบ</p>
+          <div style="background:#fff; padding:10px 14px; border-radius:6px; border-left:4px solid var(--brand-amber); font-size:13.5px;">
+            ⏰ <strong>วิธีดื่มที่ปลอดภัย:</strong> ดื่มสัปดาห์ละ 3 วันอย่างสม่ำเสมอ (เช่น จันทร์-พุธ-ศุกร์) และต้องดื่ม<strong>ห่างจากมื้อยาวาร์ฟารินอย่างน้อย 2 ชั่วโมง</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMORBIDITY (WARFARIN + CKD) -->
+    <section id="tab-ckd" class="tab-panel">
+      <div class="card">
+        <h2 style="color:var(--brand-navy); margin-top:0;">🛡️ ทางเลือกที่ปลอดภัยที่สุดสำหรับผู้สูงอายุที่มีหลายโรคควบคู่ (วาร์ฟาริน + โรคไตเรื้อรัง)</h2>
+        <p style="color:var(--ink-secondary); font-size:14px;">ผ่านเกณฑ์ความปลอดภัยของทั้ง คลินิกวาร์ฟาริน รพ.ศิริราช (วิตามินเคต่ำ) และ รพ.สถาบันโรคไตภูมิราชนครินทร์ (โพแทสเซียมต่ำ-ปานกลาง)</p>
+        
+        <table class="data-table" style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>หมวดอาหาร</th>
+              <th>รายการอาหารที่ปลอดภัยที่สุด</th>
+              <th>วิธีปรุงและปริมาณต่อมื้อ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-green">
+              <td><strong>🥇 ผักจานหลักอันดับ 1</strong></td>
+              <td><strong>บวบ (เหลี่ยม, หอม), สายบัว, เห็ดหูหนู (ขาว/ดำ)</strong></td>
+              <td>ลวก ผัดใส่ไข่ หรือแกงเลียง มื้อละ 1 ทัพพีสุก (โพแทสเซียมต่ำ + วิตามินเคต่ำ ไม่ตีกับยาและไม่ทำร้ายไต)</td>
+            </tr>
+            <tr class="row-yellow">
+              <td><strong>🥈 ผักจานหลักอันดับ 2</strong></td>
+              <td><strong>ฟักเขียว, แตงกวาปอกเปลือก, น้ำเต้า, มะเขือยาว, มะเขือขาวเปาะ</strong></td>
+              <td>หั่นชิ้นต้มเทน้ำทิ้ง 1 รอบก่อนนำมาผัดหรือต้มจืด มื้อละ 1 ทัพพีสุก (ตักทานแต่เนื้อผัก ห้ามซดน้ำแกง)</td>
+            </tr>
+            <tr class="row-green">
+              <td><strong>🌿 ผักชูกลิ่นลดเค็ม</strong></td>
+              <td><strong>ใบโหระพา, ใบกะเพรา, ใบแมงลัก, หอมหัวใหญ่, ขิงซอย 1 ช้อนโต๊ะ</strong></td>
+              <td>ใช้ใส่ในกับข้าว 1 กำมือเล็ก เพื่อเพิ่มกลิ่นหอมแทนการใช้น้ำปลาหรือซีอิ๊วโซเดียมสูง</td>
+            </tr>
+            <tr class="row-green">
+              <td><strong>🍐 ผลไม้ช่วยขับถ่าย</strong></td>
+              <td><strong>แอปเปิ้ลปอกเปลือก (1 ผลเล็ก), สาลี่ (ครึ่งผล), แตงโม (6 ชิ้นคำ), มะละกอสุก (3–4 ชิ้นคำ)</strong></td>
+              <td>ทานเป็นผลไม้สดหลังอาหารในปริมาณคงที่ โพแทสเซียมต่ำ และไม่ทำให้ค่า INR แกว่ง</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background:var(--surface-red); border:2px solid var(--brand-crimson); border-radius:8px; padding:16px; margin-top:20px;">
+          <h3 style="color:var(--brand-crimson); margin-top:0;">⛔ กฎเหล็ก: ยาความดัน/โรคหัวใจ กับสมุนไพรอันตราย (สภาเภสัชกรรม)</h3>
+          <p style="font-size:14px; margin-bottom:8px;">1. <strong>ยาลดความดันกลุ่ม ACEI/ARB (Enalapril, Losartan) หรือยาขับปัสสาวะ Spironolactone:</strong> ห้ามกินร่วมกับ <em>หญ้าหนวดแมว, หญ้าไผ่น้ำ, ลูกยอ หรือน้ำกระเจี๊ยบแดงเข้มข้น</em> เพราะทำให้โพแทสเซียมในเลือดสูงเกินพิกัดจนหัวใจหยุดเต้นเฉียบพลัน</p>
+          <p style="font-size:14px; margin-bottom:0;">2. <strong>ยาโรคหัวใจ Digoxin:</strong> ห้ามกินร่วมกับ <em>ยาระบายมะขามแขก หรือชุมเห็ดเทศ</em> ติดต่อกันนานๆ เพราะเร่งการสูญเสียโพแทสเซียม นำไปสู่พิษจากยา Digoxin จนหัวใจวายได้</p>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- Emergency 1669 Modal -->
+  <div class="modal-overlay" id="sosModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="color:var(--brand-crimson); margin:0;" id="mTitle">🚨 สายด่วน 1669 & อาการเตือนผู้ทานยาวาร์ฟาริน</h2>
+        <button type="button" class="btn-close" onclick="closeSosModal()">✕ ปิด</button>
+      </div>
+      <div style="background:#FEE2E2; padding:12px; border-radius:6px; color:#991B1B; font-size:14px; margin-bottom:14px;">
+        📞 <strong>สายด่วนแพทย์ฉุกเฉินไทย: โทร 1669 (ฟรี 24 ชม.)</strong><br>
+        แจ้งทันที: <em>"ผู้สูงอายุรับประทานยาละลายลิ่มเลือดวาร์ฟาริน มีอาการผิดปกติ"</em> พร้อมเตรียมซองยาให้เจ้าหน้าที่
+      </div>
+      <div class="rules-grid">
+        <div class="rule-item crimson">
+          <div class="rule-title">🩸 1. เลือดออกผิดปกติ (INR สูงเกิน)</div>
+          <ul style="padding-left:18px; font-size:13.5px; margin:0;">
+            <li>เลือดออกตามไรฟัน หรือเลือดกำเดาไหลไม่หยุดเกิน 10 นาที</li>
+            <li>อุจจาระสีดำเหนียวเหมือนยางมะตอย หรือปัสสาวะสีแดง</li>
+            <li>จ้ำเลือดขนาดใหญ่ตามตัวโดยไม่ได้กระแทกแรง</li>
+            <li>อาเจียนเป็นเลือด หรือปวดหัวรุนแรงหลังหกล้ม</li>
+          </ul>
+        </div>
+        <div class="rule-item amber">
+          <div class="rule-title">🧠 2. ลิ่มเลือดอุดตัน (INR ต่ำเกิน - FAST)</div>
+          <ul style="padding-left:18px; font-size:13.5px; margin:0;">
+            <li><strong>F (Face):</strong> มุมปากตก หน้าเบี้ยว ยิ้มไม่เท่ากัน</li>
+            <li><strong>A (Arm):</strong> แขนขาอ่อนแรง ยกไม่ขึ้น ชาครึ่งซีก</li>
+            <li><strong>S (Speech):</strong> พูดไม่ชัด ลิ้นแข็ง สับสน</li>
+            <li><strong>T (Time):</strong> รีบโทร 1669 นำส่ง รพ. ภายใน 4.5 ชม.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:16px;">
+        <a href="tel:1669" style="background:var(--brand-crimson); color:#fff; padding:10px 24px; border-radius:8px; text-decoration:none; font-weight:700; display:inline-block;">📞 ยืนยันโทรออก 1669 ทันที</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Legal Footer -->
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:10px; margin-bottom:12px;">
+        <strong style="font-size:15px;">🛡️ ประกาศลิขสิทธิ์และการคุ้มครองทางกฎหมาย</strong>
+        <span style="background:rgba(255,255,255,0.15); padding:3px 10px; border-radius:4px; font-weight:700; font-size:12px;">FREE PUBLIC ACCESS</span>
+      </div>
+      <p style="margin:0 0 8px 0;">
+        สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> (Elder CGF เพื่อนดูแลผู้สูงวัย) — ฟังก์ชันพื้นฐานการคัดกรองและการดูแลสุขภาพเบื้องต้นเปิดให้ประชาชนและผู้ดูแล (Caregiver) ใช้งานฟรีเพื่อสาธารณประโยชน์ ไม่อนุญาตให้บุคคลภายนอกนำส่วนหนึ่งส่วนใดไปคัดลอก ทำซ้ำ ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยไม่ได้รับอนุญาต (All Rights Reserved)
+      </p>
+      <p style="margin:0; font-size:12.5px; color:#D9E2EC;">
+        <strong>เอกสารและมาตรฐานอ้างอิง:</strong> คณะแพทยศาสตร์ศิริราชพยาบาล, โรงพยาบาลสถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม, ศูนย์ข้อมูลสมุนไพร ม.มหิดล (MedPlant), สำนักโภชนาการ กรมอนามัย, สถาบันโภชนาการ ม.มหิดล และสำนักงานคณะกรรมการอาหารและยา (อย.)
+      </p>
+    </div>
+  </footer>
+
   <script>
-    const FOOD_ITEMS = [
+    // =========================================================================
+    // COMPLETE VERIFIED CLINICAL DATASET (30+ Groups from Official Manuals)
+    // =========================================================================
+    const CLINICAL_ITEMS = [
+      // GREEN GROUP (Low Vitamin K - Safe)
       {
-        id: "1",
-        color: "GREEN",
-        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
-        nameTh: "บวบ (บวบเหลี่ยม, บวบหอม)",
-        nameEn: "Luffa / Angled Gourd",
+        id: "g1",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "บวบ (บวบเหลี่ยม, บวบหอม, บวบงู)",
+        nameEn: "Luffa / Angled Gourd / Sponge Gourd",
         nameZh: "丝瓜 (Sīguā)",
-        effect: "วิตามินเคน้อยมาก ไม่รบกวนยาวาร์ฟาริน ย่อยง่าย สบายท้อง ลวกหรือผัดสุกมื้อละ 1-2 ทัพพี",
-        ckdStatus: "🟢 โรคไต: ไฟเขียว (โพแทสเซียมต่ำมาก)",
-        isHighK: false
+        mech: "วิตามินเคน้อยมาก ไม่รบกวนยาวาร์ฟาริน ย่อยง่าย สบายท้อง เพิ่มกากใยอ่อนนุ่ม",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ผัดบวบใส่ไข่ ลวกจิ้มน้ำพริก แกงเลียง มื้อละ 1–2 ทัพพีสุก (80–160 กรัม)",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: ไฟเขียว (K ต่ำ <100 มก.)",
+        ckdNote: "ปลอดภัยต่อไตทุกระยะ",
+        valveNote: "ปรุงสุก 100%"
       },
       {
-        id: "2",
-        color: "GREEN",
-        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
-        nameTh: "ฟักเขียว / น้ำเต้า / แตงกวาปอกเปลือก",
+        id: "g2",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "ฟักเขียว (ฟักแฟง) / น้ำเต้า / แตงกวาปอกเปลือก",
         nameEn: "Winter Melon / Bottle Gourd / Peeled Cucumber",
-        nameZh: "冬瓜 / 葫芦 / 去皮黄瓜",
-        effect: "วิตามินเคน้อย ปลอดภัยต่อวาร์ฟาริน ต้มจืดหรือผัดสุก 1 ทัพพี",
-        ckdStatus: "🟡 โรคไต: ไฟเหลือง (หั่นต้มเทน้ำทิ้ง 1 รอบ)",
-        isHighK: false
+        nameZh: "冬瓜 (Dōngguā) / 葫芦 / 去皮黄瓜",
+        mech: "วิตามินเคน้อยมาก ไม่ทำให้ค่า INR แกว่ง ดับกระหายคลายร้อน ย่อยง่าย",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ต้มจืดฟักเขียวหมูสับ ผัดแตงกวาใส่ไข่ ต้มจืดน้ำเต้า มื้อละ 1 ทัพพีสุก",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง (K ปานกลาง)",
+        ckdNote: "หั่นต้มเทน้ำทิ้ง 1 รอบก่อนปรุง ตักทานแต่เนื้อผัก ห้ามซดน้ำแกง",
+        valveNote: "ต้มสุก 100%"
       },
       {
-        id: "3",
-        color: "GREEN",
-        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
-        nameTh: "เห็ดหูหนู / สายบัว",
-        nameEn: "Wood Ear Mushroom / Lotus Stem",
-        nameZh: "木耳 (Mù'ěr) / 藕带",
-        effect: "วิตามินเคต่ำ ช่วยระบายท้อง ผัดไข่หรือต้มสุก 1 ทัพพี",
-        ckdStatus: "🟢 โรคไต: ไฟเขียว (โพแทสเซียมต่ำ)",
-        isHighK: false
+        id: "g3",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "สายบัว / ไหลบัว / หยวกกล้วย / เห็ดหูหนู (ขาว/ดำ)",
+        nameEn: "Lotus Stem / Banana Stem / Wood Ear Mushroom",
+        nameZh: "藕带 / 香蕉芯 / 木耳 (Mù'ěr)",
+        mech: "วิตามินเคต่ำมาก กากใยสูง ช่วยขับถ่ายโดยไม่ทำให้เลือดข้นแข็งตัว",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "แกงส้มสายบัว ผัดเห็ดหูหนูใส่ไข่ มื้อละ 1 ทัพพีสุก",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: ไฟเขียว (เห็ดหูหนู K ต่ำ)",
+        ckdNote: "เห็ดหูหนูปลอดภัยต่อโรคไต (ระวัง: ห้ามสับสนกับรากบัว/เม็ดบัวซึ่ง K สูง)",
+        valveNote: "ต้องต้มสุก 100% ห้ามกินสายบัวดิบ"
       },
       {
-        id: "4",
-        color: "GREEN",
-        pill: { th: "🟢 ไฟเขียว (ระวังโรคไต)", en: "🟢 Green (CKD Caution)", zh: "🟢 绿灯 (肾病注意)" },
-        nameTh: "ฟักทอง / แครอท / กะหล่ำดอก",
-        nameEn: "Pumpkin / Carrot / Cauliflower",
-        nameZh: "南瓜 / 胡萝卜 / 花椰菜",
-        effect: "วิตามินเคน้อย ไม่รบกวนยาวาร์ฟาริน ทานต้มสุกมื้อละ 1 ทัพพี",
-        ckdStatus: "🔴 โรคไต: ไฟแดง (โพแทสเซียมสูงมาก งดในไตระยะ 4-5)",
-        isHighK: true
+        id: "g4",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ระวังโรคไต)", en: "🟢 Green (Watch CKD)", zh: "🟢 绿灯 (肾病需控)" },
+        nameTh: "ฟักทอง / แครอท / กะหล่ำดอก / หัวไชเท้า (ต้มสุก)",
+        nameEn: "Pumpkin / Carrot / Cauliflower / Radish",
+        nameZh: "南瓜 / 胡萝卜 / 花椰菜 / 白萝卜",
+        mech: "วิตามินเคน้อย ปลอดภัยต่อวาร์ฟาริน แต่สะสมโพแทสเซียมสูง",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ผัดฟักทองใส่ไข่ ต้มซุปแครอท มื้อละ 1 ทัพพีสุก",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: ไฟแดง (K สูง >200 มก.)",
+        ckdNote: "⚠️ ปลอดภัยต่อวาร์ฟาริน แต่โพแทสเซียมสูงมาก โรคไตระยะ 4–5 ควรงด",
+        valveNote: "ปรุงสุก 100%"
       },
       {
-        id: "5",
-        color: "YELLOW",
-        pill: { th: "🟡 ไฟเหลือง (เว้นห่างยา 2 ชม.)", en: "🟡 Yellow (Space 2h)", zh: "🟡 黄灯 (间隔2小时)" },
-        nameTh: "กระเจี๊ยบเขียว",
-        nameEn: "Okra",
-        nameZh: "秋葵 (Qiūkuí)",
-        effect: "มีเมือกเหนียวที่อาจไปดูดซับยาวาร์ฟาริน ต้องทานห่างจากมื้อยาวาร์ฟารินอย่างน้อย 2 ชั่วโมง ทานลวกสุกมื้อละ 3-5 ฝัก",
-        ckdStatus: "🟢 โรคไต: โพแทสเซียมต่ำ ทานได้",
-        isHighK: false
+        id: "g5",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "มะเขือยาว / มะเขือขาวเปาะ (ปรุงสุก)",
+        nameEn: "Long Purple Eggplant / White Round Eggplant",
+        nameZh: "长茄子 / 白茄子",
+        mech: "วิตามินเคน้อย ลดคอเลสเตอรอล เคี้ยวง่าย ชุ่มชื้นในลำไส้",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "มะเขือยาวเผา หรือผัดเต้าเจี้ยว มื้อละ 1 ทัพพีสุก",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง (K ปานกลาง)",
+        ckdNote: "มะเขือยาวต้มเทน้ำทิ้งทานได้ (แต่งดมะเขือพวง/มะเขือเทศที่ K สูงมาก)",
+        valveNote: "ผัดหรือเผาสุกนิ่ม"
       },
       {
-        id: "6",
-        color: "YELLOW",
-        pill: { th: "🟡 ไฟเหลือง (ชูกลิ่นคงที่)", en: "🟡 Yellow (Garnish Only)", zh: "🟡 黄灯 (适量调味)" },
-        nameTh: "ใบกะเพรา / โหระพา / แมงลัก",
-        nameEn: "Holy Basil / Sweet Basil",
-        nameZh: "打抛叶 / 罗勒叶",
-        effect: "ใช้ใส่ผัดกะเพราหรือแกงเพื่อชูกลิ่น 1 กำมือเล็กได้ ห้ามนำมาปั่นน้ำสดดื่มเป็นแก้ว",
-        ckdStatus: "🟢 โรคไต: ไฟเขียว ช่วยลดการใช้เกลือและน้ำปลา",
-        isHighK: false
+        id: "g6",
+        group: "GREEN",
+        badge: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "ขมิ้นขาว / ดอกกระเจียว / หน่อปุด / หอมหัวใหญ่",
+        nameEn: "White Turmeric / Siam Tulip / Onion",
+        nameZh: "白姜黄 / 郁金香花 / 洋葱",
+        mech: "ขับลมในลำไส้ สมานแผลกระเพาะอาหาร ไม่มีวิตามินเครบกวนยา",
+        ref: "รพ.ศิริราช & สภาเภสัชกรรม",
+        serving: "ขมิ้นขาวสด 3–5 แว่น หรือดอกกระเจียวลวก ครึ่งถึง 1 ทัพพี",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง (หอมใหญ่ K ปานกลาง)",
+        ckdNote: "หอมหัวใหญ่ช่วยชูกลิ่นหวานธรรมชาติแทนการใช้น้ำตาลและเกลือ",
+        valveNote: "ลวกน้ำเดือดจัดก่อนทาน"
+      },
+
+      // YELLOW GROUP (Moderate Vit K / Space 2 Hours)
+      {
+        id: "y1",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (เว้นห่างยา 2 ชม.)", en: "🟡 Yellow (Space 2h)", zh: "🟡 黄灯 (间隔2小时)" },
+        nameTh: "กระเจี๊ยบเขียว / ผักกาดหอม / เมล็ดแมงลัก (แช่พอง 100%)",
+        nameEn: "Okra / Lettuce / Sweet Basil Seeds",
+        nameZh: "秋葵 / 生菜 / 兰香子",
+        mech: "วิตามินเคปานกลาง เมือกเพกตินเคลือบกระเพาะ แต่อาจลดการดูดซึมยา",
+        ref: "รพ.ศิริราช & สภาเภสัชกรรม",
+        serving: "กระเจี๊ยบเขียวลวก 3–5 ฝัก กฎสำคัญ: ต้องทานห่างจากมื้อยาวาร์ฟารินอย่างน้อย 2 ชม.",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: โพแทสเซียมต่ำ",
+        ckdNote: "ทานกระเจี๊ยบเขียวลวกได้สบายใจ",
+        valveNote: "ลวกสุก 100%"
       },
       {
-        id: "7",
-        color: "RED_L",
-        pill: { th: "🔴 ไฟแดง 3.1 (ต้านยา/เสี่ยงลิ่มเลือด)", en: "🔴 Red 3.1 (Lowers Warfarin)", zh: "🔴 红灯 3.1 (降低药效)" },
-        nameTh: "ลูกยอ / น้ำลูกยอ",
-        nameEn: "Noni / Noni Juice",
-        nameZh: "诺丽果 (Nuòlìguǒ)",
-        effect: "⛔ ห้ามเด็ดขาด: มีวิตามินเคสูงมาก ต้านฤทธิ์ยาวาร์ฟาริน ทำให้เลือดแข็งตัวเป็นลิ่มอุดตัน",
-        ckdStatus: "⛔ โรคไต: ห้ามเด็ดขาด โพแทสเซียมสูงจัดทำให้หัวใจหยุดเต้น",
-        isHighK: true
+        id: "y2",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (ทานชูกลิ่นคงที่)", en: "🟡 Yellow (Culinary Garnish)", zh: "🟡 黄灯 (适量调味)" },
+        nameTh: "ใบกะเพรา (ขาว/แดง) / ใบโหระพา / ใบแมงลัก",
+        nameEn: "Holy Basil / Sweet Basil / Lemon Basil",
+        nameZh: "打抛叶 / 罗勒 / 柠檬罗勒",
+        mech: "วิตามินเคมากใน 100 กรัม แต่ใช้ปรุงกลิ่นในปริมาณน้อยคงที่ได้ปลอดภัย",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ใส่ในผัดกะเพรา แกงเลียง มื้อละ 1 กำมือเล็ก (ห้ามนำมาปั่นสดดื่มเป็นแก้ว)",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: โพแทสเซียมต่ำ",
+        ckdNote: "ช่วยชูกลิ่นหอมทำให้อาหารอร่อยโดยไม่ต้องเติมเกลือหรือน้ำปลา",
+        valveNote: "ต้องผ่านความร้อนสุก"
       },
       {
-        id: "8",
-        color: "RED_L",
-        pill: { th: "🔴 ไฟแดง 3.1 (วิตามินเคสูงมาก)", en: "🔴 Red 3.1 (High Vit K)", zh: "🔴 红灯 3.1 (极高维生素K)" },
-        nameTh: "ตำลึง / ผักบุ้ง / คะน้า / บรอกโคลี / ชะอม / กระถิน",
-        nameEn: "Ivy Gourd / Morning Glory / Kale / Broccoli",
-        nameZh: "红瓜 / 空心菜 / 芥兰 / 西兰花",
-        effect: "มีวิตามินเคสูงที่สุด ต้านฤทธิ์ยา หากเคยทานอยู่เดิมให้จำกัดไม่เกินครึ่งทัพพี ห้ามกินเป็นจานใหญ่",
-        ckdStatus: "บรอกโคลีโพแทสเซียมสูง ส่วนตำลึงโพแทสเซียมต่ำแต่ติดเรื่องวิตามินเค",
-        isHighK: false
+        id: "y3",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (เว้นห่างยา 2 ชม.)", en: "🟡 Yellow (Tannin Space 2h)", zh: "🟡 黄灯 (单宁-隔2小时)" },
+        nameTh: "โคลงเคลง (ส้มบุญ) / เสม็ดแดง (ผักเม็ก) / ยอดมะม่วงหิมพานต์ / ใบโพอ่อน",
+        nameEn: "Melastoma / Syzygium / Cashew Shoots / Bodhi Leaves",
+        nameZh: "野牡丹 / 腰果嫩叶 / 菩提叶",
+        mech: "รสเปรี้ยวอมฝาด แทนนินสูง จับตัวกับยาและธาตุเหล็กทำให้ดูดซึมลดลง",
+        ref: "สภาเภสัชกรรม & MedThai",
+        serving: "ลวกน้ำร้อนทานเป็นผักเคียงมื้อละ 3–5 ยอด ต้องทานห่างจากยาวาร์ฟาริน 2 ชม.",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง (ทานปริมาณน้อย)",
+        ckdNote: "ลวกเทน้ำทิ้งก่อนรับประทาน",
+        valveNote: "ลวกน้ำร้อนสุก 100%"
       },
       {
-        id: "9",
-        color: "RED_L",
-        pill: { th: "🔴 ไฟแดง 3.1 (ต้านยารุนแรง)", en: "🔴 Red 3.1 (Strong Decrease)", zh: "🔴 红灯 3.1 (严重降效)" },
-        nameTh: "กระชายดำ / บอระเพ็ด",
-        nameEn: "Black Galingale / Tinospora",
+        id: "y4",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (ต้องลวกสุก 100%)", en: "🟡 Yellow (Blanch 100%)", zh: "🟡 黄灯 (焯烫熟食)" },
+        nameTh: "ดอกแค (แคบ้าน/แคนา) / ดอกขจร / ผักกูด / ผักแว่น / ผักพายน้อย / ก้านจอง",
+        nameEn: "Sesbania Flower / Cowslip Creeper / Fern Shoot / Water Clover",
+        nameZh: "大花田菁 / 夜来香花 / 菜蕨 / 苹",
+        mech: "วิตามินเคปานกลาง ผักน้ำมีความเสี่ยงพยาธิและแบคทีเรียเข้ากระแสเลือด",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ลวกต้มสุก 100% มื้อละไม่เกิน ครึ่งทัพพีสุก (40 กรัม) ห้ามกินดิบเด็ดขาด",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง (ลวกเทน้ำทิ้ง)",
+        ckdNote: "การลวกช่วยสลายเอนไซม์ทำลายวิตามินบี 1 ในผักกูดและลดโพแทสเซียม",
+        valveNote: "⚠️ ห้ามกินดิบเด็ดขาด ต้มสุก 100%"
+      },
+      {
+        id: "y5",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (ปรุงต้มยำปกติ)", en: "🟡 Yellow (Culinary Spice)", zh: "🟡 黄灯 (适量香料)" },
+        nameTh: "ข่า / ตะไคร้ / ใบมะกรูด / มะแขว่น",
+        nameEn: "Galangal / Lemongrass / Kaffir Lime Leaves / Zanthoxylum",
+        nameZh: "高良姜 / 香茅 / 青柠叶 / 花椒",
+        mech: "น้ำมันหอมระเหยมีฤทธิ์ต้านเกล็ดเลือดอ่อนๆ ปลอดภัยเมื่อใช้ปรุงรสอาหาร",
+        ref: "คู่มือสารบบสมุนไพร & ศิริราช",
+        serving: "ใช้ต้มยำหรือพริกแกงตามปกติ ห้ามต้มดื่มเป็นหม้อเข้มข้นต่างน้ำ",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: แต่งกลิ่นลดเค็มได้",
+        ckdNote: "ผู้ป่วยโรคไตห้ามซดน้ำต้มยำ",
+        valveNote: "ต้มสุกในอาหาร"
+      },
+      {
+        id: "y6",
+        group: "YELLOW",
+        badge: { th: "🟡 ไฟเหลือง (ลวกเดือด 10 วิ)", en: "🟡 Yellow (Blanch 10s)", zh: "🟡 黄灯 (沸水焯10秒)" },
+        nameTh: "อ่อมแซบ (ตำลึงหวาน) / ใบโสมไทย / เสลดพังพอนตัวเมีย (พญายอ)",
+        nameEn: "Ganges Primrose / Talinum / Clinacanthus",
+        nameZh: "十万错 / 土人参叶 / 忧遁草",
+        mech: "พืชฤทธิ์เย็น วิตามินเคปานกลาง-สูง หากปั่นสดปริมาณมากจะทำให้ INR ตก",
+        ref: "คลินิกวาร์ฟาริน & คู่มือสารบบสมุนไพร",
+        serving: "ทำน้ำปั่นรวมกันไม่เกิน 5–8 ใบ ต้องลวกน้ำเดือดจัด 10 วินาทีก่อนปั่นเสมอ",
+        ckdStatus: "MED",
+        ckdBadge: "🟡 ไต: ไฟเหลือง",
+        ckdNote: "โรคไตระยะท้ายควรงดน้ำผักปั่น",
+        valveNote: "ลวกน้ำเดือดจัด 10–15 วินาที"
+      },
+
+      // RED GROUP 3.1 (High Vitamin K / Lowers INR / Clot Risk)
+      {
+        id: "r1",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (ต้านยา/ลิ่มเลือด)", en: "🔴 Red 3.1 (Lowers INR)", zh: "🔴 红灯 3.1 (降低INR/血栓)" },
+        nameTh: "ลูกยอ / น้ำลูกยอ / ใบยอ",
+        nameEn: "Noni Fruit / Noni Juice / Noni Leaf",
+        nameZh: "诺丽果 / 诺丽汁 / 诺丽叶",
+        mech: "วิตามินเคสูงมาก ต้านการทำงานของยาวาร์ฟารินโดยตรง ทำให้เลือดแข็งตัวเป็นลิ่มอุดตัน",
+        ref: "สภาเภสัชกรรม & สถาบันโรคไตฯ",
+        serving: "⛔ งดดื่มน้ำลูกยอและผลิตภัณฑ์ยอสกัดทุกชนิด และเลี่ยงการทานแกงใบยอปริมาณมาก",
+        ckdStatus: "HIGH",
+        ckdBadge: "⛔ ไต: ห้ามเด็ดขาด (K สูงจัด)",
+        ckdNote: "โพแทสเซียมสูงจัด ห้ามทานในโรคไตและยา ACEI/ARB เสี่ยงหัวใจหยุดเต้น",
+        valveNote: "งดเด็ดขาด"
+      },
+      {
+        id: "r2",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (วิตามินเคสูงสุด)", en: "🔴 Red 3.1 (Highest Vit K)", zh: "🔴 红灯 3.1 (极高维生素K)" },
+        nameTh: "ตำลึง / ผักบุ้ง (ไทย/แดง/จีน) / ผักกระเฉด / ชะอม / กระถิน / สะตอ",
+        nameEn: "Ivy Gourd / Morning Glory / Water Mimosa / Acacia / Leadtree / Bitter Bean",
+        nameZh: "红瓜 / 空心菜 / 水含羞草 / 臭菜 / 银合欢 / 臭豆",
+        mech: "คู่มือศิริราชจัดอยู่ในช่อง 'วิตามินเคมากที่สุด' ต้านฤทธิ์ยาวาร์ฟาริน",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ห้ามทานจานใหญ่ หากเคยทานเดิมให้จำกัดไม่เกินครึ่งทัพพี (2–3 ช้อนโต๊ะ) สัปดาห์ละ 1 ครั้ง",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: ตำลึง/ชะอม K ต่ำ | ⛔ สะตอ ห้าม",
+        ckdNote: "สะตอห้ามเด็ดขาดในโรคไต (กรดเจงโคลิกทำให้ไตวายเฉียบพลัน) ตำลึงโพแทสเซียมต่ำ",
+        valveNote: "ต้องปรุงสุก 100% ห้ามกินดิบ"
+      },
+      {
+        id: "r3",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (วิตามินเคสูงสุด)", en: "🔴 Red 3.1 (Highest Vit K)", zh: "🔴 红灯 3.1 (极高维生素K)" },
+        nameTh: "ใบชะพลู / มะระขี้นก / มะระจีน",
+        nameEn: "Wild Betel Leaf / Bitter Gourd",
+        nameZh: "假蒟 (Jiǎjǔ) / 苦瓜",
+        mech: "วิตามินเคสูงมาก และมะระขี้นกเสริมฤทธิ์ยาเบาหวานแรงจนน้ำตาลตกได้",
+        ref: "รพ.ศิริราช & กรมอนามัย",
+        serving: "หลีกเลี่ยงการทานเป็นจานหลัก (ชะพลูทานห่อเมี่ยงคำได้ไม่เกิน 2–3 ใบ นานๆ ครั้ง)",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: ชะพลู ออกซาเลตสูง | มะระจีน K สูง",
+        ckdNote: "ใบชะพลูมีออกซาเลตสูงมาก เสี่ยงนิ่วอุดตันท่อไต",
+        valveNote: "ลวกหรือต้มสุก"
+      },
+      {
+        id: "r4",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (วิตามินเคสูงมาก)", en: "🔴 Red 3.1 (Very High Vit K)", zh: "🔴 红灯 3.1 (高维生素K)" },
+        nameTh: "คะน้า / บรอกโคลี / ปวยเล้ง / ผักโขม / ผักกาดเขียว / ผักชายา / ไข่ผำ / วอเตอร์เครส",
+        nameEn: "Chinese Kale / Broccoli / Spinach / Amaranth / Chaya / Wolffia / Watercress",
+        nameZh: "芥兰 / 西兰花 / 菠菜 / 苋菜 / 芜萍 / 西洋菜",
+        mech: "คลอโรฟิลล์และวิตามินเคเข้มข้นสูงมาก ทำให้ค่า INR ตก เลือดหนืดข้นเกิดลิ่มเลือด",
+        ref: "รพ.ศิริราช & สภาเภสัชกรรม",
+        serving: "หลีกเลี่ยงทานเป็นจานหลัก แนะนำเปลี่ยนไปใช้ผักไฟเขียว (บวบ, ฟัก, แตงกวา) แทน",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: บรอกโคลี K สูง / ปวยเล้ง ออกซาเลตสูง",
+        ckdNote: "ผักโขมและปวยเล้งมีออกซาเลตสูงมาก ไม่เหมาะกับผู้ป่วยโรคไต",
+        valveNote: "ห้ามกินสด ปรุงสุก 100%"
+      },
+      {
+        id: "r5",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (ผักโรยหน้ากลิ่นฉุน)", en: "🔴 Red 3.1 (Herb Garnish)", zh: "🔴 红灯 3.1 (提味辛香)" },
+        nameTh: "ขึ้นฉ่าย / จิงจูฉ่าย / กุยช่าย / ผักชี / ผักชีฝรั่ง / ต้นหอม / ผักแพว",
+        nameEn: "Celery / White Mugwort / Garlic Chives / Coriander / Culantro / Spring Onion",
+        nameZh: "芹菜 / 白苞蒿 / 韭菜 / 香菜 / 刺芫荽 / 葱",
+        mech: "วิตามินเคสูงมาก ต้านฤทธิ์ยาวาร์ฟาริน",
+        ref: "รพ.ศิริราช & สถาบันโรคไตฯ",
+        serving: "ใช้โรยหน้าต้มจืด 1–2 ก้านได้ ห้ามนำขึ้นฉ่าย/จิงจูฉ่ายมาปั่นสดดื่มเป็นแก้วเด็ดขาด",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: โพแทสเซียมสูงมาก",
+        ckdNote: "ผู้ป่วยโรคไตระยะ 4–5 ควรจำกัดการใช้โรยหน้า",
+        valveNote: "ผ่านความร้อนสุก"
+      },
+      {
+        id: "r6",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (ลดฤทธิ์ยาโดยตรง)", en: "🔴 Red 3.1 (Lowers Warfarin)", zh: "🔴 红灯 3.1 (直接降药效)" },
+        nameTh: "กระชายดำ (Kaempferia parviflora) / บอระเพ็ด (Tinospora crispa)",
+        nameEn: "Black Galingale / Heart-leaved Moonseed",
         nameZh: "黑生姜 / 宽筋藤",
-        effect: "⛔ ห้ามเด็ดขาด: ศูนย์ข้อมูลสมุนไพร ม.มหิดล ระบุว่ามีผลลดฤทธิ์ยาวาร์ฟารินรุนแรง ห้ามทานสารสกัดเด็ดขาด",
-        ckdStatus: "⛔ โรคไต: ห้ามสมุนไพรสกัดทุกชนิด",
-        isHighK: true
+        mech: "ฐานข้อมูล MedPlant ระบุว่าลดฤทธิ์วาร์ฟารินรุนแรง ทำให้เสี่ยงลิ่มเลือดอุดตัน",
+        ref: "MedPlant ม.มหิดล",
+        serving: "⛔ ห้ามทานกระชายดำสกัด น้ำกระชายปั่น หรือบอระเพ็ด ในผู้ทานวาร์ฟารินเด็ดขาด",
+        ckdStatus: "HIGH",
+        ckdBadge: "⛔ ไต: ห้ามสมุนไพรสกัดทุกชนิด",
+        ckdNote: "สมุนไพรสกัดเข้มข้นเสี่ยงไตวายเฉียบพลัน",
+        valveNote: "งดเด็ดขาด"
       },
       {
-        id: "10",
-        color: "RED_H",
-        pill: { th: "🔴 ไฟแดง 3.2 (เพิ่มฤทธิ์ยา/เสี่ยงเลือดออก)", en: "🔴 Red 3.2 (Bleeding Risk)", zh: "🔴 红灯 3.2 (出血风险)" },
-        nameTh: "ขิง / กระเทียม / ขมิ้นชัน",
-        nameEn: "Ginger / Garlic / Turmeric",
-        nameZh: "生姜 / 大蒜 / 姜黄",
-        effect: "🟢 ทานเป็นเครื่องแกงหรือขิงซอยโรยหน้า 1 ช้อนโต๊ะได้ตามปกติ | ⛔ ห้ามดื่มน้ำขิงต้มเข้มข้น ห้ามกินกระเทียมอัดเม็ด หรือแคปซูลขมิ้นชัน เพราะทำให้เลือดออกในสมองได้",
-        ckdStatus: "ใช้เป็นเครื่องเทศปรุงอาหารช่วยลดไตเสื่อมได้",
-        isHighK: false
+        id: "r7",
+        group: "RED_LOWER",
+        badge: { th: "🔴 ไฟแดง 3.1 (ผักพื้นบ้านวิตามินเคสูง)", en: "🔴 Red 3.1 (High Vit K Wild Greens)", zh: "🔴 红灯 3.1 (高维生素K野菜)" },
+        nameTh: "ขี้เหล็ก / สะเดา / ผักหวานป่า / เพกา (ลิ้นฟ้า)",
+        nameEn: "Cassod Tree / Neem / Melientha / Oroxylum",
+        nameZh: "铁刀木 / 苦楝 / 帕湾野菜 / 木蝴蝶",
+        mech: "วิตามินเคสูง และขี้เหล็กมีสารบารากอลที่สะสมเป็นพิษต่อตับหากทานสดหรือเม็ดสกัด",
+        ref: "สถาบันโรคไตฯ & อย.",
+        serving: "หากทานต้องต้มเคี่ยวเทน้ำทิ้ง 2–3 รอบ ทานเนื้อผักไม่เกินครึ่งทัพพี (40 กรัม)",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: โพแทสเซียมสูงมาก",
+        ckdNote: "ขี้เหล็กและสะเดามีโพแทสเซียมสูงมาก ผู้ป่วยโรคไตควรงด",
+        valveNote: "ต้มสุกเทน้ำทิ้ง"
+      },
+
+      // RED GROUP 3.2 (Enhances Warfarin / Increases INR / Bleeding Risk)
+      {
+        id: "r8",
+        group: "RED_RAISE",
+        badge: { th: "🔴 ไฟแดง 3.2 (เสริมยา/เลือดออกในตา)", en: "🔴 Red 3.2 (Bleeding Risk)", zh: "🔴 红灯 3.2 (出血/眼出血)" },
+        nameTh: "ขิงแก่ (Zingiber officinale) / ไพล",
+        nameEn: "Old Ginger / Phlai",
+        nameZh: "老姜 / 参姜",
+        mech: "MedPlant (รุนแรง: มาก): เพิ่มฤทธิ์วาร์ฟาริน ค่า INR พุ่ง เลือดออกง่าย เส้นเลือดในตาแตก",
+        ref: "MedPlant ม.มหิดล & ศิริราช",
+        serving: "🟢 ทานได้: ขิงซอยโรยหน้าโจ๊ก/ปลานึ่ง 1 ช้อนโต๊ะ | ⛔ ห้าม: ดื่มน้ำขิงแก่เข้มข้น ชงผง หรือแคปซูล",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: ขิงซอย 1 ช้อนโต๊ะ ใช้ชูกลิ่นลดเค็มได้",
+        ckdNote: "ปลอดภัยเมื่อทานเป็นเครื่องเทศโรยหน้า",
+        valveNote: "ปรุงสุกในอาหาร"
       },
       {
-        id: "11",
-        color: "RED_H",
-        pill: { th: "🔴 ไฟแดง 3.2 (เสี่ยงเลือดออกรุนแรง)", en: "🔴 Red 3.2 (Severe Risk)", zh: "🔴 红灯 3.2 (严重出血)" },
-        nameTh: "แปะก๊วย / โกจิเบอร์รี (เก๋ากี้) / โสม / ตังกุย",
-        nameEn: "Ginkgo / Goji Berry / Ginseng / Dong Quai",
-        nameZh: "银杏 / 枸杞 / 人参 / 当归",
-        effect: "⛔ ห้ามเด็ดขาด: ทำให้ยาวาร์ฟารินทำงานแรงเกินไป เลือดออกในทางเดินอาหารและสมอง",
-        ckdStatus: "⛔ งดอาหารเสริมและสมุนไพรจีนทุกชนิด",
-        isHighK: false
+        id: "r9",
+        group: "RED_RAISE",
+        badge: { th: "🔴 ไฟแดง 3.2 (เสริมยา/เลือดแข็งตัวช้า)", en: "🔴 Red 3.2 (Delayed Clotting)", zh: "🔴 红灯 3.2 (凝血延缓)" },
+        nameTh: "กระเทียม / หอมแดง",
+        nameEn: "Garlic / Shallot",
+        nameZh: "大蒜 / 红葱头",
+        mech: "MedPlant (รุนแรง: มาก): ทำให้เลือดแข็งตัวช้า ค่า INR พุ่ง เสี่ยงเลือดออกผิดปกติและจ้ำเลือด",
+        ref: "MedPlant ม.มหิดล",
+        serving: "🟢 ทานได้: กระเทียมเจียวหรือทุบผัดในกับข้าว 2–3 กลีบ | ⛔ ห้าม: ทานกระเทียมสดเป็นกำ หรือน้ำมันกระเทียมเม็ด",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: เจียวหรือผัด 2–3 กลีบได้",
+        ckdNote: "งดน้ำกระเทียมดองเพราะโซเดียมสูงจัด",
+        valveNote: "เจียวหรือผัดสุก"
       },
       {
-        id: "12",
-        color: "RED_H",
-        pill: { th: "🔴 ไฟแดง 3.2 (ยับยั้งเอนไซม์ตับ)", en: "🔴 Red 3.2 (CYP Inhibitor)", zh: "🔴 红灯 3.2 (药物在体内蓄积)" },
-        nameTh: "ส้มโอ / เกรปฟรุต / มะม่วงสุกปริมาณมาก",
-        nameEn: "Pomelo / Grapefruit / Excessive Ripe Mango",
-        nameZh: "柚子 (Yòuzi) / 西柚 / 大量熟芒果",
-        effect: "⛔ ห้ามรับประทาน: ทำให้ตับทำลายยาวาร์ฟารินช้าลง ตัวยาตกค้างในเลือดจนเกิดภาวะเลือดออกง่าย",
-        ckdStatus: "มะม่วงสุกมีโพแทสเซียมสูงมาก ผู้ป่วยโรคไตควรงด",
-        isHighK: true
+        id: "r10",
+        group: "RED_RAISE",
+        badge: { th: "🔴 ไฟแดง 3.2 (เพิ่มระดับยาในเลือด)", en: "🔴 Red 3.2 (Raises Drug Level)", zh: "🔴 红灯 3.2 (增高血药浓度)" },
+        nameTh: "ขมิ้นชัน (Curcuma longa)",
+        nameEn: "Turmeric",
+        nameZh: "姜黄",
+        mech: "MedPlant (รุนแรง: มาก): เพิ่มระดับของยาวาร์ฟารินในเลือด เสี่ยงเลือดออกง่าย",
+        ref: "MedPlant ม.มหิดล",
+        serving: "🟢 ทานได้: ใช้เป็นเครื่องแกงปรุงอาหาร 1–2 ช้อนชาต่อหม้อ | ⛔ ห้าม: ทานแคปซูลขมิ้นชันหรือลูกกลอน",
+        ckdStatus: "LOW",
+        ckdBadge: "🟢 ไต: เครื่องแกงปรุงอาหารทานได้",
+        ckdNote: "งดขมิ้นชันแคปซูลสกัด",
+        valveNote: "ต้มในแกงสุก"
+      },
+      {
+        id: "r11",
+        group: "RED_RAISE",
+        badge: { th: "🔴 ไฟแดง 3.2 (รบกวนตับ/เลือดออกรุนแรง)", en: "🔴 Red 3.2 (Severe Bleeding)", zh: "🔴 红灯 3.2 (严重出血风险)" },
+        nameTh: "แปะก๊วย / โกจิเบอร์รี (เก๋ากี้) / ตังกุย / โสมทุกสายพันธุ์ / แปะตำปึง / หูปลาช่อน",
+        nameEn: "Ginkgo / Goji Berry / Dong Quai / Ginseng / Gynura",
+        nameZh: "银杏 / 枸杞 / 当归 / 人参 / 白背三七",
+        mech: "เพิ่มระดับยาและเพิ่มความเสี่ยงเลือดออกรุนแรง แปะตำปึงมีสาร PAs ก่อพิษต่อตับและรบกวนค่า INR",
+        ref: "MedPlant ม.มหิดล & ศิริราช",
+        serving: "⛔ ผู้ป่วยที่รับประทานยาวาร์ฟารินควรงดสมุนไพรและอาหารเสริมกลุ่มนี้เด็ดขาด",
+        ckdStatus: "HIGH",
+        ckdBadge: "⛔ ไต: ห้ามเด็ดขาด (พิษตับและไต)",
+        ckdNote: "ห้ามใช้ในผู้ป่วยโรคตับและโรคไต",
+        valveNote: "งดเด็ดขาด"
+      },
+      {
+        id: "r12",
+        group: "RED_RAISE",
+        badge: { th: "🔴 ไฟแดง 3.2 (ยับยั้งเอนไซม์ตับ/ยาคั่ง)", en: "🔴 Red 3.2 (CYP Inhibitor)", zh: "🔴 红灯 3.2 (抑制肝酶)" },
+        nameTh: "ส้มโอ / เกรปฟรุต / แครนเบอร์รี / ทับทิมเข้มข้น / มะม่วงสุกมาก / มะละกอดิบ / แกนสับปะรด",
+        nameEn: "Pomelo / Grapefruit / Cranberry / Pomegranate / Raw Papaya / Pineapple Core",
+        nameZh: "柚子 / 西柚 / 蔓越莓 / 石榴 / 生木瓜 / 菠萝芯",
+        mech: "ยับยั้งเอนไซม์ตับ CYP2C9 ทำให้ยาวาร์ฟารินคั่ง เลือดออกง่าย มะละกอดิบมียางปาเปน แกนสับปะรดมีโบรมีเลน",
+        ref: "รพ.ศิริราช & สภาเภสัชกรรม",
+        serving: "⛔ งดส้มโอ เกรปฟรุต และส้มตำมะละกอดิบ (เลือกทานมะละกอสุก 3–4 ชิ้น หรือสับปะรดเฉือนแกนทิ้งแทน)",
+        ckdStatus: "HIGH",
+        ckdBadge: "🔴 ไต: มะม่วงสุก/ทับทิม K สูงมาก",
+        ckdNote: "โรคไตควรงดมะม่วงสุกและน้ำผลไม้คั้นเข้มข้น",
+        valveNote: "หลีกเลี่ยง"
       }
     ];
 
-    let activeTraffic = 'ALL';
-    let currentLang = 'th';
+    // Multilingual Translations
+    const I18N = {
+      th: {
+        appHeadTitle: "Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน",
+        appHeadSub: "อ้างอิง: คลินิกวาร์ฟาริน รพ.ศิริราช • MedPlant ม.มหิดล • สภาเภสัชกรรม • สถาบันโรคไตภูมิราชนครินทร์",
+        disclaimerTxt: "<strong>⚖️ ข้อกำหนดทางการแพทย์:</strong> แอปพลิเคชันนี้จัดทำขึ้นเพื่อช่วยคัดกรองเบื้องต้นตามคู่มือมาตรฐานของ รพ.ศิริราช และสถาบันโรคไตฯ <strong>มิใช่การสั่งการรักษา</strong> ห้ามปรับลดหรือหยุดยาวาร์ฟารินเองโดยเด็ดขาด",
+        btnSosTxt: "🚨 ฉุกเฉิน 1669 / สัญญาณเตือน",
+        tBtn1: "🚦 1. ผักกับข้าวประจำวัน (สารบบพืชผักไทย)",
+        tBtn2: "⚠️ 2. สมุนไพร & เครื่องเทศเสริมฤทธิ์ยา (เสี่ยงเลือดออก/ตาแตก)",
+        tBtn3: "🍹 3. ผลไม้ & สูตรน้ำปั่นสมดุล 70:30 (ลิ้นหัวใจรั่ว)",
+        tBtn4: "🛡️ 4. สรุปอาหารปลอดภัย (วาร์ฟาริน + โรคไตเรื้อรัง)",
+        r1T: "1. กินผักใบเขียวในปริมาณเท่าเดิม สม่ำเสมอ",
+        r1D: "ผักใบเขียวไม่ได้ห้ามกินเด็ดขาด แต่ต้องคุมปริมาณให้คงที่ทุกสัปดาห์ ไม่โหมกินเจหรือปั่นน้ำสดดื่ม เพราะทำให้ค่า INR แกว่ง",
+        r2T: "2. งดสมุนไพรสกัด แคปซูล ยาต้มหม้อ",
+        r2D: "อันตรายเลือดออกในสมองหรือกระเพาะ มักเกิดจากสมุนไพรกลุ่มเหง้าหรือเครื่องเทศในรูปสกัดเข้มข้น",
+        r3T: "3. ลิ้นหัวใจรั่ว: ต้องลวกเดือดจัด 10–15 วิ หรือปรุงสุก 100%",
+        r3D: "เพื่อป้องกันแบคทีเรียเข้ากระแสเลือดไปที่ลิ้นหัวใจ (Infective Endocarditis)",
+        r4T: "4. ห้ามนวดกดจุดรุนแรง หรือประคบร้อนจัด",
+        r4D: "น้ำมันไพลทาผิวเบาๆ ได้ แต่ห้ามบีบนวดกล้ามเนื้อรุนแรงเพราะจะเกิดจ้ำเลือดขนาดใหญ่ใต้ผิวหนัง",
+        lblCkdTxt: "มีโรคไตเรื้อรังร่วมด้วย (CKD Filter)",
+        lblValveTxt: "มีโรคลิ้นหัวใจรั่ว (เน้นลวกสุก 100%)",
+        fAll: "ทั้งหมด",
+        fGreen: "🟢 ไฟเขียว (ปลอดภัย)",
+        fYellow: "🟡 ไฟเหลือง (ทานคงที่/เว้น 2 ชม.)",
+        fRedLow: "🔴 ไฟแดง 3.1 (ต้านยา / ลิ่มเลือด)",
+        fRedHigh: "🔴 ไฟแดง 3.2 (เสริมยา / เลือดออก)",
+        th1: "ระดับความปลอดภัย",
+        th2: "รายชื่อผัก / สมุนไพร (TH / EN / ZH)",
+        th3: "ผลต่อยาวาร์ฟาริน & แหล่งอ้างอิง",
+        th4: "วิธีปรุง & ปริมาณที่ปลอดภัยต่อมื้อ",
+        th5: "เกณฑ์โรคไต (โพแทสเซียม)"
+      },
+      en: {
+        appHeadTitle: "Elder CGF — Warfarin Food & Herb Safety Screening System",
+        appHeadSub: "Sources: Siriraj Warfarin Clinic • Mahidol MedPlant • Pharmacy Council • Kidney Institute",
+        disclaimerTxt: "<strong>⚖️ Medical Notice:</strong> Triage tool based on Siriraj Hospital & Kidney Institute manuals. <strong>Not a medical prescription.</strong> Never adjust Warfarin dose on your own.",
+        btnSosTxt: "🚨 Emergency 1669 / Warning Signs",
+        tBtn1: "🚦 1. Daily Meal Vegetables (Thai Greens)",
+        tBtn2: "⚠️ 2. Herbs & Spices (Bleeding & Eye Redness Risk)",
+        tBtn3: "🍹 3. Safe Fruits & 70:30 Heart-Valve Smoothie",
+        tBtn4: "🛡️ 4. Safe Meal Summary (Warfarin + CKD)",
+        r1T: "1. Keep green vegetable intake consistent",
+        r1D: "Greens are not strictly banned. Keep portions steady each week to prevent INR swings.",
+        r2T: "2. Avoid herbal extracts, capsules & decoctions",
+        r2D: "Dangerous bleeding in the brain or stomach often stems from concentrated rhizome/spice extracts.",
+        r3T: "3. Heart Valve: Blanch 10–15s in boiling water or cook 100%",
+        r3D: "Prevents bloodstream bacterial infection of the heart valves (Infective Endocarditis).",
+        r4T: "4. No deep tissue massage or hot packs",
+        r4D: "Gentle topical rub is fine, but deep massage causes large hematomas and bleeding under the skin.",
+        lblCkdTxt: "Co-existing Kidney Disease (CKD Filter)",
+        lblValveTxt: "Heart Valve Disease (Cook 100%)",
+        fAll: "All Items",
+        fGreen: "🟢 Green (Safe)",
+        fYellow: "🟡 Yellow (Consistent / 2h)",
+        fRedLow: "🔴 Red 3.1 (Lowers INR / Clots)",
+        fRedHigh: "🔴 Red 3.2 (Raises INR / Bleeding)",
+        th1: "Safety Level",
+        th2: "Vegetable / Herb (TH / EN / ZH)",
+        th3: "Warfarin Effect & Reference",
+        th4: "Safe Serving & Preparation",
+        th5: "Kidney (CKD) Status"
+      },
+      zh: {
+        appHeadTitle: "Elder CGF — 华法林 (Warfarin) 饮食与草药红绿灯筛查",
+        appHeadSub: "权威医学依据：诗丽吉医院华法林门诊 • 玛希隆大学草药中心 • 药剂师协会 • 肾脏病研究所",
+        disclaimerTxt: "<strong>⚖️ 医疗合规提示：</strong>本工具严格依据泰国官方临床指南编写，仅供日常筛查参考，<strong>绝非医疗诊断或处方</strong>。严禁擅自增减或停用华法林。",
+        btnSosTxt: "🚨 1669 急救 / 危险征兆",
+        tBtn1: "🚦 1. 日常餐食蔬菜 (泰国常见野菜)",
+        tBtn2: "⚠️ 2. 增强药效草药与香料 (出血/眼出血风险)",
+        tBtn3: "🍹 3. 安全水果与 70:30 心脏瓣膜果蔬汁",
+        tBtn4: "🛡️ 4. 双重安全餐食 (华法林 + 慢性肾病)",
+        r1T: "1. 绿叶蔬菜摄入量必须保持恒定",
+        r1D: "绿叶菜并非绝对禁食，但每周必须保持定量食用，切勿暴饮暴食浓绿菜汁造成 INR 剧烈波动。",
+        r2T: "2. 严禁服用浓缩草药胶囊与大锅汤药",
+        r2D: "脑出血或胃出血常由浓缩姜蒜类提取物、药茶胶囊引起。",
+        r3T: "3. 瓣膜反流患者：必须沸水焯烫 10–15 秒或 100% 煮熟",
+        r3D: "防止细菌入血导致感染性心内膜炎 (Infective Endocarditis)。",
+        r4T: "4. 严禁重力推拿按压或高温热敷",
+        r4D: "外用草药膏轻轻涂抹即可，大力按压易造成肌肉深层大片瘀斑出血。",
+        lblCkdTxt: "合并慢性肾病 (CKD 钾过滤)",
+        lblValveTxt: "合并心脏瓣膜病 (焯熟100%)",
+        fAll: "全部显示",
+        fGreen: "🟢 绿灯 (安全)",
+        fYellow: "🟡 黄灯 (定量/隔2小时)",
+        fRedLow: "🔴 红灯 3.1 (降药效/血栓)",
+        fRedHigh: "🔴 红灯 3.2 (增药效/出血)",
+        th1: "安全等级",
+        th2: "植物/草药名称 (泰 / 英 / 中)",
+        th3: "华法林相互作用与依据",
+        th4: "安全烹饪与每餐建议量",
+        th5: "肾病 (CKD) 钾等级"
+      }
+    };
 
-    function setTraffic(type) {
-      activeTraffic = type;
-      document.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
-      if(type==='ALL') document.getElementById('btnAll').classList.add('active');
-      if(type==='GREEN') document.getElementById('btnG').classList.add('active');
-      if(type==='YELLOW') document.getElementById('btnY').classList.add('active');
-      if(type==='RED_L') document.getElementById('btnRL').classList.add('active');
-      if(type==='RED_H') document.getElementById('btnRH').classList.add('active');
+    let curLang = 'th';
+    let curFilter = 'ALL';
+
+    function setLang(lang) {
+      curLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      const t = I18N[lang];
+      document.getElementById('appHeadTitle').textContent = t.appHeadTitle;
+      document.getElementById('appHeadSub').textContent = t.appHeadSub;
+      document.getElementById('disclaimerTxt').innerHTML = t.disclaimerTxt;
+      document.getElementById('btnSosTxt').textContent = t.btnSosTxt;
+      document.getElementById('tBtn1').textContent = t.tBtn1;
+      document.getElementById('tBtn2').textContent = t.tBtn2;
+      document.getElementById('tBtn3').textContent = t.tBtn3;
+      document.getElementById('tBtn4').textContent = t.tBtn4;
+      document.getElementById('r1T').textContent = t.r1T;
+      document.getElementById('r1D').textContent = t.r1D;
+      document.getElementById('r2T').textContent = t.r2T;
+      document.getElementById('r2D').textContent = t.r2D;
+      document.getElementById('r3T').textContent = t.r3T;
+      document.getElementById('r3D').textContent = t.r3D;
+      document.getElementById('r4T').textContent = t.r4T;
+      document.getElementById('r4D').textContent = t.r4D;
+      document.getElementById('lblCkdTxt').textContent = t.lblCkdTxt;
+      document.getElementById('lblValveTxt').textContent = t.lblValveTxt;
+      document.getElementById('fAll').textContent = t.fAll;
+      document.getElementById('fGreen').textContent = t.fGreen;
+      document.getElementById('fYellow').textContent = t.fYellow;
+      document.getElementById('fRedLow').textContent = t.fRedLow;
+      document.getElementById('fRedHigh').textContent = t.fRedHigh;
+      document.getElementById('th1').textContent = t.th1;
+      document.getElementById('th2').textContent = t.th2;
+      document.getElementById('th3').textContent = t.th3;
+      document.getElementById('th4').textContent = t.th4;
+      document.getElementById('th5').textContent = t.th5;
       renderTable();
     }
 
-    function toggleFilterState() {
-      const ckd = document.getElementById('chkCkd').checked;
-      const valve = document.getElementById('chkValve').checked;
-      document.getElementById('chipCkd').classList.toggle('active-ckd', ckd);
-      document.getElementById('chipValve').classList.toggle('active-valve', valve);
+    function switchNavTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (tabId === 'tab-veg') {
+        document.getElementById('tBtn1').classList.add('active');
+        setFilter('ALL');
+      } else if (tabId === 'tab-herbs') {
+        // Switch to Veg tab with RED_RAISE filter
+        document.getElementById('tab-veg').classList.add('active');
+        document.getElementById('tBtn2').classList.add('active');
+        setFilter('RED_RAISE');
+      } else if (tabId === 'tab-smoothie') {
+        document.getElementById('tBtn3').classList.add('active');
+      } else if (tabId === 'tab-ckd') {
+        document.getElementById('tBtn4').classList.add('active');
+      }
+    }
+
+    function setFilter(filterVal) {
+      curFilter = filterVal;
+      document.querySelectorAll('.btn-tf').forEach(b => b.className = 'btn-tf');
+      if (filterVal === 'ALL') document.getElementById('fAll').classList.add('active-all');
+      if (filterVal === 'GREEN') document.getElementById('fGreen').classList.add('active-green');
+      if (filterVal === 'YELLOW') document.getElementById('fYellow').classList.add('active-yellow');
+      if (filterVal === 'RED_LOWER') document.getElementById('fRedLow').classList.add('active-red-low');
+      if (filterVal === 'RED_RAISE') document.getElementById('fRedHigh').classList.add('active-red-high');
+      renderTable();
+    }
+
+    function onConditionChange() {
+      const ckd = document.getElementById('chkCkdFilter').checked;
+      const valve = document.getElementById('chkValveFilter').checked;
+      const banner = document.getElementById('condBanner');
+      const msgs = [];
+      if (ckd) msgs.push("🩺 <strong>เปิดโหมดผู้ป่วยโรคไต (CKD):</strong> เน้นระวังผักโพแทสเซียมสูง (ฟักทอง แครอท กะหล่ำดอก ที่แม้ปลอดภัยต่อวาร์ฟารินแต่โพแทสเซียมสูงในไต) แนะนำบวบ สายบัว เห็ดหูหนู หรือฟักเขียวต้มเทน้ำทิ้ง");
+      if (valve) msgs.push("❤️ <strong>เปิดโหมดผู้ป่วยลิ้นหัวใจรั่ว:</strong> ผักสดและใบผักปั่นทุกชนิดต้องผ่านการลวกน้ำเดือดจัด 10–15 วินาที หรือปรุงสุก 100% เพื่อป้องกันติดเชื้อที่ลิ้นหัวใจ");
+      if (msgs.length > 0) {
+        banner.innerHTML = msgs.join("<br>");
+        banner.classList.add('show');
+      } else {
+        banner.innerHTML = "";
+        banner.classList.remove('show');
+      }
       renderTable();
     }
 
     function renderTable() {
-      const q = (document.getElementById('txtSearch').value || '').trim().toLowerCase();
-      const ckdOn = document.getElementById('chkCkd').checked;
-      const valveOn = document.getElementById('chkValve').checked;
+      const q = (document.getElementById('foodSearch').value || '').trim().toLowerCase();
+      const ckd = document.getElementById('chkCkdFilter').checked;
+      const valve = document.getElementById('chkValveFilter').checked;
       const tbody = document.getElementById('tableBody');
 
-      const filtered = FOOD_ITEMS.filter(item => {
-        if (activeTraffic !== 'ALL' && item.color !== activeTraffic) return false;
+      const filtered = CLINICAL_ITEMS.filter(it => {
+        if (curFilter !== 'ALL' && it.group !== curFilter) return false;
         if (q) {
-          const matchStr = (item.nameTh + " " + item.nameEn + " " + item.nameZh + " " + item.effect).toLowerCase();
-          if (!matchStr.includes(q)) return false;
+          const hay = [it.nameTh, it.nameEn, it.nameZh, it.mech, it.serving, it.ckdNote].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
+      document.getElementById('recordCount').textContent = `แสดง ${filtered.length} จาก ${CLINICAL_ITEMS.length} รายการ`;
+
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:#666;">ไม่พบข้อมูลที่ค้นหา — ลองพิมพ์ชื่อใหม่อีกครั้งนะคะ</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:#6B7280;">ไม่พบข้อมูล — ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองไฟเขียว-เหลือง-แดง</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => {
-        let rowClass = item.color === 'GREEN' ? 'row-green' : (item.color === 'YELLOW' ? 'row-yellow' : 'row-red');
-        let pillClass = item.color === 'GREEN' ? 'pill-green' : (item.color === 'YELLOW' ? 'pill-yellow' : 'pill-red');
+      tbody.innerHTML = filtered.map(it => {
+        let rClass = 'row-green';
+        let bClass = 'green';
+        if (it.group === 'YELLOW') { rClass = 'row-yellow'; bClass = 'yellow'; }
+        if (it.group === 'RED_LOWER' || it.group === 'RED_RAISE') { rClass = 'row-red'; bClass = 'red'; }
 
-        let ckdWarning = (ckdOn && item.isHighK)
-          ? `<div class="ckd-alert">⚠️ ผู้ป่วยโรคไตต้องระวัง: โพแทสเซียมสูงมาก งดทานในไตระยะท้าย</div>`
+        let ckdClass = 'low';
+        if (it.ckdStatus === 'MED') ckdClass = 'med';
+        if (it.ckdStatus === 'HIGH') ckdClass = 'high';
+
+        const ckdWarnHtml = (ckd && it.ckdStatus === 'HIGH' && it.group === 'GREEN')
+          ? `<div class="warn-badge-ckd">⚠️ ระวังในโรคไต: แม้เป็นไฟเขียวในวาร์ฟาริน แต่โพแทสเซียมสูงมาก ควรงดหรือจำกัดไม่เกินครึ่งทัพพี</div>`
           : '';
 
-        let valveWarning = valveOn
-          ? `<div style="margin-top:4px; font-size:12.5px; color:#B45309; font-weight:600;">🔥 ลิ้นหัวใจรั่ว: ต้องลวกน้ำเดือดจัด 10-15 วินาทีก่อนทาน</div>`
+        const valveWarnHtml = valve
+          ? `<div class="warn-badge-valve">🔥 ลิ้นหัวใจ: ${it.valveNote}</div>`
           : '';
 
         return `
-          <tr class="${rowClass}">
-            <td><span class="pill ${pillClass}">${item.pill[currentLang]}</span></td>
+          <tr class="${rClass}">
+            <td><span class="status-badge ${bClass}">${it.badge[curLang]}</span></td>
             <td>
-              <div style="font-weight:700; color:var(--brand-navy); font-size:15px;">${item.nameTh}</div>
-              <div style="font-size:13px; color:#555;">EN: ${item.nameEn}</div>
-              <div style="font-size:13px; color:#555;">ZH: ${item.nameZh}</div>
+              <div class="name-main">${it.nameTh}</div>
+              <div class="name-sub"><strong>EN:</strong> ${it.nameEn}</div>
+              <div class="name-sub"><strong>ZH:</strong> ${it.nameZh}</div>
             </td>
             <td>
-              <div>${item.effect}</div>
-              ${valveWarning}
+              <div>${it.mech}</div>
+              <span class="ref-tag">📚 ${it.ref}</span>
             </td>
             <td>
-              <span class="ckd-tag">${item.ckdStatus}</span>
-              ${ckdWarning}
+              <div>${it.serving}</div>
+              ${valveWarnHtml}
+              ${ckdWarnHtml}
+            </td>
+            <td>
+              <span class="ckd-tag ${ckdClass}">${it.ckdBadge}</span>
+              <div style="font-size:12px; color:#4B5563; margin-top:4px;">${it.ckdNote}</div>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function changeLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+    function openSosModal() { document.getElementById('sosModal').classList.add('open'); }
+    function closeSosModal() { document.getElementById('sosModal').classList.remove('open'); }
+    document.getElementById('sosModal').addEventListener('click', function(e) {
+      if (e.target === this) closeSosModal();
+    });
 
-      if (lang === 'en') {
-        document.getElementById('txtTitle').textContent = "Elder CGF — Warfarin Clinical Food Guide";
-        document.getElementById('txtSearch').placeholder = "🔍 Search vegetables, herbs, fruits (e.g., Luffa, Ginger, Spinach)...";
-        document.getElementById('lblCkd').textContent = "Has Chronic Kidney Disease (CKD - Limit Potassium)";
-        document.getElementById('lblValve').textContent = "Has Heart Valve Disease (Must blanch 100%)";
-      } else if (lang === 'zh') {
-        document.getElementById('txtTitle').textContent = "Elder CGF — 华法林饮食与草药安全筛查系统";
-        document.getElementById('txtSearch').placeholder = "🔍 搜索蔬菜、草药、水果 (例如 丝瓜, 生姜, 菠菜)...";
-        document.getElementById('lblCkd').textContent = "合并慢性肾病 (CKD - 限制钾摄入)";
-        document.getElementById('lblValve').textContent = "合并心脏瓣膜病 (必须彻底焯熟)";
-      } else {
-        document.getElementById('txtTitle').textContent = "Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน";
-        document.getElementById('txtSearch').placeholder = "🔍 พิมพ์ชื่อผัก สมุนไพร หรือผลไม้ (เช่น บวบ, ฟัก, ขิง, ตำลึง, Gourd, Ginger, 丝瓜)...";
-        document.getElementById('lblCkd').textContent = "ผู้สูงอายุมีโรคไตเรื้อรังร่วมด้วย (ระวังโพแทสเซียม)";
-        document.getElementById('lblValve').textContent = "มีโรคลิ้นหัวใจรั่ว (เน้นผักลวกสุก 100%)";
-      }
-      renderTable();
-    }
-
-    renderTable();
+    // Auto-detect browser language
+    (function initBrowserLang() {
+      const userLangs = navigator.languages || [navigator.language || 'th'];
+      const langStr = userLangs.join(',').toLowerCase();
+      if (langStr.includes('zh')) setLang('zh');
+      else if (langStr.includes('en')) setLang('en');
+      else setLang('th');
+    })();
   </script>
 </body>
 </html>
