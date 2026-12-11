@@ -31,7 +31,7 @@
     .header-bar {
       background: var(--surface);
       border-bottom: 2px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -45,6 +45,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--brand-navy);
+      color: #fff;
     }
     .main-container {
       max-width: 1040px;
@@ -114,7 +127,6 @@
       text-align: left;
     }
     .triage-table th { background: #EBF3F5; color: var(--brand-navy); }
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65);
       display: none; align-items: center; justify-content: center;
@@ -130,75 +142,77 @@
 </head>
 <body>
 
-  <!-- Top Header -->
   <header class="header-bar">
     <div class="header-content">
       <div>
-        <h1 style="font-size: 20px; margin: 0; color: var(--brand-navy);">Elder CGF — เพื่อนดูแลผู้สูงวัย</h1>
-        <p style="font-size: 13px; margin: 0; color: #555;">ศูนย์รวมเครื่องมือประเมินฉุกเฉิน โภชนาการ และการดูแลสุขภาพที่บ้าน</p>
+        <h1 style="font-size: 20px; margin: 0; color: var(--brand-navy);" id="txtTitle">Elder CGF — เพื่อนดูแลผู้สูงวัย</h1>
+        <p style="font-size: 13px; margin: 0; color: #555;" id="txtSubtitle">ศูนย์รวมเครื่องมือประเมินฉุกเฉิน โภชนาการ และการดูแลสุขภาพที่บ้าน</p>
       </div>
-      <button type="button" class="btn-emergency" onclick="openSosModal()">
-        🚨 ฉุกเฉิน 1669 / ค้นหา รพ. ด่วน
-      </button>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; gap: 4px;">
+          <button type="button" class="lang-btn active" onclick="setLang('th')">ไทย</button>
+          <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" onclick="setLang('zh')">中文</button>
+        </div>
+        <button type="button" class="btn-emergency" onclick="openSosModal()" id="btnEmergency">
+          🚨 ฉุกเฉิน 1669
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="main-container">
-    <!-- Triage Table: ไป รพ. หรือ ดูแลที่บ้าน -->
     <div class="card" style="border-left: 5px solid var(--brand-navy);">
-      <h2 style="color: var(--brand-navy); margin-top: 0; font-size: 18px;">
-        ⏱️ เช็กด่วนก่อนตัดสินใจ: อาการแบบไหนต้องไป รพ. ทันที vs อาการแบบไหนดูแลที่บ้านได้
+      <h2 style="color: var(--brand-navy); margin-top: 0; font-size: 18px;" id="triageHead">
+        ⏱️ เช็กก่อนตัดสินใจ: อาการแบบไหนต้องไป รพ. ทันที vs อาการแบบไหนดูแลที่บ้านได้
       </h2>
-      <p style="font-size: 14px; color: #555; margin-top: -6px;">
-        ช่วยคุณตัดสินใจได้อย่างถูกต้อง ลดการเสียเวลาไปนั่งรอคอยข้ามคืนที่โรงพยาบาลโดยไม่จำเป็น:
+      <p style="font-size: 14px; color: #555; margin-top: -6px;" id="triageSub">
+        ช่วยให้ตัดสินใจได้ถูกต้อง ลดการไปนั่งรอคอยข้ามคืนที่โรงพยาบาลโดยไม่จำเป็น:
       </p>
       <div style="overflow-x: auto;">
         <table class="triage-table">
           <thead>
             <tr>
-              <th style="width: 25%;">ระดับอาการ</th>
+              <th style="width: 25%;">ระดับอาการ (Triage Level)</th>
               <th style="width: 45%;">ลักษณะอาการที่พบ</th>
-              <th style="width: 30%;">แนวทางปฏิบัติที่ถูกต้อง</th>
+              <th style="width: 30%;">แนวทางปฏิบัติที่แนะนำ</th>
             </tr>
           </thead>
           <tbody>
             <tr style="background: #FDF5F2;">
-              <td style="color: var(--brand-crimson); font-weight: bold;">🔴 ฉุกเฉินวิกฤต<br>(ไป รพ. ทันที)</td>
-              <td>• หน้าเบี้ยว แขนขาอ่อนแรงครึ่งซีก พูดไม่ชัด (FAST)<br>• แน่นหน้าอกเหมือนช้างเหยียบ ร้าวไปกราม/แขน<br>• หอบเหนื่อยจนนอนราบไม่ได้<br>• ถ่ายอุจจาระดำเหนียวเหมือนยางมะตอย</td>
-              <td><strong>โทร 1669 ทันที</strong> หรือนำส่ง รพ. ที่มีศูนย์สมองและหัวใจ 24 ชม. ทันที (ห้ามรอถึงเช้า)</td>
+              <td style="color: var(--brand-crimson); font-weight: bold;">🔴 ฉุกเฉินวิกฤต<br>(Emergency 1669)</td>
+              <td>• ปากเบี้ยว แขนขาอ่อนแรงครึ่งซีก พูดไม่ชัด (FAST)<br>• แน่นหน้าอกเหมือนช้างเหยียบ ร้าวไปกรามหรือแขน<br>• หอบเหนื่อยจนนอนราบไม่ได้<br>• ถ่ายอุจจาระดำเหนียวเหมือนยางมะตอย</td>
+              <td><strong>โทร 1669 ทันที</strong> หรือนำส่ง รพ. ที่มีศูนย์สมองและหัวใจ 24 ชม.</td>
             </tr>
             <tr style="background: #FFFDF6;">
-              <td style="color: var(--brand-amber); font-weight: bold;">🟡 กึ่งฉุกเฉิน<br>(พบแพทย์ใน 24 ชม.)</td>
-              <td>• ไข้สูงเกิน 38.5°C หนาวสั่น ทานอาหารไม่ได้<br>• ขาบวมกดบุ๋มเพิ่มขึ้นต่อเนื่อง น้ำหนักพุ่ง 1 กก. ใน 2 วัน<br>• ปัสสาวะแสบขัด มีกลิ่นฉุน หรือปัสสาวะไม่ออก</td>
-              <td>พาไปตรวจที่แผนกผู้ป่วยนอก (OPD) หรือคลินิกใกล้บ้านในเวลาราชการ ไม่ต้องนั่งรอฉุกเฉินตอนดึก</td>
+              <td style="color: var(--brand-amber); font-weight: bold;">🟡 กึ่งฉุกเฉิน<br>(Urgent / คลินิกใน 24 ชม.)</td>
+              <td>• มีไข้ หนาวสั่น ทานอาหารไม่ได้<br>• ขาบวมกดบุ๋มเพิ่มขึ้นต่อเนื่อง น้ำหนักพุ่ง 1 กก. ใน 2 วัน<br>• ปัสสาวะแสบขัด มีกลิ่นฉุน หรือปัสสาวะไม่ออก</td>
+              <td>พาไปตรวจที่แผนกผู้ป่วยนอก (OPD) หรือคลินิกใกล้บ้านในเวลาทำการ ไม่ต้องนั่งรอฉุกเฉินตอนดึก</td>
             </tr>
             <tr style="background: #F2F9F2;">
-              <td style="color: var(--brand-teal); font-weight: bold;">🟢 ปลอดภัยดูแลที่บ้าน<br>(ไม่ต้องไป รพ.)</td>
-              <td>• เส้นเลือดฝอยในตาขาวแตกเป็นปื้นแดง (ไม่มีปวดตา ตามองเห็นปกติ)<br>• ท้องผูก ถ่ายไม่ออก 1-2 วัน มีลมแน่นท้อง<br>• ขาบวมเล็กน้อยช่วงเย็นหลังนั่งห้อยขานาน</td>
-              <td><strong>เปิดดูคู่มือดูแลที่บ้าน</strong>: ใช้เก้าอี้รองเท้าขับถ่าย นวดท้อง I-L-U หยอดน้ำตาเทียม และกระดกข้อเท้า</td>
+              <td style="color: var(--brand-teal); font-weight: bold;">🟢 ปลอดภัยดูแลที่บ้าน<br>(Home Care)</td>
+              <td>• เส้นเลือดฝอยในตาขาวแตก (มองเห็นชัดปกติ ไม่ปวดตา)<br>• ท้องผูก ถ่ายไม่ออก 1-2 วัน มีลมแน่นท้อง<br>• ขาบวมเล็กน้อยช่วงเย็นหลังนั่งห้อยขานาน</td>
+              <td><strong>เปิดดูคู่มือดูแลที่บ้าน</strong>: ใช้เก้าอี้เตี้ยรองเท้าขับถ่าย นวดท้อง I-L-U หยอดน้ำตาเทียม และกระดกข้อเท้า</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- 4 Main Core Tools -->
     <h2 style="color: var(--brand-navy); font-size: 18px; margin: 24px 0 14px;">🧰 เครื่องมือช่วยเหลือประจำบ้าน (Core Web Tools)</h2>
     <div class="grid-tools">
-      
-      <!-- Tool 1: Home Care -->
+
       <div class="tool-box" style="border-top: 4px solid var(--brand-teal);">
         <div>
           <span style="font-size: 24px;">🧘</span>
           <h3 style="margin: 6px 0; color: var(--brand-teal); font-size: 17px;">คู่มือแก้ไขอาการเบื้องต้นที่บ้าน & กายบริหาร</h3>
           <p style="font-size: 14px; color: #555; margin: 0;">
-            วิธีดูแลเมื่อเส้นเลือดในตาแตก, วิธีแก้อาการท้องผูกโดยไม่ต้องเบ่ง, ลดขาบวมน้ำ, และกายบริหารฟื้นฟูแรงเดินป้องกันหกล้ม
+            วิธีดูแลเมื่อเส้นเลือดในตาแตก, เทคนิคช่วยขับถ่ายโดยไม่ต้องเบ่ง, ลดขาบวมน้ำ, และกายบริหารฟื้นฟูแรงเดินป้องกันหกล้ม
           </p>
         </div>
         <a href="home-care.html" class="tool-btn" style="background: var(--brand-teal); color: #fff;">เปิดอ่านคู่มือ ➔</a>
       </div>
 
-      <!-- Tool 2: Warfarin -->
       <div class="tool-box" style="border-top: 4px solid var(--brand-crimson);">
         <div>
           <span style="font-size: 24px;">🥦</span>
@@ -210,19 +224,17 @@
         <a href="Warfarin.html" class="tool-btn" style="background: var(--brand-crimson); color: #fff;">เช็กอาหารวาร์ฟาริน ➔</a>
       </div>
 
-      <!-- Tool 3: Stool Checker -->
       <div class="tool-box" style="border-top: 4px solid var(--brand-amber);">
         <div>
           <span style="font-size: 24px;">🚽</span>
           <h3 style="margin: 6px 0; color: var(--brand-amber); font-size: 17px;">แอปตรวจอุจจาระ & สุขภาพลำไส้</h3>
           <p style="font-size: 14px; color: #555; margin: 0;">
-            ตรวจเช็กสีและลักษณะอุจจาระ (Bristol Stool Scale) ระวังอุจจาระสีดำเตือนเลือดออกในกระเพาะ และป้องกันการเบ่งถ่ายจนความดันพุ่ง
+            ตรวจเช็กสีและรูปทรงอุจจาระ (Bristol Stool Scale) ระวังอุจจาระสีดำเตือนเลือดออกในกระเพาะ และป้องกันการเบ่งจนความดันพุ่ง
           </p>
         </div>
         <a href="stool-checker.html" class="tool-btn" style="background: var(--brand-amber); color: #fff;">ตรวจอุจจาระ ➔</a>
       </div>
 
-      <!-- Tool 4: Fast Stroke & Hospital Navigation -->
       <div class="tool-box" style="border-top: 4px solid var(--brand-navy);">
         <div>
           <span style="font-size: 24px;">🏥</span>
@@ -240,45 +252,43 @@
     </div>
   </main>
 
-  <!-- SOS MODAL -->
+  <!-- SOS MODAL (3 LANGUAGES) -->
   <div class="modal-backdrop" id="sosModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-        <h3 style="color: var(--brand-crimson); margin: 0;">🚨 ขั้นตอนช่วยเหลือฉุกเฉิน 1669</h3>
-        <button type="button" onclick="closeSosModal()" style="border: none; background: #eee; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">✕ ปิด</button>
+        <h3 style="color: var(--brand-crimson); margin: 0;">🚨 ขั้นตอนโทรฉุกเฉิน 1669 (Emergency 1669)</h3>
+        <button type="button" onclick="closeSosModal()" style="border: none; background: #eee; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">✕ ปิด (Close)</button>
       </div>
 
       <div style="background: #FDF5F2; border-left: 4px solid var(--brand-crimson); padding: 14px; margin: 16px 0; border-radius: 6px; font-size: 14px;">
-        <strong>📞 กดยืนยันโทรออก 1669:</strong> สถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)
+        <strong>📞 กดยืนยันโทรออก 1669:</strong> สถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)<br>
+        <span style="font-size: 12.5px; color: #555;">Call Thailand Medical Emergency Service 1669 (Free 24 hrs)</span>
         <br><br>
         <a href="tel:1669" style="display: block; text-align: center; background: var(--brand-crimson); color: #fff; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px;">
-          ☎️ กดโทรออก 1669 ทันที (Tap to Call)
+          ☎️ กดโทรออก 1669 ทันที (Tap to Call 1669)
         </a>
       </div>
 
-      <div style="font-size: 14px; line-height: 1.6;">
-        <strong>สิ่งที่ต้องแจ้งเจ้าหน้าที่กู้ชีพ 1669:</strong>
-        <ol style="padding-left: 20px; margin: 6px 0 12px;">
-          <li>ผู้ป่วยมีอาการอะไร (เช่น ปากเบี้ยว แขนขาอ่อนแรง หมดสติ แน่นหน้าอก)</li>
-          <li>แจ้งชัดเจนว่า: <em>"ผู้ป่วยรับประทานยาละลายลิ่มเลือด (วาร์ฟาริน) อยู่ด้วย"</em></li>
-          <li>สถานที่เกิดเหตุ จุดสังเกต และเบอร์โทรติดต่อกลับ</li>
-        </ol>
+      <div style="background: #F1F5F9; padding: 12px; border-radius: 6px; font-size: 13.5px; margin-bottom: 14px;">
+        <strong>📱 สคริปต์พูด 3 ภาษาสำหรับยื่นให้เจ้าหน้าที่ / สื่อสาร:</strong>
+        <p style="margin: 6px 0;"><strong>• ภาษาไทย:</strong> "ผู้ป่วยมีอาการฉุกเฉิน [ระบุอาการ] และรับประทานยาละลายลิ่มเลือดวาร์ฟาริน (Warfarin) อยู่ด้วยครับ/ค่ะ"</p>
+        <p style="margin: 6px 0;"><strong>• English:</strong> "Emergency! Patient is taking Warfarin (blood thinner) and currently experiencing [symptoms]. Please send an ambulance."</p>
+        <p style="margin: 6px 0;"><strong>• 中文:</strong> “紧急求助！患者正在服用华法林 (Warfarin 抗凝药)，出现急症，请立即派遣救护车。”</p>
       </div>
 
-      <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px;">
+      <div style="border-top: 1px solid var(--border); padding-top: 12px;">
         <a href="https://www.google.com/maps/search/hospital+emergency/" target="_blank" rel="noopener" style="display: block; text-align: center; background: var(--brand-navy); color: #fff; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">
-          📍 ค้นหาห้องฉุกเฉินโรงพยาบาลใกล้ฉันที่สุด (Google Maps)
+          📍 ค้นหาห้องฉุกเฉินโรงพยาบาลใกล้ฉันที่สุด (Nearest ER on Maps)
         </a>
       </div>
     </div>
   </div>
 
-  <!-- UNIVERSAL LEGAL & COPYRIGHT FOOTER -->
   <footer style="background: #1F4E79; color: #FFFFFF; padding: 22px 20px; margin-top: 40px; border-top: 4px solid #C65911; font-family: 'Sarabun', sans-serif;">
     <div style="max-width: 1040px; margin: 0 auto; font-size: 13.5px; line-height: 1.7;">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 12px;">
         <div>
-          <strong style="font-size: 15px;">🛡️ ประกาศลิขสิทธิ์และข้อกำหนดการใช้งาน (Terms of Use & Copyright)</strong><br>
+          <strong style="font-size: 15px;">🛡️ ประกาศลิขสิทธิ์และข้อกำหนดการใช้งาน</strong><br>
           <span>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> • ผู้ก่อตั้งโครงการ <strong>Elder CGF (เพื่อนดูแลผู้สูงวัย)</strong></span>
         </div>
         <div style="background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;">
@@ -286,27 +296,55 @@
         </div>
       </div>
       <p style="margin: 0 0 10px 0;">
-        <strong>เงื่อนไขการใช้งาน:</strong> ฟังก์ชันพื้นฐานในการประเมินอาการฉุกเฉิน โภชนาการ และการดูแลสุขภาพเบื้องต้น เปิดให้ประชาชนทั่วไปและผู้ดูแล (Caregiver) ใช้งานฟรีเพื่อสาธารณประโยชน์ 
+        <strong>เงื่อนไขการใช้งาน:</strong> ฟังก์ชันพื้นฐานเปิดให้ประชาชนและ Caregiver ใช้งานฟรีเพื่อสาธารณประโยชน์ 
         <span style="color: #FCE4D6; font-weight: bold;">
-          สงวนลิขสิทธิ์ห้ามบุคคลภายนอกคัดลอก ดัดแปลง ทำซ้ำ หรือนำส่วนหนึ่งส่วนใดไปใช้เพื่อการพาณิชย์โดยเด็ดขาด (All Rights Reserved by Areeluk Gantuptim)
+          สงวนลิขสิทธิ์ห้ามบุคคลภายนอกคัดลอก ดัดแปลง ทำซ้ำ หรือนำไปใช้เพื่อการพาณิชย์โดยเด็ดขาด (All Rights Reserved by Areeluk Gantuptim)
         </span>
       </p>
       <p style="margin: 0; font-size: 12.5px; color: #D9E2EC;">
-        <strong>เอกสารอ้างอิงทางวิชาการและข้อจำกัดความรับผิด (Medical References & Disclaimer):</strong> รวบรวมและเรียบเรียงตามคู่มือมาตรฐานของ คณะแพทยศาสตร์ศิริราชพยาบาล, โรงพยาบาลสถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม, ศูนย์ข้อมูลสมุนไพร ม.มหิดล (MedPlant), สำนักโภชนาการ กรมอนามัย, กองควบคุมอาหาร สำนักงานคณะกรรมการอาหารและยา (อย.) และสถาบันโภชนาการ มหาวิทยาลัยมหิดล เพื่อเป็นเครื่องมือช่วยตัดสินใจเบื้องต้นเท่านั้น <em>ไม่ใช่การสั่งการรักษาทางการแพทย์</em> ในภาวะวิกฤตให้โทรแจ้ง <strong>1669</strong> ทันที
+        <strong>เอกสารอ้างอิง:</strong> คณะแพทยศาสตร์ศิริราชพยาบาล, รพ.สถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม, ศูนย์ข้อมูลสมุนไพร ม.มหิดล (MedPlant), กรมอนามัย และ อย. จัดทำเพื่อเป็นเครื่องมือช่วยตัดสินใจเบื้องต้น ไม่ใช่การสั่งการรักษา ในภาวะวิกฤตให้โทรแจ้ง <strong>1669</strong> ทันที
       </p>
     </div>
   </footer>
 
   <script>
-    function openSosModal() {
-      document.getElementById('sosModal').classList.add('open');
-    }
-    function closeSosModal() {
-      document.getElementById('sosModal').classList.remove('open');
-    }
-    document.getElementById('sosModal').addEventListener('click', function(e) {
-      if (e.target === this) closeSosModal();
+    function openSosModal() { document.getElementById('sosModal').classList.add('open'); }
+    function closeSosModal() { document.getElementById('sosModal').classList.remove('open'); }
+    document.getElementById('sosModal').addEventListener('click', function(e) { if (e.target === this) closeSosModal(); });
+
+    // Auto-detect browser language
+    window.addEventListener('DOMContentLoaded', () => {
+      const userLang = (navigator.language || navigator.userLanguage || 'th').toLowerCase();
+      if (userLang.startsWith('zh')) {
+        setLang('zh');
+      } else if (userLang.startsWith('en')) {
+        setLang('en');
+      } else {
+        setLang('th');
+      }
     });
+
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'th' ? 'ไทย' : lang));
+      });
+      if (lang === 'en') {
+        document.getElementById('txtTitle').textContent = "Elder CGF — Senior & Patient Home Care Hub";
+        document.getElementById('txtSubtitle').textContent = "Triage System, Warfarin Diet, Bowel Health & Safe Home Care";
+        document.getElementById('btnEmergency').textContent = "🚨 Emergency 1669";
+        document.getElementById('triageHead').textContent = "⏱️ Quick Triage: Emergency ER vs Safe Home Care";
+      } else if (lang === 'zh') {
+        document.getElementById('txtTitle').textContent = "Elder CGF — 长者居家照护与急诊指引中心";
+        document.getElementById('txtSubtitle').textContent = "急诊自测分诊、华法林饮食筛查、肠道健康与居家护理";
+        document.getElementById('btnEmergency').textContent = "🚨 急救呼叫 1669";
+        document.getElementById('triageHead').textContent = "⏱️ 分诊自测：立即就医 vs 居家安全护理";
+      } else {
+        document.getElementById('txtTitle').textContent = "Elder CGF — เพื่อนดูแลผู้สูงวัย";
+        document.getElementById('txtSubtitle').textContent = "ศูนย์รวมเครื่องมือประเมินฉุกเฉิน โภชนาการ และการดูแลสุขภาพที่บ้าน";
+        document.getElementById('btnEmergency').textContent = "🚨 ฉุกเฉิน 1669";
+        document.getElementById('triageHead').textContent = "⏱️ เช็กก่อนตัดสินใจ: อาการแบบไหนต้องไป รพ. ทันที vs อาการแบบไหนดูแลที่บ้านได้";
+      }
+    }
   </script>
 </body>
 </html>
