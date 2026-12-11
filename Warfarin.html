@@ -1,741 +1,584 @@
-<!DOCTYPE html>
-<html lang="th" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+<!doctype html>
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warfarin Safe Dining Guide - Elder CGF</title>
-
-  <!-- Legal & Intellectual Property Metadata (CC BY-NC 4.0) -->
-  <meta name="author" content="Elder CGF / CaregiverFriends">
-  <meta name="copyright" content="© 2026 Elder CGF / CaregiverFriends">
-  <meta name="robots" content="index, follow">
-  <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elder CGF — ระบบคัดแยกอาหารผู้ทานยาวาร์ฟาริน (Warfarin Clinical Guide)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green-bg: #e8f5e9;
-      --green-text: #2e7d32;
-      --yellow-bg: #fffde7;
-      --yellow-text: #b78103;
-      --red-bg: #ffebee;
-      --red-text: #c62828;
-      --primary: #1e3a8a;
-      --text: #334155;
+      --brand-navy: #1F4E79;
+      --brand-teal: #005B5C;
+      --brand-crimson: #9E2A2B;
+      --brand-amber: #C65911;
+      --bg-main: #F4F7F9;
+      --surface: #FFFFFF;
+      --surface-green: #F0F9F4;
+      --surface-yellow: #FFFDF2;
+      --surface-red: #FDF4F2;
+      --ink: #1F2937;
+      --ink-sub: #4B5563;
+      --border: #D1D5DB;
+      --radius: 12px;
+      --shadow: 0 2px 5px rgba(0,0,0,0.06);
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f1f5f9; color: var(--text); padding: 16px; }
-    .container { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); }
-    
-    .lang-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
-    .brand-tag { font-size: 0.82rem; font-weight: 700; color: #475569; letter-spacing: 0.5px; }
-    .lang-btn-group { display: flex; gap: 6px; }
-    .lang-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: #475569; }
-    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    header { text-align: center; margin-bottom: 18px; }
-    header h1 { color: var(--primary); font-size: 1.45rem; margin-bottom: 6px; }
-    header p { color: #64748b; font-size: 0.86rem; line-height: 1.4; }
-
-    /* เกณฑ์ปลอดภัย 3 ปัจจัยตามมาตรฐานคลินิก */
-    .guideline-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; margin-bottom: 16px; font-size: 0.82rem; color: #166534; line-height: 1.55; }
-    .guideline-card strong { color: #14532d; }
-    .guideline-card ul { margin-left: 18px; margin-top: 4px; }
-    .guideline-card li { margin-bottom: 3px; }
-
-    .search-box { margin-bottom: 12px; }
-    .search-box input { width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; outline: none; transition: 0.2s; }
-    .search-box input:focus { border-color: var(--primary); }
-
-    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .stats-bar { display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; margin-bottom: 12px; padding: 0 4px; }
-
-    .result-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-    .food-card { border-radius: 10px; padding: 16px; border-left: 6px solid #ccc; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .food-card.green { border-left-color: var(--green-text); background: var(--green-bg); }
-    .food-card.yellow { border-left-color: var(--yellow-text); background: var(--yellow-bg); }
-    .food-card.red { border-left-color: var(--red-text); background: var(--red-bg); }
-
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
-    .food-name { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
-    .food-tag { font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
-    .food-card.green .food-tag { background: #c8e6c9; color: var(--green-text); }
-    .food-card.yellow .food-tag { background: #fff9c4; color: var(--yellow-text); }
-    .food-card.red .food-tag { background: #ffcdd2; color: var(--red-text); }
-
-    .info-row { font-size: 0.85rem; margin-bottom: 4px; color: #1e293b; display: flex; flex-wrap: wrap; gap: 6px; }
-    .info-label { font-weight: 700; }
-    .vit-k-val { font-size: 0.8rem; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 2px 6px; border-radius: 4px; }
-    .reason { font-size: 0.83rem; color: #475569; line-height: 1.45; margin-top: 4px; }
-
-    .disclaimer-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; font-size: 0.76rem; color: #475569; line-height: 1.5; margin-bottom: 16px; }
-    .disclaimer-card strong { color: #0f172a; }
-
-    /* Footer & Utility Class Styling */
-    footer { border-top: 1px solid #e2e8f0; padding-top: 18px; margin-top: 12px; }
-    .license-container { background: #f8fafc; border-radius: 8px; padding: 14px 16px; font-size: 0.75rem; color: #475569; line-height: 1.55; }
-    .text-slate-400 { color: #94a3b8; font-size: 0.75rem; margin-bottom: 6px; }
-    .underline { text-decoration: underline; }
-    .hover\:text-blue-600:hover { color: #2563eb; }
-    
-    .no-result { text-align: center; color: #64748b; padding: 32px; font-size: 0.9rem; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .disclaimer-bar {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-bottom: 3px solid var(--brand-amber);
+    }
+    .disclaimer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header.main-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .header-box {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      background: var(--brand-navy);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+    .lang-btn-group {
+      display: inline-flex;
+      background: #E5E7EB;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--ink-sub);
+    }
+    .lang-btn.active {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+    }
+    .btn-emergency-nav {
+      background: var(--brand-crimson);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--brand-navy);
+    }
+    .rule-card.warn { border-left-color: var(--brand-crimson); background: var(--surface-red); }
+    .rule-card.teal { border-left-color: var(--brand-teal); background: var(--surface-green); }
+    .rule-card.amber { border-left-color: var(--brand-amber); background: var(--surface-yellow); }
+    .rule-title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
+    .rule-desc { font-size: 13.5px; color: var(--ink-sub); margin: 0; }
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .search-input:focus { border-color: var(--brand-navy); }
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #F3F4F6;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip input { accent-color: var(--brand-teal); width: 16px; height: 16px; }
+    .chip.active-ckd { background: var(--surface-green); border-color: var(--brand-teal); color: var(--brand-teal); }
+    .chip.active-valve { background: #FEF3C7; border-color: var(--brand-amber); color: var(--brand-amber); }
+    .traffic-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .traffic-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .traffic-btn.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .table-box {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 800px;
+    }
+    table.data-table th {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    table.data-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    .row-green { background: var(--surface-green); }
+    .row-yellow { background: var(--surface-yellow); }
+    .row-red { background: var(--surface-red); }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--brand-teal); }
+    .pill-yellow { background: var(--brand-amber); }
+    .pill-red { background: var(--brand-crimson); }
+    .ckd-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #E5E7EB;
+    }
+    .ckd-alert {
+      margin-top: 6px;
+      padding: 6px;
+      background: #FEE2E2;
+      color: #991B1B;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="lang-bar">
-    <div class="brand-tag">Elder CGF | CaregiverFriends | เพื่อนดูแลผู้สูงวัย</div>
-    <div class="lang-btn-group">
-      <button class="lang-btn active" onclick="changeLang('th', this)">ไทย</button>
-      <button class="lang-btn" onclick="changeLang('en', this)">English</button>
-      <button class="lang-btn" onclick="changeLang('zh', this)">中文</button>
+  <!-- แถบแจ้งเตือนกฎหมายและการแพทย์ -->
+  <div class="disclaimer-bar">
+    <div class="disclaimer-inner">
+      <div id="txtDisclaimer">
+        ⚖️ <strong>ข้อกำหนดความปลอดภัย:</strong> คู่มือช่วยคัดกรองเบื้องต้นสำหรับผู้ดูแล อ้างอิง รพ.ศิริราช และสภาเภสัชกรรม <strong>ห้ามปรับลดหรือหยุดยาวาร์ฟารินเองโดยเด็ดขาด</strong>
+      </div>
+      <span style="font-family: monospace; font-size: 12px;">UPDATE: 11/12/2026</span>
     </div>
   </div>
 
-  <header>
-    <h1 id="ui-title">💊 คู่มือคัดกรองอาหารสำหรับผู้ใช้ยาวาร์ฟาริน (Warfarin Safe Dining Guide)</h1>
-    <p id="ui-subtitle">อ้างอิงสูตรลดโซเดียม สสส./สช., ฐานข้อมูล Thai FCD มหิดล, USDA และแนวทางเวชปฏิบัติ ACCP</p>
+  <!-- แถบด้านบนของหน้าเว็บ -->
+  <header class="main-header">
+    <div class="header-box">
+      <div class="brand-wrap">
+        <span class="brand-logo">CGF</span>
+        <div>
+          <h1 style="margin: 0; font-size: 18px; color: var(--brand-navy);" id="txtTitle">
+            Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน
+          </h1>
+          <p style="margin: 0; font-size: 12.5px; color: var(--ink-sub);">
+            อ้างอิง: คลินิกวาร์ฟาริน รพ.ศิริราช • MedPlant ม.มหิดล • สมาคมโรคไตแห่งประเทศไทย
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <div class="lang-btn-group">
+          <button class="lang-btn active" onclick="changeLang('th')">ไทย</button>
+          <button class="lang-btn" onclick="changeLang('en')">EN</button>
+          <button class="lang-btn" onclick="changeLang('zh')">中文</button>
+        </div>
+        <a href="index.html" class="btn-emergency-nav">🚨 กลับหน้าฉุกเฉิน 1669</a>
+      </div>
+    </div>
   </header>
 
-  <!-- คำแนะนำ 3 เกณฑ์ปลอดภัยทางการแพทย์ -->
-  <div class="guideline-card" id="ui-guideline-box"></div>
-
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="พิมพ์ชื่อเมนู หรือ วัตถุดิบ เช่น ขิง, กระเทียม, ข้าวยำ, แหนมเนือง, ผักหวาน..." onkeyup="filterFoods()">
-  </div>
-
-  <div class="filters">
-    <button class="filter-btn active" onclick="setZone('all', this)" id="btn-all">ทั้งหมด</button>
-    <button class="filter-btn" onclick="setZone('green', this)" id="btn-green">🟢 ไฟเขียว (ทานได้ปกติ)</button>
-    <button class="filter-btn" onclick="setZone('yellow', this)" id="btn-yellow">🟡 ไฟเหลือง (คุมปริมาณ)</button>
-    <button class="filter-btn" onclick="setZone('red', this)" id="btn-red">🔴 ไฟแดง (เลี่ยงเด็ดขาด)</button>
-  </div>
-
-  <div class="stats-bar">
-    <span id="resultCount"></span>
-    <span id="ui-ref-note">สสส. เมนูลดโซเดียม & Thai FCD มหิดล</span>
-  </div>
-
-  <div class="result-list" id="foodList"></div>
-
-  <div class="disclaimer-card" id="ui-disclaimer-box"></div>
-
-  <footer>
-    <div class="license-container" id="ui-license-box"></div>
-  </footer>
-</div>
-
-<script>
-let currentLang = 'th';
-let currentZone = 'all';
-
-const uiText = {
-  th: {
-    title: "💊 คู่มือคัดกรองอาหารสำหรับผู้ใช้ยาวาร์ฟาริน (Warfarin Safe Dining Guide)",
-    subtitle: "อ้างอิงสูตรลดโซเดียม สสส./สช., ฐานข้อมูล Thai FCD มหิดล, USDA และแนวทางเวชปฏิบัติ ACCP",
-    guideline: `<strong>🧮 3 เกณฑ์ความปลอดภัยทางคลินิก (Clinical Safety Baselines):</strong>
-      <ul>
-        <li><strong>1. วิตามินเค 1:</strong> ต้องการ 90–120 µg/วัน <em>(จุดวิกฤต: ห้ามกระชากเกิน 150–250 µg ในมื้อเดียว เลือดจะข้น)</em></li>
-        <li><strong>2. ฤทธิ์ต้านเกล็ดเลือด (ขิง/กระเทียม):</strong> แต่งกลิ่น <5g ต่อมื้อ ปลอดภัย 100% <em>(จุดวิกฤต: ห้ามกินสด/เจียวกองพูน >50g หรือทานสารสกัดเม็ด 0 mg เสี่ยงตกเลือด)</em></li>
-        <li><strong>3. เอนไซม์ตับ (CYP2C9/CYP3A4):</strong> งดเกรปฟรุตสดเด็ดขาด (0 ml) และจำกัดเก๋ากี้ในน้ำแกงไม่เกิน 5–10 เม็ด ป้องกันยาวาร์ฟารินคั่ง</li>
-      </ul>`,
-    searchPlaceholder: "พิมพ์ชื่อเมนู หรือ วัตถุดิบ เช่น ขิง, กระเทียม, ข้าวยำ, แหนมเนือง, ผักหวาน...",
-    btnAll: "ทั้งหมด",
-    btnGreen: "🟢 ไฟเขียว (ทานได้ปกติ)",
-    btnYellow: "🟡 ไฟเหลือง (คุมปริมาณ)",
-    btnRed: "🔴 ไฟแดง (เลี่ยงเด็ดขาด)",
-    countText: "พบข้อมูล {n} รายการ",
-    noResult: "ไม่พบเมนูที่ค้นหา ลองพิมพ์ชื่อวัตถุดิบหลัก เช่น กระเทียม, ขิง, ปลา, ข้าวยำ หรือค้นหาด้วยภาษาอังกฤษ",
-    portionPrefix: "โควตาแนะนำ: ",
-    vitKPrefix: "ผลกระทบ/สารสำคัญ: ",
-    reasonPrefix: "กลไกวิทยาศาสตร์อาหาร: ",
-    refNote: "ฐานข้อมูล: สสส. & Thai FCD มหิดล",
-    disclaimer: "<strong>ข้อจำกัดความรับผิดชอบทางการแพทย์และกฎหมาย (Medical Disclaimer):</strong><br>ข้อมูลในระบบจัดทำขึ้นเพื่อการศึกษาและการจัดสรรโภชนาการเบื้องต้นสำหรับผู้ดูแลเท่านั้น มิใช่การให้คำปรึกษาทางการแพทย์ การวินิจฉัย หรือการปรับขนาดยา ปริมาณสารสำคัญอาจแปรผันตามแหล่งวัตถุดิบและสูตรปรุงอาหาร ผู้ป่วยที่ใช้ยาวาร์ฟารินต้องปฏิบัติตามคำสั่งแพทย์และเข้ารับการตรวจวัดระดับการแข็งตัวของเลือด (INR) อย่างสม่ำเสมอ ห้ามปรับเปลี่ยนพฤติกรรมการรับประทานอาหารอย่างกะทันหันโดยไม่ปรึกษาแพทย์หรือเภสัชกร",
-    licenseBox: `
-      <p class="text-slate-400">
-        Licensed under
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.th"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="underline hover:text-blue-600">
-          Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-        </a>.
-      </p>
-      <div style="margin-top: 4px;">
-        © 2026 สร้างสรรค์โดย <strong property="cc:attributionName">Elder CGF / CaregiverFriends (เพื่อนดูแลผู้สูงวัย)</strong><br>
-        อนุญาตให้เผยแพร่และส่งต่อเพื่อประโยชน์ทางการศึกษาและการดูแลผู้สูงวัยโดย<strong>ต้องแสดงที่มา (Attribution)</strong> และ<strong>ห้ามนำไปใช้เพื่อการค้าหรือแสวงหากำไรโดยเด็ดขาด (Non-Commercial)</strong>
+  <main class="container">
+    <!-- กฎเหล็ก 4 ข้อ -->
+    <div class="rules-grid">
+      <div class="rule-card teal">
+        <div class="rule-title" id="r1Title">1. ผักใบเขียวทานได้ แต่ต้องสม่ำเสมอเท่าเดิม</div>
+        <p class="rule-desc" id="r1Desc">ผักใบเขียวไม่ได้ห้ามกิน แต่ต้องกินปริมาณคงที่ทุกสัปดาห์ ห้ามกินเจกะทันหัน หรือดื่มน้ำผักปั่นเข้มข้นติดกันหลายวัน เพราะจะทำให้ค่าเลือด INR แกว่ง</p>
       </div>
-    `
-  },
-  en: {
-    title: "💊 Warfarin Safe Dining Guide",
-    subtitle: "Based on 77 Prov. Low-Sodium Recipes, INMU Thai FCD, USDA & ACCP Clinical Guidelines",
-    guideline: `<strong>🧮 3 Clinical Safety Baselines:</strong>
-      <ul>
-        <li><strong>1. Vitamin K1:</strong> Baseline 90–120 µg/day. <em>(Critical threshold: Avoid sudden spikes >150–250 µg/meal to prevent clots)</em></li>
-        <li><strong>2. Antiplatelet Actives (Ginger/Garlic):</strong> Culinary garnish <5g is 100% safe. <em>(Critical threshold: Avoid heavy heaps >50g or pill extracts 0 mg to prevent bleeding)</em></li>
-        <li><strong>3. Liver Enzymes (CYP2C9/CYP3A4):</strong> Strictly avoid fresh grapefruit (0 ml); limit Goji berries to 5-10 pieces to prevent drug toxicity.</li>
-      </ul>`,
-    searchPlaceholder: "Search dish or ingredients e.g., Ginger, Garlic, Khao Yam, Nam Neung, Matcha...",
-    btnAll: "All",
-    btnGreen: "🟢 Green (Safe)",
-    btnYellow: "🟡 Yellow (Moderate)",
-    btnRed: "🔴 Red (Strictly Avoid)",
-    countText: "Found {n} items",
-    noResult: "No dishes found. Try searching by ingredients like garlic, ginger, or fish.",
-    portionPrefix: "Safe Portion: ",
-    vitKPrefix: "Impact/Key Actives: ",
-    reasonPrefix: "Mechanism: ",
-    refNote: "Ref: ThaiHealth & INMU Thai FCD",
-    disclaimer: "<strong>Medical & Legal Disclaimer:</strong><br>This tool is for educational and nutritional screening purposes only. It does not constitute medical advice, diagnosis, or medication adjustments. Nutritional actives vary by recipes. Warfarin patients must consult their physician and monitor INR regularly. Do not make drastic dietary changes without professional supervision.",
-    licenseBox: `
-      <p class="text-slate-400">
-        Licensed under
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="underline hover:text-blue-600">
-          Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-        </a>.
-      </p>
-      <div style="margin-top: 4px;">
-        © 2026 Developed by <strong property="cc:attributionName">Elder CGF / CaregiverFriends</strong><br>
-        Permitted for non-commercial educational sharing with attribution. Strictly prohibited from commercial use, resale, or monetized deployment.
+      <div class="rule-card warn">
+        <div class="rule-title" id="r2Title">2. งดสมุนไพรสกัด แคปซูล และยาต้มหม้อ</div>
+        <p class="rule-desc" id="r2Desc">อันตรายเลือดออกในสมองหรือกระเพาะอาหาร มักเกิดจากสมุนไพรแคปซูล เช่น ขิงสกัด กระเทียมอัดเม็ด ขมิ้นชันสกัด หรือบอระเพ็ด</p>
       </div>
-    `
-  },
-  zh: {
-    title: "💊 华法林（Warfarin）饮食安全速查",
-    subtitle: "参考泰国77府减盐特色食谱、玛希敦大学营养所（Thai FCD）、美国USDA及ACCP指南",
-    guideline: `<strong>🧮 临床三大安全基准（3 Clinical Baselines）：</strong>
-      <ul>
-        <li><strong>1. 维生素K1：</strong> 正常基准 90–120 µg/天。<em>（危险阈值：单餐严禁剧增超过 150–250 µg，以防血液黏稠形成血栓）</em></li>
-        <li><strong>2. 抗血小板成分（生姜/大蒜）：</strong> 烹饪去腥佐料 <5克 绝对安全。<em>（危险阈值：严禁单餐暴食堆叠 >50克 或摄入软胶囊 0 mg，以防严重出血）</em></li>
-        <li><strong>3. 肝药酶通路（CYP2C9/3A4）：</strong> 坚决禁用鲜西柚（0 ml），汤中枸杞控制在 5–10 粒以内，防止药物异常蓄积。</li>
-      </ul>`,
-    searchPlaceholder: "搜索菜品或食材，如：生姜、大蒜、米拉沙拉、烤肉卷、抹茶...",
-    btnAll: "全部",
-    btnGreen: "🟢 绿灯（安全可食）",
-    btnYellow: "🟡 黄灯（适量控量）",
-    btnRed: "🔴 红灯（严格避免）",
-    countText: "找到 {n} 道菜品与成分",
-    noResult: "未找到相关菜品，请尝试搜索生姜、大蒜或主料名称。",
-    portionPrefix: "建议分量：",
-    vitKPrefix: "影响/关键活性成分：",
-    reasonPrefix: "药理与食品机制：",
-    refNote: "来源：泰国减盐乡土菜系与玛希敦Thai FCD",
-    disclaimer: "<strong>医疗与法律免责声明（Medical Disclaimer）：</strong><br>本应用内容仅用于公众健康宣教及日常膳食计划参考，不得视为医疗诊断、处方调整或临床诊疗建议。因食材产地及烹饪手法不同，活性成分可能存在差异。服用华法林患者应严格遵医嘱定期复查抗凝指标（INR）。未经主治医师或临床药师评估，切勿短期内剧烈改变绿叶蔬菜与香料摄入习惯。",
-    licenseBox: `
-      <p class="text-slate-400">
-        Licensed under
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="underline hover:text-blue-600">
-          Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-        </a>.
-      </p>
-      <div style="margin-top: 4px;">
-        © 2026 由 <strong property="cc:attributionName">Elder CGF / CaregiverFriends（长者照护之友）</strong> 创制保留所有著作权<br>
-        允许出于非商业性照护教育目的自由共享（须注明署名出处），严禁用于任何形式的商业营利与付费部署。
+      <div class="rule-card amber">
+        <div class="rule-title" id="r3Title">3. ลิ้นหัวใจรั่ว: ต้องลวกสุก 100%</div>
+        <p class="rule-desc" id="r3Desc">ผักทุกชนิดที่จะรับประทานหรือทำน้ำปั่น ต้องลวกน้ำเดือดจัด 10-15 วินาที เพื่อฆ่าเชื้อแบคทีเรียไม่ให้เข้าสู่กระแสเลือดไปเกาะที่ลิ้นหัวใจ</p>
       </div>
-    `
-  }
-};
-
-const foodDatabase = [
-  // ================= 🟢 GREEN ZONE (ปลอดภัย ทานได้ตามปกติ) =================
-  {
-    zone: "green",
-    name: { th: "ข้าวต้มปลากระพง (โรยขิงซอยและกระเทียมเจียวแต่งกลิ่น)", en: "Fish Congee with Light Ginger & Garlic Garnish", zh: "姜丝蒜酥鲜鱼生滚粥（微量佐料版）" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 正常食用" },
-    portion: { th: "1 ชามปกติ", en: "1 standard bowl", zh: "正常食用1碗" },
-    vitK: "Vit K < 5 µg (ขิง/กระเทียม < 3g)",
-    reason: {
-      th: "ขิงซอย 1 หยิบมือและกระเทียมเจียวโรยหน้า เป็นปริมาณเพื่อแต่งกลิ่น ปลอดภัย 100% ไม่กระทบต่อเกล็ดเลือดและยาวาร์ฟาริน",
-      en: "A pinch of ginger and garlic garnish (<3g) provides aroma without clinical antiplatelet impact. 100% safe.",
-      zh: "出锅撒入极少量姜丝与蒜酥（<3克）仅用于去腥提香，对血小板与抗凝药完全安全。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ผัดผักกาดขาวหมูสับ (ใส่กระเทียมสับ 1–2 กลีบ)", en: "Stir-fried Napa Cabbage with Minced Pork & Garlic", zh: "蒜蓉大白菜炒肉碎（家常微蒜版）" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 正常食用" },
-    portion: { th: "1 จาน", en: "1 plate", zh: "正常食用1盘" },
-    vitK: "Vit K ~20 – 30 µg / จาน",
-    reason: {
-      th: "กระเทียม 1–2 กลีบผัดกระทะเป็นระดับปรุงอาหารทั่วไป ผักกาดขาววิตามินเคต่ำมาก ทานได้ทั้งจาน",
-      en: "Uses 1-2 cloves for cooking aroma; Napa cabbage is inherently low in Vitamin K. Safe for INR.",
-      zh: "仅用1-2瓣蒜爆锅提味，大白菜维生素K含量极低，全盘食用完全不扰动INR指标。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ต้มส้มปลากระบอก (ภาคใต้ลดโซเดียม)", en: "Southern Sour Fish Soup (Tom Som Pla)", zh: "泰南酸角姜黄乌鱼汤（Tom Som）" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 安全可食" },
-    portion: { th: "1 ถ้วยปกติ", en: "1 regular bowl", zh: "正常食用1小碗" },
-    vitK: "Vit K < 5 µg / ถ้วย",
-    reason: {
-      th: "น้ำแกงใสจากส้มแขก ขมิ้นชัน และหอมแดง ไม่มีผักใบเขียวสะสมวิตามินเค โซเดียมต่ำ ปลอดภัยต่อหัวใจและยาวาร์ฟาริน",
-      en: "Clear sour broth made with Garcinia and turmeric. Low Vitamin K, low sodium, cardiac-friendly.",
-      zh: "采用藤黄果与姜黄熬制的清汤，无深色绿叶菜蓄积维生素K，减盐配方利于心脏且完全不扰抗凝。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ไก่ต้มขมิ้น (ภาคใต้)", en: "Southern Turmeric Chicken Soup", zh: "泰南鲜黄姜炖鸡汤" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 安全可食" },
-    portion: { th: "1 ถ้วย", en: "1 bowl", zh: "正常食用1碗" },
-    vitK: "Vit K < 5 µg / ถ้วย",
-    reason: {
-      th: "ขมิ้นสดบุบต้มในน้ำแกงระดับปรุงอาหาร ไม่ได้สกัดเข้มข้นจนกระทบเกล็ดเลือด ซดน้ำซุปทานเนื้อไก่ได้สบายใจ",
-      en: "Boiled fresh turmeric in culinary soup does not affect platelets. A warm, safe broth for seniors.",
-      zh: "日常烹饪分量的鲜姜黄煮汤不影响血小板，可放心喝汤吃鸡肉。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "แกงเหลืองปลากะพงยอดมะพร้าว", en: "Southern Yellow Curry with Coconut Shoots", zh: "泰南姜黄椰子芯鲈鱼酸咖喱" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 安全可食" },
-    portion: { th: "1 ถ้วย", en: "1 bowl", zh: "正常食用1碗" },
-    vitK: "Vit K < 10 µg / ถ้วย",
-    reason: {
-      th: "ยอดมะพร้าวขาวและเนื้อปลามีวิตามินเคต่ำมาก ปลอดภัย ไม่รบกวนยาวาร์ฟาริน",
-      en: "Pale coconut shoots and fish fillets have negligible Vitamin K, completely safe with Warfarin.",
-      zh: "白色嫩椰子芯与鱼肉维生素K极低，不干扰华法林药效。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ส้มตำ (ตำไทย / ปูปลาร้าลดโซเดียม)", en: "Papaya Salad (Som Tum)", zh: "青木瓜沙拉（Som Tum）" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 安全可食" },
-    portion: { th: "1 จานปกติ", en: "1 regular plate", zh: "正常食用1盘" },
-    vitK: "Vit K < 10 µg / จาน",
-    reason: {
-      th: "มะละกอดิบ มะเขือเทศ ถั่วฝักยาว วิตามินเคต่ำมาก ระวังเพียงโซเดียมและไม่เคี้ยวผักเคียงยอดกระถินดิบ",
-      en: "Raw papaya and tomatoes are very low in Vitamin K. Avoid raw lead-tree shoot garnish.",
-      zh: "生木瓜丝和番茄的维生素K极低。仅需注意控盐，避免嚼食生银合欢嫩梢。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ผัดไทยกุ้งสด (Pad Thai)", en: "Pad Thai with Prawns", zh: "鲜虾泰式炒河粉（Pad Thai）" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 安全可食" },
-    portion: { th: "1 จาน", en: "1 standard plate", zh: "正常食用1盘" },
-    vitK: "Vit K ~20 – 30 µg / จาน",
-    reason: {
-      th: "ใบกุยช่ายผัด 10–15g วิตามินเคไม่เกินเกณฑ์ปลอดภัย ถั่วงอกดิบเคียงทานได้ปกติ",
-      en: "Contains only 10-15g of Chinese chives, staying well within safe limits. Raw sprouts are fine.",
-      zh: "热炒韭菜仅10-15克，维生素K完全在安全阈值内，附带的生豆芽可放心吃。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ผัดกะเพราหมู / ไก่", en: "Holy Basil Stir-fry (Pad Krapow)", zh: "打抛猪肉/鸡肉饭" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 正常食用" },
-    portion: { th: "1 จานปกติ", en: "1 standard plate", zh: "正常食用1份" },
-    vitK: "Vit K ~35 – 55 µg / จาน",
-    reason: {
-      th: "ใบกะเพรา 1 กำมือหลวมๆ ผัดสุกมีวิตามินเคไม่เกินโควตาประจำวัน ทานได้ (ไม่ต้องสั่งแบบขอกะเพรากรอบพูนจาน)",
-      en: "A standard handful of holy basil provides 35-55 µg Vitamin K. Safe; avoid extra crispy fried basil heaps.",
-      zh: "单份打抛叶炒熟后维生素K仅35-55微克，在安全配额内（无需额外加大量炸脆叶）。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ต้มยำกุ้งน้ำใส / ต้มข่าไก่", en: "Tom Yum Kung (Clear Broth) / Tom Kha Gai", zh: "清汤冬阴功 / 椰汁鸡汤" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 正常食用" },
-    portion: { th: "1 ถ้วย", en: "1 bowl", zh: "正常喝汤吃肉" },
-    vitK: "Vit K < 5 µg / ถ้วย",
-    reason: {
-      th: "ข่า ตะไคร้ ใบมะกรูด หั่นชิ้นใหญ่ต้มเอากลิ่น ไม่ได้เคี้ยวกลืน สารสำคัญไม่ได้สกัดออกมาเข้มข้นจนส่งผลต่อเลือด",
-      en: "Herbs are infused in large slices for fragrance and not swallowed; active phytochemicals remain minimal.",
-      zh: "南姜、香茅、柠檬叶为大块煮沸提味，并不直接嚼食，溶出的活性成分微乎其微。"
-    }
-  },
-  {
-    zone: "green",
-    name: { th: "ปลากะพงทอดน้ำปลา / ปลานึ่งมะนาว", en: "Fried Sea Bass / Steamed Lime Fish", zh: "香酥鲈鱼 / 清蒸柠檬鲈鱼" },
-    zoneText: { th: "🟢 ทานได้ปกติ", en: "🟢 Safe", zh: "🟢 正常食用" },
-    portion: { th: "ตามปกติ", en: "Standard serving", zh: "正常食用" },
-    vitK: "Vit K < 1 µg / 100g",
-    reason: {
-      th: "โปรตีนเนื้อปลาไม่มีผักใบเขียวรบกวนยา ปลอดภัย ย่อยง่าย เหมาะกับผู้สูงวัย",
-      en: "Lean fish protein contains virtually zero Vitamin K, safe and highly recommended for seniors.",
-      zh: "优质鱼肉蛋白几乎不含维生素K，无深色蔬菜干扰，易消化，对高龄患者极佳。"
-    }
-  },
-
-  // ================= 🟡 YELLOW ZONE (ควบคุมปริมาณสม่ำเสมอ) =================
-  {
-    zone: "yellow",
-    name: { th: "ข้าวยำปักษ์ใต้ (สูตรเลี่ยงผักใบเขียวเข้ม)", en: "Southern Thai Spicy Rice Salad (Khao Yam)", zh: "泰南米拉沙拉（Khao Yam 剔除深色野菜版）" },
-    zoneText: { th: "🟡 เลือกผักทาน", en: "🟡 Moderate", zh: "🟡 挑菜浅尝" },
-    portion: { th: "1 จานเล็ก (เขี่ยใบชะพลู/ใบพาโหมออก)", en: "1 small plate (remove dark herbs)", zh: "1小份（剔除假蒌叶与深色野菜）" },
-    vitK: "Vit K ~40 – 80 µg / จาน",
-    reason: {
-      th: "ส้มโอ ตะไคร้ ข้าวตัง มะพร้าวคั่วปลอดภัย แต่วิตามินเคจะพุ่งสูงจากใบชะพลู ใบพาโหมซอย ให้เลือกทานเฉพาะผักสีขาว/อ่อน",
-      en: "Pomelo, lemongrass, and toasted coconut are safe, but sliced betel and herbal greens concentrate Vitamin K. Pick out dark greens.",
-      zh: "柚子肉、香茅与烤椰丝安全，但细切假蒌叶及深色野菜聚集较多维生素K；建议剔除深绿叶丝食用。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "แหนมเนือง (เลือกห่อผักกาดหอม/แตงกวา)", en: "Vietnamese Meatball Wraps (Nam Neung)", zh: "越式烤肉卷配生菜（Nam Neung）" },
-    zoneText: { th: "🟡 เลือกผักห่อ", en: "🟡 Moderate", zh: "🟡 挑选包裹菜" },
-    portion: { th: "3–4 คำ (ห่อผักกาดหอม เลี่ยงผักแพว/ชะพลู)", en: "3-4 wraps with lettuce; avoid dark herbs", zh: "3-4卷（选用生菜黄瓜，避免辣蓼/假蒌叶）" },
-    vitK: "Vit K ~30 – 60 µg / 3–4 คำ",
-    reason: {
-      th: "หมู กล้วยดิบ แตงกวา และผักกาดหอมปลอดภัยมาก เลี่ยงการใช้ผักแพวหรือใบชะพลูห่อคำใหญ่ และไม่ตักกระเทียมสดกินคราวละมากๆ",
-      en: "Pork rolls, raw bananas, and lettuce are very low in Vit K. Avoid wrapping with dense polygonum (phak phaeo) or betel leaves.",
-      zh: "肉丸、生香蕉片及圆生菜极安全。切忌使用深绿辣蓼（越南香菜）大口包裹，同时适量放生蒜粒。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "น้ำขิงแก่ต้มสด (ขิงไม่เกิน 5 กรัม)", en: "Fresh Boiled Ginger Tea (Mild)", zh: "家常鲜老姜清茶（少量）" },
-    zoneText: { th: "🟡 จิบพอประมาณ", en: "🟡 Moderate", zh: "🟡 适量浅尝" },
-    portion: { th: "ไม่เกิน 1 ถ้วยเล็ก/วัน (ห้ามทานสารสกัดเม็ด)", en: "Max 1 small cup/day (No pill extracts)", zh: "每日最多1小碗清姜茶（禁吃提取物药丸）" },
-    vitK: "Gingerols < 5g raw root",
-    reason: {
-      th: "Gingerols ยับยั้ง Thromboxane อ่อนๆ จิบน้ำขิงชงใสอุ่นๆ ได้วันละ 1 แก้ว แต่ห้ามดื่มแบบต้มเคี่ยวจนเผ็ดแสบคอ",
-      en: "Mild antiplatelet activity. A single warm diluted cup is safe; avoid highly concentrated ginger brews.",
-      zh: "具轻微抗血小板凝聚活性，每日一杯温淡姜茶安全，切忌煮至浓稠辛辣连续暴饮。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "แกงจืดเก๋ากี้เยื่อไผ่ (ใส่โกจิเบอร์รี่ประดับ)", en: "Clear Soup with Goji Berries & Bamboo Pith", zh: "杞子竹荪清汤 / 枸杞肉碎豆腐汤" },
-    zoneText: { th: "🟡 ทานแต่น้อย", en: "🟡 Moderate", zh: "🟡 适量食用" },
-    portion: { th: "ตักทานเม็ดเก๋ากี้ 5–10 เม็ด (ซดน้ำแกงได้)", en: "Eat max 5-10 berries; soup is safe", zh: "枸杞挑吃5-10粒以内，清汤可喝" },
-    vitK: "Vit K < 5 µg (CYP2C9 Alert)",
-    reason: {
-      th: "ใส่แต่งกลิ่นรสหวานเล็กน้อยปลอดภัย แต่เลี่ยงการตักเคี้ยวเม็ดเก๋ากี้สุกกินทีละหลายช้อนโต๊ะ เพราะจะบล็อกเอนไซม์ CYP2C9",
-      en: "A culinary sprinkle is safe, but avoid eating large spoons of stewed berries to prevent CYP2C9 enzyme inhibition.",
-      zh: "点缀调味无碍，但严禁大量嚼食汤底聚集的枸杞子，以免抑制CYP2C9肝药酶。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "แกงส้มชะอมกุ้ง (สูตรชุบไข่ทอด)", en: "Sour Soup with Acacia Omelet (Gaeng Som)", zh: "酸辣臭菜煎蛋汤（Gaeng Som）" },
-    zoneText: { th: "🟡 ชิมแต่น้อย", en: "🟡 Moderate", zh: "🟡 适量浅尝" },
-    portion: { th: "ไข่ชะอม 1–2 ชิ้นเต๋า", en: "1-2 omelet cubes", zh: "1-2小块煎蛋" },
-    vitK: "Vit K ~15 – 25 µg (1–2 ชิ้น)",
-    reason: {
-      th: "ชะอมมีวิตามินเคสูง แต่ไข่เจียว 1 ชิ้นมีชะอมจริง 3–5g ห้ามซดน้ำแกงจนหมดหรือกินคนเดียวหมดหม้อ",
-      en: "Acacia leaves are rich in Vit K (~250 µg/100g), but 1-2 cubes contain only 3-5g. Do not eat the entire pot.",
-      zh: "臭菜维生素K高达250µg/100g，但1-2小块蛋饼仅含几克鲜叶；切忌一人独吞整碗。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "แกงเลียงกุ้งสดผักรวม (ภาคกลาง)", en: "Central Thai Mixed Vegetable Soup (Gaeng Liang)", zh: "泰中部杂菜鲜虾清汤（Gaeng Liang）" },
-    zoneText: { th: "🟡 คุมปริมาณ", en: "🟡 Moderate", zh: "🟡 适量控量" },
-    portion: { th: "1 ถ้วย (เน้นฟักทอง/บวบ)", en: "1 bowl (focus on pumpkin/gourd)", zh: "1小碗（多吃南瓜丝瓜）" },
-    vitK: "Vit K ~45 – 65 µg / ถ้วย",
-    reason: {
-      th: "ฟักทองและบวบปลอดภัยมาก แต่วิตามินเคจะมาจากใบแมงลักที่ต้มสุกยุบตัว เลี่ยงการตักใบแมงลักทานเป็นกำ",
-      en: "Pumpkin and luffa are very safe, but lemon basil concentrates Vitamin K when boiled. Avoid eating heaps of basil.",
-      zh: "南瓜与丝瓜极安全，维生素K主要来自煮透收缩的柠檬罗勒叶；避免大量单吃罗勒叶。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "แกงแคไก่ / แกงแคปลา (ภาคเหนือ)", en: "Northern Herbal Stew (Gaeng Khae)", zh: "泰北百草煨鸡/鱼（Gaeng Khae）" },
-    zoneText: { th: "🟡 ชิมแต่น้อย", en: "🟡 Moderate", zh: "🟡 适量分食" },
-    portion: { th: "1–2 ทัพพีเล็ก", en: "1-2 small ladles", zh: "分食1-2小勺" },
-    vitK: "Vit K ~60 – 85 µg / ถ้วย",
-    reason: {
-      th: "ผักรวมมีดอกแค มะเขือพวง ตำลึง ชะอม ตักทานเนื้อไก่และน้ำแกงเล็กน้อย เลี่ยงการกินผักจนหมดชามคนเดียว",
-      en: "Contains Sesbania flowers, eggplants, ivy gourd, and acacia. Enjoy the chicken; avoid finishing all greens alone.",
-      zh: "汇聚白木槿花、苦茄、小叶臭菜等多种野菜。品尝鸡肉少许喝汤，切忌一人独吞碗底野菜。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "จอผักกาด (ภาคเหนือสูตรลดเค็ม)", en: "Northern Mustard Greens Stew (Jor Pak Kad)", zh: "泰北大芥菜酸汤（Jor Pak Kad）" },
-    zoneText: { th: "🟡 นานๆ ครั้ง", en: "🟡 Rare Occasions", zh: "🟡 偶尔浅尝" },
-    portion: { th: "1 ทัพพีเล็ก สัปดาห์ละ 1 ครั้ง", en: "1 small scoop once a week", zh: "每周最多1小勺" },
-    vitK: "Vit K ~70 – 95 µg / ถ้วย",
-    reason: {
-      th: "ผักกวางตุ้งเมื่อต้มเปื่อยจนยุบตัว วิตามินเคจะสะสมค่อนข้างสูง ทานปริมาณคงที่สม่ำเสมอ ไม่ทานติดต่อกันหลายมื้อ",
-      en: "Mustard greens accumulate dense Vitamin K when stewed tender. Maintain steady weekly intake, avoid bingeing.",
-      zh: "大芥菜焖煮酥烂后体积萎缩，聚集较多维生素K。重在保持每周平稳摄入，切勿连续吃几餐。"
-    }
-  },
-  {
-    zone: "yellow",
-    name: { th: "น้ำแครนเบอร์รี่ (Cranberry Juice)", en: "Cranberry Juice", zh: "蔓越莓果汁" },
-    zoneText: { th: "🟡 ควบคุมปริมาณ", en: "🟡 Moderate", zh: "🟡 严格控量" },
-    portion: { th: "ไม่เกิน 1 แก้วเล็ก/วัน (ห้ามทานสารสกัดเม็ด)", en: "Max 1 small cup/day (No pill extracts)", zh: "果汁每日最多1小杯（禁吃浓缩胶囊）" },
-    vitK: "CYP2C9/CYP3A4 Alert",
-    reason: {
-      th: "สารฟลาโวนอยด์ยับยั้งเอนไซม์ตับ CYP2C9 ดื่มได้วันละ 1 แก้วเล็ก ห้ามทานอาหารเสริมแครนเบอร์รี่สกัดเข้มข้น",
-      en: "Flavonoids inhibit CYP2C9. 1 small diluted glass is safe; avoid high-potency cranberry extract pills.",
-      zh: "黄酮类抑制CYP2C9代谢，每日1小杯饮品安全，严禁服用高纯度蔓越莓浓缩保健品。"
-    }
-  },
-
-  // ================= 🔴 RED ZONE (อันตราย เสี่ยงค่ายาแกว่ง / เลี่ยงเด็ดขาด) =================
-  {
-    zone: "red",
-    name: { th: "ไก่ผัดขิง / ปลากระพงผัดขิง (สูตรขิงล้นจาน)", en: "Stir-fried Chicken with Heavy Ginger (>50g)", zh: "浓姜丝炒鸡肉/鱼片（重姜过量版）" },
-    zoneText: { th: "🔴 เลี่ยงแบบขิงล้วน", en: "🔴 Strictly Avoid", zh: "🔴 避免纯食" },
-    portion: { th: "ทานเนื้อไก่ได้ เลี่ยงเคี้ยวขิงซอยเป็นกำ", en: "Eat meat only; avoid eating heaps of ginger strips", zh: "仅挑吃鸡肉，勿嚼食大把生姜丝" },
-    vitK: "Gingerols สูง (ต้านเกล็ดเลือด)",
-    reason: {
-      th: "สูตรที่ใช้ขิงแก่ซอยสด 50–100 กรัม/จาน สาร Gingerols ปริมาณมากเกินเกณฑ์ยับยั้ง Thromboxane เสริมฤทธิ์วาร์ฟารินจนเสี่ยงตกเลือด",
-      en: "Uses 50-100g of ginger strips per serving. Mega-dose gingerols strongly inhibit thromboxane, multiplying hemorrhage risk.",
-      zh: "单份使用50-100克老生姜丝，高剂量姜辣素明显拮抗血小板，与华法林并用极易诱发出血。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "หมูทอดกระเทียมพริกไทย (สูตรกระเทียมเจียวกองพูน)", en: "Crispy Garlic Pork (Excessive Garlic >50g)", zh: "重蒜香脆皮蒜香猪肉（大蒜严重超标）" },
-    zoneText: { th: "🔴 เลี่ยงกระเทียมกองโต", en: "🔴 High Risk", zh: "🔴 避免暴食" },
-    portion: { th: "ทานเนื้อหมูได้ เลี่ยงตักกระเทียมเจียวกองพูนคลุกข้าว", en: "Eat meat; avoid eating scoops of fried garlic paste", zh: "可吃肉，避免把大勺金蒜酥全部拌饭" },
-    vitK: "Allicin สูง (ต้านเกล็ดเลือด)",
-    reason: {
-      th: "สูตรที่ใช้กระเทียมสดใส่ลงไป 20–30 กลีบ (>50 กรัม) มี Allicin และ Ajoene สูงเกินเกณฑ์ ยับยั้งการรวมกลุ่มของเกล็ดเลือดรุนแรง",
-      en: "Recipes using >20-30 cloves (>50g) deliver excessive Allicin/Ajoene, significantly impairing platelet aggregation.",
-      zh: "配方使用超20-30瓣大蒜（>50克），大蒜辣素严重超标，强烈破坏血小板凝集功能。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "ใบแปะก๊วยสกัด (Ginkgo Biloba)", en: "Ginkgo Biloba Extract", zh: "银杏叶提取物（白果精）" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ห้ามทานแบบเม็ด/สารสกัด (0 mg)", en: "Strictly avoid supplements (0 mg)", zh: "严禁口服胶囊/提取物 (0 mg)" },
-    vitK: "PAF Antagonist (ต้านเกล็ดเลือดรุนแรง)",
-    reason: {
-      th: "ต้านปัจจัยกระตุ้นเกล็ดเลือด (PAF Antagonist) อย่างแรง เสริมฤทธิ์ยาวาร์ฟารินจนเลือดหยุดยาก เสี่ยงเลือดออกในสมอง",
-      en: "Potent PAF antagonist that inhibits platelet aggregation; synergistic with Warfarin, greatly elevates brain hemorrhage risk.",
-      zh: "具极强抗血小板拮抗作用（PAF），与华法林协同增加出血倾向，极大增加脑出血风险。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "โสมสกัด / ชาโสมเข้มข้น (Ginseng)", en: "Ginseng Supplements / Concentrated Tea", zh: "人参胶囊 / 浓缩人参茶" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ห้ามทานสารสกัดเด็ดขาด (0 mg)", en: "Strictly avoid extracts (0 mg)", zh: "严禁摄入任何浓缩制品 (0 mg)" },
-    vitK: "CYP2C9 Inducer (ขับยาทิ้ง)",
-    reason: {
-      th: "Ginsenosides เหนี่ยวนำเอนไซม์ตับ CYP2C9 ทำให้ยาวาร์ฟารินถูกขับทิ้งเร็วเกินไป ค่า INR ดิ่ง เลือดข้นเสี่ยงลิ่มเลือดอุดตัน",
-      en: "Ginsenosides induce CYP2C9 enzymes, rapidly clearing Warfarin from blood, causing INR to drop and risking fatal clots.",
-      zh: "人参皂苷诱导肝药酶CYP2C9活性，加速代谢排出华法林，导致INR骤降，诱发血栓危机。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "ตังกุย / บะกุ๊ดเต๋ตุ๋นเข้มข้น (Dong Quai)", en: "Dong Quai / Heavy Bak Kut Teh Broth", zh: "当归 / 特浓当归肉骨茶汤" },
-    zoneText: { th: "🔴 เลี่ยงเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 严格避免" },
-    portion: { th: "ห้ามทานอาหารเสริม (ชิมน้ำซุป 1–2 ช้อนพอ)", en: "Avoid supplements; max 1-2 spoons broth", zh: "禁吃保健胶囊，仅尝1-2勺汤" },
-    vitK: "Natural Coumarins (คูมารินธรรมชาติ)",
-    reason: {
-      th: "มีอนุพันธ์คูมารินธรรมชาติและกรดเฟอรูลิก ต้านการเกาะกลุ่มของเกล็ดเลือดรุนแรง เสริมฤทธิ์ยาวาร์ฟารินจนตกเลือด",
-      en: "Contains natural coumarins and ferulic acid that inhibit platelets, greatly compounding bleeding risks with Warfarin.",
-      zh: "富含天然香豆素衍生物与阿魏酸，强效抑制血小板凝聚，与华法林叠加大增出血风险。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "ตันเซิน / โสมแดงจีน (Danshen)", en: "Danshen (Red Sage)", zh: "丹参（中药丹参饮）" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ห้ามรับประทาน (0 mg)", en: "Strictly avoid (0 mg)", zh: "绝对禁止服用 (0 mg)" },
-    vitK: "ลดการขับยา & ต้านเกล็ดเลือด",
-    reason: {
-      th: "ขยายหลอดเลือด ยับยั้งเกล็ดเลือด และลดการขจัดยาวาร์ฟารินออกจากร่างกาย ทำให้เลือดออกรุนแรงในอวัยวะภายใน",
-      en: "Potentiates Warfarin clearance reduction and platelet inhibition, drastically increasing severe internal hemorrhage risks.",
-      zh: "延缓华法林体内代谢清除并强烈拮抗血小板，极易诱发体内严重自发性出血。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "อาหารเสริมโคเอนไซม์ คิวเทน (CoQ10)", en: "Coenzyme Q10 Supplements", zh: "辅酶Q10保健品（CoQ10）" },
-    zoneText: { th: "🔴 งดซื้อทานเอง", en: "🔴 Strictly Avoid", zh: "🔴 严禁自服" },
-    portion: { th: "ห้ามทานโดยไม่ได้รับคำสั่งแพทย์", en: "Do not take without doctor supervision", zh: "未经医生严密监测禁止自服" },
-    vitK: "Vit K Analog (ต้านฤทธิ์ยา)",
-    reason: {
-      th: "โครงสร้างเคมีคล้ายวิตามินเค ต้านฤทธิ์ยาวาร์ฟารินโดยตรง ทำให้ค่า INR ดิ่ง เลือดข้นเสี่ยงลิ่มเลือดอุดตัน",
-      en: "Chemically similar to Vitamin K; directly counteracts Warfarin, dropping INR and raising blood clot risk.",
-      zh: "化学结构与维生素K高度相似，直接拮抗华法林药效，导致INR骤降，诱发血栓危险。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "วิตามินอีขนาดสูง (Vitamin E > 400 IU)", en: "High-Dose Vitamin E Supplements", zh: "大剂量维生素E（>400 IU）" },
-    zoneText: { th: "🔴 งดขนาดสูง", en: "🔴 High Risk", zh: "🔴 避免高剂" },
-    portion: { th: "ห้ามเกิน 400 IU/วัน (อาหารปกติปลอดภัย)", en: "Max 400 IU/day from supplements", zh: "日常饮食无妨，严禁高剂量补充剂" },
-    vitK: "ขัดขวางวิตามินเค",
-    reason: {
-      th: "วิตามินอีขนาดสูงรบกวนกลไกการสร้างสารแข็งตัวของเลือด เสริมฤทธิ์ยาวาร์ฟารินจนเลือดออกใต้ผิวหนังและทางเดินอาหาร",
-      en: "Mega-dose Vitamin E impairs vitamin K-dependent clotting factor production, multiplying gastrointestinal bleeding risks.",
-      zh: "大剂量维生素E干扰依赖维生素K的凝血因子合成，倍增消化道及皮下出血概率。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "น้ำเกรปฟรุตสด / ส้มซ่าฝรั่ง (Grapefruit)", en: "Fresh Grapefruit / Seville Orange", zh: "西柚原汁（葡萄柚）/ 苦橙" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ห้ามดื่ม (0 ml)", en: "Strictly avoid (0 ml)", zh: "绝对禁止饮用 (0 ml)" },
-    vitK: "CYP3A4 Irreversible Blocker",
-    reason: {
-      th: "Furanocoumarins บล็อกเอนไซม์ CYP3A4 อย่างถาวร ตับกำจัดยาไม่ได้ ยาคั่งในเลือด ค่า INR พุ่ง ตกเลือดรุนแรง",
-      en: "Furanocoumarins irreversibly block CYP3A4 enzymes, stalling Warfarin metabolism and triggering severe hemorrhage.",
-      zh: "高浓度呋喃香豆素不可逆灭活CYP3A4酶，使华法林血药浓度异常暴增，诱发严重内出血。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "แกงผักหวานป่าใส่ไข่มดแดง / ปลาย่าง", en: "Wild Melientha Soup with Ant Eggs", zh: "野生凹叶木叶辣汤（Gaeng Phak Waan）" },
-    zoneText: { th: "🔴 เลี่ยงเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 严格避免" },
-    portion: { th: "เลี่ยงเด็ดขาด (ชิมไม่เกิน 1 ช้อน)", en: "Avoid / max 1 small spoonful", zh: "坚决不吃 / 最多尝半勺" },
-    vitK: "Vit K > 500 – 700 µg / ถ้วย",
-    reason: {
-      th: "ผักหวานป่าสดต้มยุบตัวลงมหาศาล (Thai FCD: วิตามินเค 350–450 µg/100g) ทานหมดถ้วยหักล้างยาวาร์ฟารินฉับพลัน",
-      en: "Wild Melientha shrinks down when boiled, packing >500 µg Vitamin K per bowl and severely neutralizing Warfarin.",
-      zh: "野生凹叶木嫩叶水煮急剧收缩，整碗聚集超500微克超强维生素K，严重破坏抗凝平衡，诱发血栓！"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "ใบเหลียงผัดไข่", en: "Stir-fried Melinjo Leaves (Bai Liang Pad Khai)", zh: "泰南名菜炒买麻藤叶（Bai Liang）" },
-    zoneText: { th: "🔴 เลี่ยงเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 严格避免" },
-    portion: { th: "เลี่ยงได้เลี่ยง (ชิมไม่เกิน 1 ช้อน)", en: "Avoid / max 1 small spoonful", zh: "坚决不点 / 最多尝半勺" },
-    vitK: "Vit K > 800 – 1,200 µg / จาน",
-    reason: {
-      th: "ใบเหลียงสด 1 จานใช้เกือบ 200 กรัม (Thai FCD: วิตามินเค 400–600 µg/100g) ทานหมดจานหักล้างยาวาร์ฟารินฉับพลัน",
-      en: "1 plate requires ~200g of leaves (Vit K >500 µg/100g). Eating a full plate floods the body with >1,000 µg, neutralizing Warfarin.",
-      zh: "单盘需耗费近200克生叶（含量高达400-600µg/100g），整盘摄入破1000微克，直接失效抗凝药！"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "แกงขี้เหล็กปลาย่าง (สูตรดั้งเดิม)", en: "Cassia Leaf Curry with Grilled Fish", zh: "泰式铁刀木苦叶清咖喱" },
-    zoneText: { th: "🔴 เลี่ยงเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 严格避免" },
-    portion: { th: "เลี่ยงเด็ดขาด", en: "Strictly avoid", zh: "坚决忌口" },
-    vitK: "Vit K > 400 – 600 µg / ถ้วย",
-    reason: {
-      th: "วิตามินเคละลายในไขมัน จึงไม่สลายไปกับการต้มน้ำทิ้ง ใบขี้เหล็กที่ต้มเปื่อยยุบตัวอัดแน่นด้วยวิตามินเคสูงมาก",
-      en: "Vitamin K is fat-soluble and is NOT lost during water blanching. Stewed cassia leaves concentrate mega-dose Vitamin K.",
-      zh: "维生素K属于脂溶性，不会随焯水流失。煮烂浓缩的铁刀木苦叶维生素K极度饱和，直接阻断药效。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "เมี่ยงคำโบราณ", en: "Herbal Betel Leaf Wraps (Miang Kham)", zh: "泰式传统一口包/假蒌叶包" },
-    zoneText: { th: "🔴 เสี่ยงสูง", en: "🔴 High Risk", zh: "🔴 极高风险" },
-    portion: { th: "ชิม 1–2 คำพอ ห้ามกินหมดชุด", en: "Taste 1-2 wraps only; never finish", zh: "浅尝1-2个，切勿包揽整盘" },
-    vitK: "Vit K ~150 – 250 µg + ขิง/กระเทียมสด",
-    reason: {
-      th: "ใบชะพลูดิบวิตามินเคสูงมาก และมีขิงสด กระเทียมสดหั่นเต๋า เสริมฤทธิ์เลือดออกผิดปกติ",
-      en: "Raw wild betel leaves are dense in Vitamin K, while raw ginger and garlic cubes introduce additive bleeding risks.",
-      zh: "生假蒌叶富含极高维生素K，同时附带大块生姜生蒜，双重剧烈扰乱INR凝血指标。"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "น้ำผักผลไม้สกัดเย็นเข้มข้น (Green Juice)", en: "Cold-Pressed Green Juice / Wheatgrass", zh: "特浓冷榨羽衣甘蓝青汁 / 小麦草汁" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ไม่ควรดื่มแม้แก้วเล็ก", en: "Do not drink even small shots", zh: "哪怕一小杯也严禁饮用" },
-    vitK: "Vit K > 500 – 1,000 µg / แก้ว",
-    reason: {
-      th: "บีบอัดผักเคล ผักโขม เซเลอรีเป็นกิโลลงแก้วเดียว วิตามินเคมหาศาล ยาต้านไม่อยู่ เลือดข้นเสี่ยงลิ่มเลือดฉับพลัน",
-      en: "Condenses kilograms of raw greens into a single cup. Massive Vitamin K completely overpowers Warfarin, risking clots.",
-      zh: "将整斤菠菜、羽衣甘蓝机械高压浓缩，涌入天量维生素K，药效全失，极易突发血栓！"
-    }
-  },
-  {
-    zone: "red",
-    name: { th: "ถั่วหมักนัตโตะ (Natto)", en: "Japanese Fermented Soybeans (Natto)", zh: "日本纳豆（Natto）" },
-    zoneText: { th: "🔴 งดเด็ดขาด", en: "🔴 Strictly Avoid", zh: "🔴 坚决禁用" },
-    portion: { th: "ห้ามรับประทาน", en: "Strictly prohibited", zh: "绝对禁止食用" },
-    vitK: "Vit K2 (MK-7) > 800 µg / กล่อง",
-    reason: {
-      th: "แบคทีเรียผลิตวิตามินเค 2 (MK-7) ปริมาณมหาศาล ตกค้างในกระแสเลือดนานหลายวัน หักล้างยาวาร์ฟารินอย่างรุนแรง",
-      en: "Bacteria generate mega-doses of Vitamin K2 (MK-7) which stays in blood for days, totally blocking Warfarin.",
-      zh: "枯草芽孢杆菌生成天量长效维生素K2（MK-7），在体内留存数日，极强力瓦解华法林药效。"
-    }
-  }
-];
-
-function changeLang(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  const t = uiText[lang];
-  document.getElementById('ui-title').innerText = t.title;
-  document.getElementById('ui-subtitle').innerText = t.subtitle;
-  document.getElementById('ui-guideline-box').innerHTML = t.guideline;
-  document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-  document.getElementById('btn-all').innerText = t.btnAll;
-  document.getElementById('btn-green').innerText = t.btnGreen;
-  document.getElementById('btn-yellow').innerText = t.btnYellow;
-  document.getElementById('btn-red').innerText = t.btnRed;
-  document.getElementById('ui-ref-note').innerText = t.refNote;
-  document.getElementById('ui-disclaimer-box').innerHTML = t.disclaimer;
-  document.getElementById('ui-license-box').innerHTML = t.licenseBox;
-
-  filterFoods();
-}
-
-function setZone(zone, btn) {
-  currentZone = zone;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  filterFoods();
-}
-
-function filterFoods() {
-  const query = document.getElementById('searchInput').value.toLowerCase().trim();
-  const list = document.getElementById('foodList');
-  list.innerHTML = '';
-
-  const t = uiText[currentLang];
-
-  const filtered = foodDatabase.filter(item => {
-    const matchZone = (currentZone === 'all') || (item.zone === currentZone);
-    const nameMatch = item.name.th.toLowerCase().includes(query) || 
-                      item.name.en.toLowerCase().includes(query) || 
-                      item.name.zh.toLowerCase().includes(query);
-    const reasonMatch = item.reason[currentLang].toLowerCase().includes(query);
-    return matchZone && (nameMatch || reasonMatch);
-  });
-
-  document.getElementById('resultCount').innerText = t.countText.replace('{n}', filtered.length);
-
-  if (filtered.length === 0) {
-    list.innerHTML = `<div class="no-result">${t.noResult}</div>`;
-    return;
-  }
-
-  filtered.forEach(item => {
-    const card = document.createElement('div');
-    card.className = `food-card ${item.zone}`;
-    card.innerHTML = `
-      <div class="card-top">
-        <div class="food-name">${item.name[currentLang]}</div>
-        <div class="food-tag">${item.zoneText[currentLang]}</div>
+      <div class="rule-card">
+        <div class="rule-title" id="r4Title">4. ห้ามนวดกดจุดรุนแรง หรือประคบร้อนจัด</div>
+        <p class="rule-desc" id="r4Desc">ยานวดสมุนไพร (เช่น น้ำมันไพล) ทาผิวเบาๆ ได้ แต่ห้ามบีบนวดกล้ามเนื้อแรงๆ เพราะจะเกิดรอยช้ำและเลือดออกในกล้ามเนื้อขนาดใหญ่ได้ง่าย</p>
       </div>
-      <div class="info-row">
-        <span class="info-label">${t.portionPrefix}</span>
-        <span>${item.portion[currentLang]}</span>
-        <span class="vit-k-val">${t.vitKPrefix}${item.vitK}</span>
+    </div>
+
+    <!-- ส่วนค้นหาและตัวกรอง -->
+    <div class="filter-panel">
+      <input type="search" id="txtSearch" class="search-input" placeholder="🔍 พิมพ์ชื่อผัก สมุนไพร หรือผลไม้ (เช่น บวบ, ฟัก, ขิง, ตำลึง, Gourd, Ginger, 丝瓜)..." oninput="renderTable()">
+      
+      <div class="chips-group">
+        <label class="chip" id="chipCkd">
+          <input type="checkbox" id="chkCkd" onchange="toggleFilterState()">
+          <span id="lblCkd">ผู้สูงอายุมีโรคไตเรื้อรังร่วมด้วย (ระวังโพแทสเซียม)</span>
+        </label>
+        <label class="chip" id="chipValve">
+          <input type="checkbox" id="chkValve" onchange="toggleFilterState()">
+          <span id="lblValve">มีโรคลิ้นหัวใจรั่ว (เน้นผักลวกสุก 100%)</span>
+        </label>
       </div>
-      <div class="reason"><strong>${t.reasonPrefix}</strong>${item.reason[currentLang]}</div>
-    `;
-    list.appendChild(card);
-  });
-}
 
-// Initial Run
-changeLang('th', document.querySelector('.lang-btn.active'));
-</script>
+      <div class="traffic-btns">
+        <button class="traffic-btn active" id="btnAll" onclick="setTraffic('ALL')">ทั้งหมด</button>
+        <button class="traffic-btn" id="btnG" onclick="setTraffic('GREEN')">🟢 ไฟเขียว (วิตามินเคน้อย/ปลอดภัย)</button>
+        <button class="traffic-btn" id="btnY" onclick="setTraffic('YELLOW')">🟡 ไฟเหลือง (ทานคงที่/เว้นห่างยา 2 ชม.)</button>
+        <button class="traffic-btn" id="btnRL" onclick="setTraffic('RED_L')">🔴 ไฟแดง 3.1 (ต้านยา / เสี่ยงลิ่มเลือด)</button>
+        <button class="traffic-btn" id="btnRH" onclick="setTraffic('RED_H')">🔴 ไฟแดง 3.2 (เพิ่มฤทธิ์ยา / เสี่ยงเลือดออก)</button>
+      </div>
+    </div>
 
+    <!-- ตารางแสดงผลข้อมูลอาหาร -->
+    <div class="table-box">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">ระดับความปลอดภัย</th>
+            <th style="width: 25%;">ชื่อผัก / สมุนไพร</th>
+            <th style="width: 35%;">ผลต่อยาวาร์ฟาริน & วิธีเตรียมให้ปลอดภัย</th>
+            <th style="width: 25%;">คำแนะนำสำหรับโรคไต (CKD)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const FOOD_ITEMS = [
+      {
+        id: "1",
+        color: "GREEN",
+        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "บวบ (บวบเหลี่ยม, บวบหอม)",
+        nameEn: "Luffa / Angled Gourd",
+        nameZh: "丝瓜 (Sīguā)",
+        effect: "วิตามินเคน้อยมาก ไม่รบกวนยาวาร์ฟาริน ย่อยง่าย สบายท้อง ลวกหรือผัดสุกมื้อละ 1-2 ทัพพี",
+        ckdStatus: "🟢 โรคไต: ไฟเขียว (โพแทสเซียมต่ำมาก)",
+        isHighK: false
+      },
+      {
+        id: "2",
+        color: "GREEN",
+        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "ฟักเขียว / น้ำเต้า / แตงกวาปอกเปลือก",
+        nameEn: "Winter Melon / Bottle Gourd / Peeled Cucumber",
+        nameZh: "冬瓜 / 葫芦 / 去皮黄瓜",
+        effect: "วิตามินเคน้อย ปลอดภัยต่อวาร์ฟาริน ต้มจืดหรือผัดสุก 1 ทัพพี",
+        ckdStatus: "🟡 โรคไต: ไฟเหลือง (หั่นต้มเทน้ำทิ้ง 1 รอบ)",
+        isHighK: false
+      },
+      {
+        id: "3",
+        color: "GREEN",
+        pill: { th: "🟢 ไฟเขียว (ปลอดภัย)", en: "🟢 Green (Safe)", zh: "🟢 绿灯 (安全)" },
+        nameTh: "เห็ดหูหนู / สายบัว",
+        nameEn: "Wood Ear Mushroom / Lotus Stem",
+        nameZh: "木耳 (Mù'ěr) / 藕带",
+        effect: "วิตามินเคต่ำ ช่วยระบายท้อง ผัดไข่หรือต้มสุก 1 ทัพพี",
+        ckdStatus: "🟢 โรคไต: ไฟเขียว (โพแทสเซียมต่ำ)",
+        isHighK: false
+      },
+      {
+        id: "4",
+        color: "GREEN",
+        pill: { th: "🟢 ไฟเขียว (ระวังโรคไต)", en: "🟢 Green (CKD Caution)", zh: "🟢 绿灯 (肾病注意)" },
+        nameTh: "ฟักทอง / แครอท / กะหล่ำดอก",
+        nameEn: "Pumpkin / Carrot / Cauliflower",
+        nameZh: "南瓜 / 胡萝卜 / 花椰菜",
+        effect: "วิตามินเคน้อย ไม่รบกวนยาวาร์ฟาริน ทานต้มสุกมื้อละ 1 ทัพพี",
+        ckdStatus: "🔴 โรคไต: ไฟแดง (โพแทสเซียมสูงมาก งดในไตระยะ 4-5)",
+        isHighK: true
+      },
+      {
+        id: "5",
+        color: "YELLOW",
+        pill: { th: "🟡 ไฟเหลือง (เว้นห่างยา 2 ชม.)", en: "🟡 Yellow (Space 2h)", zh: "🟡 黄灯 (间隔2小时)" },
+        nameTh: "กระเจี๊ยบเขียว",
+        nameEn: "Okra",
+        nameZh: "秋葵 (Qiūkuí)",
+        effect: "มีเมือกเหนียวที่อาจไปดูดซับยาวาร์ฟาริน ต้องทานห่างจากมื้อยาวาร์ฟารินอย่างน้อย 2 ชั่วโมง ทานลวกสุกมื้อละ 3-5 ฝัก",
+        ckdStatus: "🟢 โรคไต: โพแทสเซียมต่ำ ทานได้",
+        isHighK: false
+      },
+      {
+        id: "6",
+        color: "YELLOW",
+        pill: { th: "🟡 ไฟเหลือง (ชูกลิ่นคงที่)", en: "🟡 Yellow (Garnish Only)", zh: "🟡 黄灯 (适量调味)" },
+        nameTh: "ใบกะเพรา / โหระพา / แมงลัก",
+        nameEn: "Holy Basil / Sweet Basil",
+        nameZh: "打抛叶 / 罗勒叶",
+        effect: "ใช้ใส่ผัดกะเพราหรือแกงเพื่อชูกลิ่น 1 กำมือเล็กได้ ห้ามนำมาปั่นน้ำสดดื่มเป็นแก้ว",
+        ckdStatus: "🟢 โรคไต: ไฟเขียว ช่วยลดการใช้เกลือและน้ำปลา",
+        isHighK: false
+      },
+      {
+        id: "7",
+        color: "RED_L",
+        pill: { th: "🔴 ไฟแดง 3.1 (ต้านยา/เสี่ยงลิ่มเลือด)", en: "🔴 Red 3.1 (Lowers Warfarin)", zh: "🔴 红灯 3.1 (降低药效)" },
+        nameTh: "ลูกยอ / น้ำลูกยอ",
+        nameEn: "Noni / Noni Juice",
+        nameZh: "诺丽果 (Nuòlìguǒ)",
+        effect: "⛔ ห้ามเด็ดขาด: มีวิตามินเคสูงมาก ต้านฤทธิ์ยาวาร์ฟาริน ทำให้เลือดแข็งตัวเป็นลิ่มอุดตัน",
+        ckdStatus: "⛔ โรคไต: ห้ามเด็ดขาด โพแทสเซียมสูงจัดทำให้หัวใจหยุดเต้น",
+        isHighK: true
+      },
+      {
+        id: "8",
+        color: "RED_L",
+        pill: { th: "🔴 ไฟแดง 3.1 (วิตามินเคสูงมาก)", en: "🔴 Red 3.1 (High Vit K)", zh: "🔴 红灯 3.1 (极高维生素K)" },
+        nameTh: "ตำลึง / ผักบุ้ง / คะน้า / บรอกโคลี / ชะอม / กระถิน",
+        nameEn: "Ivy Gourd / Morning Glory / Kale / Broccoli",
+        nameZh: "红瓜 / 空心菜 / 芥兰 / 西兰花",
+        effect: "มีวิตามินเคสูงที่สุด ต้านฤทธิ์ยา หากเคยทานอยู่เดิมให้จำกัดไม่เกินครึ่งทัพพี ห้ามกินเป็นจานใหญ่",
+        ckdStatus: "บรอกโคลีโพแทสเซียมสูง ส่วนตำลึงโพแทสเซียมต่ำแต่ติดเรื่องวิตามินเค",
+        isHighK: false
+      },
+      {
+        id: "9",
+        color: "RED_L",
+        pill: { th: "🔴 ไฟแดง 3.1 (ต้านยารุนแรง)", en: "🔴 Red 3.1 (Strong Decrease)", zh: "🔴 红灯 3.1 (严重降效)" },
+        nameTh: "กระชายดำ / บอระเพ็ด",
+        nameEn: "Black Galingale / Tinospora",
+        nameZh: "黑生姜 / 宽筋藤",
+        effect: "⛔ ห้ามเด็ดขาด: ศูนย์ข้อมูลสมุนไพร ม.มหิดล ระบุว่ามีผลลดฤทธิ์ยาวาร์ฟารินรุนแรง ห้ามทานสารสกัดเด็ดขาด",
+        ckdStatus: "⛔ โรคไต: ห้ามสมุนไพรสกัดทุกชนิด",
+        isHighK: true
+      },
+      {
+        id: "10",
+        color: "RED_H",
+        pill: { th: "🔴 ไฟแดง 3.2 (เพิ่มฤทธิ์ยา/เสี่ยงเลือดออก)", en: "🔴 Red 3.2 (Bleeding Risk)", zh: "🔴 红灯 3.2 (出血风险)" },
+        nameTh: "ขิง / กระเทียม / ขมิ้นชัน",
+        nameEn: "Ginger / Garlic / Turmeric",
+        nameZh: "生姜 / 大蒜 / 姜黄",
+        effect: "🟢 ทานเป็นเครื่องแกงหรือขิงซอยโรยหน้า 1 ช้อนโต๊ะได้ตามปกติ | ⛔ ห้ามดื่มน้ำขิงต้มเข้มข้น ห้ามกินกระเทียมอัดเม็ด หรือแคปซูลขมิ้นชัน เพราะทำให้เลือดออกในสมองได้",
+        ckdStatus: "ใช้เป็นเครื่องเทศปรุงอาหารช่วยลดไตเสื่อมได้",
+        isHighK: false
+      },
+      {
+        id: "11",
+        color: "RED_H",
+        pill: { th: "🔴 ไฟแดง 3.2 (เสี่ยงเลือดออกรุนแรง)", en: "🔴 Red 3.2 (Severe Risk)", zh: "🔴 红灯 3.2 (严重出血)" },
+        nameTh: "แปะก๊วย / โกจิเบอร์รี (เก๋ากี้) / โสม / ตังกุย",
+        nameEn: "Ginkgo / Goji Berry / Ginseng / Dong Quai",
+        nameZh: "银杏 / 枸杞 / 人参 / 当归",
+        effect: "⛔ ห้ามเด็ดขาด: ทำให้ยาวาร์ฟารินทำงานแรงเกินไป เลือดออกในทางเดินอาหารและสมอง",
+        ckdStatus: "⛔ งดอาหารเสริมและสมุนไพรจีนทุกชนิด",
+        isHighK: false
+      },
+      {
+        id: "12",
+        color: "RED_H",
+        pill: { th: "🔴 ไฟแดง 3.2 (ยับยั้งเอนไซม์ตับ)", en: "🔴 Red 3.2 (CYP Inhibitor)", zh: "🔴 红灯 3.2 (药物在体内蓄积)" },
+        nameTh: "ส้มโอ / เกรปฟรุต / มะม่วงสุกปริมาณมาก",
+        nameEn: "Pomelo / Grapefruit / Excessive Ripe Mango",
+        nameZh: "柚子 (Yòuzi) / 西柚 / 大量熟芒果",
+        effect: "⛔ ห้ามรับประทาน: ทำให้ตับทำลายยาวาร์ฟารินช้าลง ตัวยาตกค้างในเลือดจนเกิดภาวะเลือดออกง่าย",
+        ckdStatus: "มะม่วงสุกมีโพแทสเซียมสูงมาก ผู้ป่วยโรคไตควรงด",
+        isHighK: true
+      }
+    ];
+
+    let activeTraffic = 'ALL';
+    let currentLang = 'th';
+
+    function setTraffic(type) {
+      activeTraffic = type;
+      document.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+      if(type==='ALL') document.getElementById('btnAll').classList.add('active');
+      if(type==='GREEN') document.getElementById('btnG').classList.add('active');
+      if(type==='YELLOW') document.getElementById('btnY').classList.add('active');
+      if(type==='RED_L') document.getElementById('btnRL').classList.add('active');
+      if(type==='RED_H') document.getElementById('btnRH').classList.add('active');
+      renderTable();
+    }
+
+    function toggleFilterState() {
+      const ckd = document.getElementById('chkCkd').checked;
+      const valve = document.getElementById('chkValve').checked;
+      document.getElementById('chipCkd').classList.toggle('active-ckd', ckd);
+      document.getElementById('chipValve').classList.toggle('active-valve', valve);
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('txtSearch').value || '').trim().toLowerCase();
+      const ckdOn = document.getElementById('chkCkd').checked;
+      const valveOn = document.getElementById('chkValve').checked;
+      const tbody = document.getElementById('tableBody');
+
+      const filtered = FOOD_ITEMS.filter(item => {
+        if (activeTraffic !== 'ALL' && item.color !== activeTraffic) return false;
+        if (q) {
+          const matchStr = (item.nameTh + " " + item.nameEn + " " + item.nameZh + " " + item.effect).toLowerCase();
+          if (!matchStr.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:#666;">ไม่พบข้อมูลที่ค้นหา — ลองพิมพ์ชื่อใหม่อีกครั้งนะคะ</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        let rowClass = item.color === 'GREEN' ? 'row-green' : (item.color === 'YELLOW' ? 'row-yellow' : 'row-red');
+        let pillClass = item.color === 'GREEN' ? 'pill-green' : (item.color === 'YELLOW' ? 'pill-yellow' : 'pill-red');
+
+        let ckdWarning = (ckdOn && item.isHighK)
+          ? `<div class="ckd-alert">⚠️ ผู้ป่วยโรคไตต้องระวัง: โพแทสเซียมสูงมาก งดทานในไตระยะท้าย</div>`
+          : '';
+
+        let valveWarning = valveOn
+          ? `<div style="margin-top:4px; font-size:12.5px; color:#B45309; font-weight:600;">🔥 ลิ้นหัวใจรั่ว: ต้องลวกน้ำเดือดจัด 10-15 วินาทีก่อนทาน</div>`
+          : '';
+
+        return `
+          <tr class="${rowClass}">
+            <td><span class="pill ${pillClass}">${item.pill[currentLang]}</span></td>
+            <td>
+              <div style="font-weight:700; color:var(--brand-navy); font-size:15px;">${item.nameTh}</div>
+              <div style="font-size:13px; color:#555;">EN: ${item.nameEn}</div>
+              <div style="font-size:13px; color:#555;">ZH: ${item.nameZh}</div>
+            </td>
+            <td>
+              <div>${item.effect}</div>
+              ${valveWarning}
+            </td>
+            <td>
+              <span class="ckd-tag">${item.ckdStatus}</span>
+              ${ckdWarning}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function changeLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (lang === 'en') {
+        document.getElementById('txtTitle').textContent = "Elder CGF — Warfarin Clinical Food Guide";
+        document.getElementById('txtSearch').placeholder = "🔍 Search vegetables, herbs, fruits (e.g., Luffa, Ginger, Spinach)...";
+        document.getElementById('lblCkd').textContent = "Has Chronic Kidney Disease (CKD - Limit Potassium)";
+        document.getElementById('lblValve').textContent = "Has Heart Valve Disease (Must blanch 100%)";
+      } else if (lang === 'zh') {
+        document.getElementById('txtTitle').textContent = "Elder CGF — 华法林饮食与草药安全筛查系统";
+        document.getElementById('txtSearch').placeholder = "🔍 搜索蔬菜、草药、水果 (例如 丝瓜, 生姜, 菠菜)...";
+        document.getElementById('lblCkd').textContent = "合并慢性肾病 (CKD - 限制钾摄入)";
+        document.getElementById('lblValve').textContent = "合并心脏瓣膜病 (必须彻底焯熟)";
+      } else {
+        document.getElementById('txtTitle').textContent = "Elder CGF — ระบบคัดแยกอาหารและสมุนไพรผู้ทานยาวาร์ฟาริน";
+        document.getElementById('txtSearch').placeholder = "🔍 พิมพ์ชื่อผัก สมุนไพร หรือผลไม้ (เช่น บวบ, ฟัก, ขิง, ตำลึง, Gourd, Ginger, 丝瓜)...";
+        document.getElementById('lblCkd').textContent = "ผู้สูงอายุมีโรคไตเรื้อรังร่วมด้วย (ระวังโพแทสเซียม)";
+        document.getElementById('lblValve').textContent = "มีโรคลิ้นหัวใจรั่ว (เน้นผักลวกสุก 100%)";
+      }
+      renderTable();
+    }
+
+    renderTable();
+  </script>
 </body>
 </html>
