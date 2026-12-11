@@ -1,24 +1,22 @@
-ไฟล์ที่ 2: โค้ดเต็มสำหรับไฟล์ index.html (หน้าหลัก SOS Hub)
-
-วิธีใช้: คัดลอกโค้ดด้านล่างนี้ทั้งหมด นำไปวางในไฟล์ index.html บน GitHub หน้าหลักจะมีปุ่มฉุกเฉิน 1669 แบบ 2 ขั้นตอน (กดแล้วจะมีหน้าต่างเตือนสคริปต์พูด 3 ภาษาก่อน ไม่โทรออกทันที ป้องกันกดพลาด) และปุ่มค้นหาโรงพยาบาลฉุกเฉินพร้อมเปิด Google Maps นำทางได้ทันทีค่ะ
-
 <!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elder CGF — SOS Hub ศูนย์ช่วยเหลือผู้สูงอายุและผู้ดูแล 24 ชม.</title>
+  <title>Elder CGF — ศูนย์รวมเครื่องมือดูแลผู้สูงอายุ & ประเมินฉุกเฉิน (SOS Hub)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --brand-navy: #1F4E79;
       --brand-crimson: #9E2A2B;
       --brand-teal: #005B5C;
+      --brand-amber: #C65911;
       --bg-main: #F4F7F9;
       --surface: #FFFFFF;
       --ink: #1F2937;
+      --border: #D9E2EC;
       --radius: 12px;
       --shadow: 0 4px 6px rgba(0,0,0,0.06);
     }
@@ -32,7 +30,7 @@
     }
     .header-bar {
       background: var(--surface);
-      border-bottom: 2px solid #E5E7EB;
+      border-bottom: 2px solid var(--border);
       padding: 16px 20px;
       position: sticky;
       top: 0;
@@ -40,315 +38,275 @@
       box-shadow: var(--shadow);
     }
     .header-content {
-      max-width: 1100px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
-    .container {
-      max-width: 1100px;
+    .main-container {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 24px 20px 48px;
     }
-    /* ปุ่มฉุกเฉินขนาดใหญ่ แต่ต้องกดยืนยัน ป้องกันกดพลาด */
-    .emergency-hero {
-      background: linear-gradient(135deg, #FFF1F2, #FFE4E6);
-      border: 2px solid #FDA4AF;
-      border-radius: var(--radius);
-      padding: 24px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .btn-big-sos {
+    .btn-emergency {
       background: var(--brand-crimson);
-      color: #FFFFFF;
+      color: #fff;
       border: none;
-      padding: 18px 32px;
-      border-radius: 50px;
-      font-size: 20px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(158, 42, 43, 0.35);
-      transition: transform 0.1s ease;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(158,42,43,0.3);
     }
-    .btn-big-sos:active { transform: scale(0.98); }
-    .apps-grid {
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .grid-tools {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
+      gap: 18px;
     }
-    .app-card {
+    .tool-box {
       background: var(--surface);
-      border: 1px solid #E5E7EB;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .app-card h3 { margin-top: 0; color: var(--brand-navy); font-size: 18px; }
-    .btn-app-link {
-      background: var(--brand-navy);
-      color: #fff;
-      text-decoration: none;
+    .tool-box:hover {
+      border-color: var(--brand-navy);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(31,78,121,0.1);
+    }
+    .tool-btn {
+      display: inline-block;
+      text-align: center;
       padding: 10px 16px;
       border-radius: 8px;
-      text-align: center;
+      text-decoration: none;
       font-weight: 700;
       margin-top: 14px;
     }
-    .hospital-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      border-top: 4px solid var(--brand-teal);
-    }
-    /* Modal หน้าต่างยืนยันฉุกเฉิน ป้องกันกดพลาด */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #FFFFFF;
-      border-radius: var(--radius);
-      max-width: 600px;
+    .triage-table {
       width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .triage-table th, .triage-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      font-size: 14px;
+      text-align: left;
+    }
+    .triage-table th { background: #EBF3F5; color: var(--brand-navy); }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border-radius: var(--radius);
+      max-width: 650px; width: 100%; max-height: 90vh;
+      overflow-y: auto; padding: 24px; border-top: 6px solid var(--brand-crimson);
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Header -->
   <header class="header-bar">
     <div class="header-content">
       <div>
-        <h1 style="margin: 0; font-size: 20px; color: var(--brand-navy);">Elder CGF — เพื่อนดูแลผู้สูงวัย (SOS Hub)</h1>
-        <p style="margin: 0; font-size: 13px; color: #6B7280;">เครื่องมือช่วยเหลือผู้ดูแลผู้สูงอายุและผู้ป่วยวิกฤตที่บ้าน 24 ชั่วโมง</p>
+        <h1 style="font-size: 20px; margin: 0; color: var(--brand-navy);">Elder CGF — เพื่อนดูแลผู้สูงวัย</h1>
+        <p style="font-size: 13px; margin: 0; color: #555;">ศูนย์รวมเครื่องมือประเมินฉุกเฉิน โภชนาการ และการดูแลสุขภาพที่บ้าน</p>
       </div>
-      <div>
-        <button onclick="openSosModal()" style="background:var(--brand-crimson); color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">
-          🚨 ขอความช่วยเหลือฉุกเฉิน (SOS 1669)
-        </button>
-      </div>
+      <button type="button" class="btn-emergency" onclick="openSosModal()">
+        🚨 ฉุกเฉิน 1669 / ค้นหา รพ. ด่วน
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- แบนเนอร์ฉุกเฉินหลัก -->
-    <div class="emergency-hero">
-      <h2 style="color: var(--brand-crimson); margin-top: 0; font-size: 22px;">ภาวะฉุกเฉิน: ผู้สูงอายุหมดสติ แน่นหน้าอก หรือปากเบี้ยวแขนขาอ่อนแรง?</h2>
-      <p style="font-size: 15px; color: #4B5563; max-width: 700px; margin: 0 auto 18px;">
-        แตะปุ่มด้านล่างเพื่อเปิดระบบสรุปอาการ FAST พร้อมสคริปต์แจ้งหน่วยกู้ชีพ 1669 ใน 3 ภาษา (มีขั้นตอนยืนยัน ป้องกันการเผลอแตะโทรออกโดยไม่ได้ตั้งใจ)
+  <main class="main-container">
+    <!-- Triage Table: ไป รพ. หรือ ดูแลที่บ้าน -->
+    <div class="card" style="border-left: 5px solid var(--brand-navy);">
+      <h2 style="color: var(--brand-navy); margin-top: 0; font-size: 18px;">
+        ⏱️ เช็กด่วนก่อนตัดสินใจ: อาการแบบไหนต้องไป รพ. ทันที vs อาการแบบไหนดูแลที่บ้านได้
+      </h2>
+      <p style="font-size: 14px; color: #555; margin-top: -6px;">
+        ช่วยคุณตัดสินใจได้อย่างถูกต้อง ลดการเสียเวลาไปนั่งรอคอยข้ามคืนที่โรงพยาบาลโดยไม่จำเป็น:
       </p>
-      <button type="button" class="btn-big-sos" onclick="openSosModal()">
-        📞 แตะเพื่อเตรียมข้อมูล & โทรสายด่วน 1669
-      </button>
-    </div>
-
-    <!-- เมนู 3 เว็บแอปช่วยเหลือ -->
-    <h2 style="color: var(--brand-navy); margin-bottom: 16px;">📱 เครื่องมือช่วยเหลือประจำวัน (3 Web Apps)</h2>
-    <div class="apps-grid">
-      <!-- แอปที่ 1: วาร์ฟาริน -->
-      <div class="app-card">
-        <div>
-          <h3>🥗 1. คู่มืออาหารคนกินยาวาร์ฟาริน & โรคไต</h3>
-          <p style="font-size: 14px; color: #4B5563;">
-            เช็กผักไฟเขียว-ไฟเหลือง-ไฟแดง ป้องกันค่าเลือด INR แกว่ง เลือดออกผิดปกติ หรือเกิดลิ่มเลือดอุดตัน พร้อมคำแนะนำคนเป็นโรคไตเรื้อรัง
-          </p>
-        </div>
-        <a href="Warfarin.html" class="btn-app-link">เข้าใช้งานแอปวาร์ฟาริน →</a>
-      </div>
-
-      <!-- แอปที่ 2: เช็กอุจจาระ -->
-      <div class="app-card">
-        <div>
-          <h3>🩺 2. ระบบประเมินสุขภาพจากระบบขับถ่าย</h3>
-          <p style="font-size: 14px; color: #4B5563;">
-            เช็กสัญญาณเตือนจากสีและลักษณะอุจจาระ (Stool Checker) สังเกตภาวะเลือดออกในทางเดินอาหารส่วนบน-ล่าง
-          </p>
-        </div>
-        <a href="stool-checker.html" class="btn-app-link">เข้าใช้งานระบบขับถ่าย →</a>
-      </div>
-
-      <!-- แอปที่ 3: ระบบค้นหา รพ. -->
-      <div class="app-card">
-        <div>
-          <h3>🏥 3. ค้นหาโรงพยาบาลฉุกเฉิน 24 ชม.</h3>
-          <p style="font-size: 14px; color: #4B5563;">
-            ค้นหาศูนย์สมองและหัวใจใกล้ตัว พร้อมล่ามภาษาอังกฤษและจีน รองรับการเปิดแผนที่ Google Maps นำทางทันที
-          </p>
-        </div>
-        <button onclick="locateNearestHospitals()" class="btn-app-link" style="border:none; cursor:pointer;">
-          ค้นหาพิกัด รพ. ใกล้ฉัน 📍
-        </button>
+      <div style="overflow-x: auto;">
+        <table class="triage-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">ระดับอาการ</th>
+              <th style="width: 45%;">ลักษณะอาการที่พบ</th>
+              <th style="width: 30%;">แนวทางปฏิบัติที่ถูกต้อง</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #FDF5F2;">
+              <td style="color: var(--brand-crimson); font-weight: bold;">🔴 ฉุกเฉินวิกฤต<br>(ไป รพ. ทันที)</td>
+              <td>• หน้าเบี้ยว แขนขาอ่อนแรงครึ่งซีก พูดไม่ชัด (FAST)<br>• แน่นหน้าอกเหมือนช้างเหยียบ ร้าวไปกราม/แขน<br>• หอบเหนื่อยจนนอนราบไม่ได้<br>• ถ่ายอุจจาระดำเหนียวเหมือนยางมะตอย</td>
+              <td><strong>โทร 1669 ทันที</strong> หรือนำส่ง รพ. ที่มีศูนย์สมองและหัวใจ 24 ชม. ทันที (ห้ามรอถึงเช้า)</td>
+            </tr>
+            <tr style="background: #FFFDF6;">
+              <td style="color: var(--brand-amber); font-weight: bold;">🟡 กึ่งฉุกเฉิน<br>(พบแพทย์ใน 24 ชม.)</td>
+              <td>• ไข้สูงเกิน 38.5°C หนาวสั่น ทานอาหารไม่ได้<br>• ขาบวมกดบุ๋มเพิ่มขึ้นต่อเนื่อง น้ำหนักพุ่ง 1 กก. ใน 2 วัน<br>• ปัสสาวะแสบขัด มีกลิ่นฉุน หรือปัสสาวะไม่ออก</td>
+              <td>พาไปตรวจที่แผนกผู้ป่วยนอก (OPD) หรือคลินิกใกล้บ้านในเวลาราชการ ไม่ต้องนั่งรอฉุกเฉินตอนดึก</td>
+            </tr>
+            <tr style="background: #F2F9F2;">
+              <td style="color: var(--brand-teal); font-weight: bold;">🟢 ปลอดภัยดูแลที่บ้าน<br>(ไม่ต้องไป รพ.)</td>
+              <td>• เส้นเลือดฝอยในตาขาวแตกเป็นปื้นแดง (ไม่มีปวดตา ตามองเห็นปกติ)<br>• ท้องผูก ถ่ายไม่ออก 1-2 วัน มีลมแน่นท้อง<br>• ขาบวมเล็กน้อยช่วงเย็นหลังนั่งห้อยขานาน</td>
+              <td><strong>เปิดดูคู่มือดูแลที่บ้าน</strong>: ใช้เก้าอี้รองเท้าขับถ่าย นวดท้อง I-L-U หยอดน้ำตาเทียม และกระดกข้อเท้า</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- กล่องค้นหาโรงพยาบาลพร้อมแผนที่ -->
-    <div class="hospital-card" id="hospitalSection">
-      <h3 style="color: var(--brand-teal); margin-top: 0; font-size: 19px;">🏥 โรงพยาบาลขนาดใหญ่ที่มีแผนกฉุกเฉิน (ER 24 ชม.) & ล่ามต่างชาติ</h3>
-      <p style="font-size: 14.5px; color: #4B5563;">
-        ระบบช่วยคำนวณระยะทางจากตำแหน่งที่คุณอยู่ปัจจุบัน และมีปุ่มเปิดระบบนำทางผ่าน Google Maps ได้ในคลิกเดียว
-      </p>
+    <!-- 4 Main Core Tools -->
+    <h2 style="color: var(--brand-navy); font-size: 18px; margin: 24px 0 14px;">🧰 เครื่องมือช่วยเหลือประจำบ้าน (Core Web Tools)</h2>
+    <div class="grid-tools">
       
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
-        <button type="button" onclick="locateNearestHospitals()" style="background:var(--brand-teal); color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">
-          📍 แตะเพื่อหาโรงพยาบาลที่ใกล้ที่สุดเดี๋ยวนี้
-        </button>
-        <a href="https://www.google.com/maps/search/emergency+hospital+near+me" target="_blank" rel="noopener" style="background:#E5E7EB; color:#1F2937; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:700;">
-          🗺️ เปิด Google Maps ค้นหาเอง
-        </a>
+      <!-- Tool 1: Home Care -->
+      <div class="tool-box" style="border-top: 4px solid var(--brand-teal);">
+        <div>
+          <span style="font-size: 24px;">🧘</span>
+          <h3 style="margin: 6px 0; color: var(--brand-teal); font-size: 17px;">คู่มือแก้ไขอาการเบื้องต้นที่บ้าน & กายบริหาร</h3>
+          <p style="font-size: 14px; color: #555; margin: 0;">
+            วิธีดูแลเมื่อเส้นเลือดในตาแตก, วิธีแก้อาการท้องผูกโดยไม่ต้องเบ่ง, ลดขาบวมน้ำ, และกายบริหารฟื้นฟูแรงเดินป้องกันหกล้ม
+          </p>
+        </div>
+        <a href="home-care.html" class="tool-btn" style="background: var(--brand-teal); color: #fff;">เปิดอ่านคู่มือ ➔</a>
       </div>
 
-      <div id="hospitalsList" style="display:none; margin-top:14px;"></div>
+      <!-- Tool 2: Warfarin -->
+      <div class="tool-box" style="border-top: 4px solid var(--brand-crimson);">
+        <div>
+          <span style="font-size: 24px;">🥦</span>
+          <h3 style="margin: 6px 0; color: var(--brand-crimson); font-size: 17px;">ระบบคัดแยกอาหาร & สมุนไพรยาวาร์ฟาริน</h3>
+          <p style="font-size: 14px; color: #555; margin: 0;">
+            ระบบไฟเขียว-เหลือง-แดง ตรวจสอบผักวิตามินเค สมุนไพรที่เสริมฤทธิ์ยาจนเลือดออกง่าย และตัวกรองผู้ป่วยโรคไตเรื้อรัง (CKD)
+          </p>
+        </div>
+        <a href="Warfarin.html" class="tool-btn" style="background: var(--brand-crimson); color: #fff;">เช็กอาหารวาร์ฟาริน ➔</a>
+      </div>
+
+      <!-- Tool 3: Stool Checker -->
+      <div class="tool-box" style="border-top: 4px solid var(--brand-amber);">
+        <div>
+          <span style="font-size: 24px;">🚽</span>
+          <h3 style="margin: 6px 0; color: var(--brand-amber); font-size: 17px;">แอปตรวจอุจจาระ & สุขภาพลำไส้</h3>
+          <p style="font-size: 14px; color: #555; margin: 0;">
+            ตรวจเช็กสีและลักษณะอุจจาระ (Bristol Stool Scale) ระวังอุจจาระสีดำเตือนเลือดออกในกระเพาะ และป้องกันการเบ่งถ่ายจนความดันพุ่ง
+          </p>
+        </div>
+        <a href="stool-checker.html" class="tool-btn" style="background: var(--brand-amber); color: #fff;">ตรวจอุจจาระ ➔</a>
+      </div>
+
+      <!-- Tool 4: Fast Stroke & Hospital Navigation -->
+      <div class="tool-box" style="border-top: 4px solid var(--brand-navy);">
+        <div>
+          <span style="font-size: 24px;">🏥</span>
+          <h3 style="margin: 6px 0; color: var(--brand-navy); font-size: 17px;">ประเมินอาการสโตรก & แผนที่นำทาง รพ.</h3>
+          <p style="font-size: 14px; color: #555; margin: 0;">
+            เช็กอาการพูดไม่ชัด ลิ้นแข็ง หูอื้อ พร้อมระบบนำทางและข้อมูลจุดรับส่งผู้ป่วย รพ.ศิริราช
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <a href="slurredspeechmuffleldear.html" class="tool-btn" style="background: var(--brand-navy); color: #fff; flex: 1; padding: 10px 8px; font-size: 13px;">เช็กอาการสโตรก</a>
+          <a href="siriraj-nav.html" class="tool-btn" style="background: #EBF3F5; color: var(--brand-navy); border: 1px solid var(--brand-navy); flex: 1; padding: 10px 8px; font-size: 13px;">แผนที่ศิริราช</a>
+        </div>
+      </div>
+
     </div>
   </main>
 
-  <!-- หน้าต่างยืนยันฉุกเฉิน 1669 ป้องกันกดพลาด -->
-  <div class="modal-overlay" id="sosModal">
-    <div class="modal-box">
-      <div style="display: flex; justify-content:space-between; align-items:center; border-bottom:2px solid #E5E7EB; padding-bottom:12px; margin-bottom:16px;">
-        <h3 style="margin: 0; color:var(--brand-crimson); font-size:19px;">🚨 สรุปข้อมูลก่อนโทร 1669 (ป้องกันโทรผิด)</h3>
-        <button onclick="closeSosModal()" style="border:none; background:#E5E7EB; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700;">✕ ปิด</button>
+  <!-- SOS MODAL -->
+  <div class="modal-backdrop" id="sosModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+        <h3 style="color: var(--brand-crimson); margin: 0;">🚨 ขั้นตอนช่วยเหลือฉุกเฉิน 1669</h3>
+        <button type="button" onclick="closeSosModal()" style="border: none; background: #eee; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">✕ ปิด</button>
       </div>
 
-      <div style="background:#FEF2F2; border-left:4px solid var(--brand-crimson); padding:12px; border-radius:6px; margin-bottom:16px; font-size:14.5px;">
-        <strong>สิ่งที่ต้องบอกเจ้าหน้าที่กู้ชีพ 1669 ทันทีเมื่อรับสาย:</strong><br>
-        1. "ผู้ป่วยอายุ... มีอาการ (หมดสติ / ปากเบี้ยว / หายใจไม่ทัน / เลือดออกไม่หยุด)"<br>
-        2. <strong>"ผู้ป่วยรับประทานยาละลายลิ่มเลือดวาร์ฟาริน (Warfarin) อยู่ด้วย"</strong> (สำคัญมาก!)<br>
-        3. บอกสถานที่เกิดเหตุ หรือแชร์พิกัดบ้านให้ชัดเจน
+      <div style="background: #FDF5F2; border-left: 4px solid var(--brand-crimson); padding: 14px; margin: 16px 0; border-radius: 6px; font-size: 14px;">
+        <strong>📞 กดยืนยันโทรออก 1669:</strong> สถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)
+        <br><br>
+        <a href="tel:1669" style="display: block; text-align: center; background: var(--brand-crimson); color: #fff; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px;">
+          ☎️ กดโทรออก 1669 ทันที (Tap to Call)
+        </a>
       </div>
 
-      <div style="background:#F3F4F6; padding:12px; border-radius:6px; font-size:13.5px; margin-bottom:16px;">
-        <strong>🗣️ Script for Foreigners / 英语与中文求助范例:</strong><br>
-        • <strong>EN:</strong> "Emergency at [Your Location]. Elderly patient taking blood thinner (Warfarin) is unconscious / bleeding heavily. Please send an ambulance!"<br>
-        • <strong>中文:</strong> “紧急求助！老人在 [告知位置]，平时服用华法林 (Warfarin)，现在出现大出血/昏迷，请立即派遣救护车！”
+      <div style="font-size: 14px; line-height: 1.6;">
+        <strong>สิ่งที่ต้องแจ้งเจ้าหน้าที่กู้ชีพ 1669:</strong>
+        <ol style="padding-left: 20px; margin: 6px 0 12px;">
+          <li>ผู้ป่วยมีอาการอะไร (เช่น ปากเบี้ยว แขนขาอ่อนแรง หมดสติ แน่นหน้าอก)</li>
+          <li>แจ้งชัดเจนว่า: <em>"ผู้ป่วยรับประทานยาละลายลิ่มเลือด (วาร์ฟาริน) อยู่ด้วย"</em></li>
+          <li>สถานที่เกิดเหตุ จุดสังเกต และเบอร์โทรติดต่อกลับ</li>
+        </ol>
       </div>
 
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button onclick="closeSosModal()" style="background:#E5E7EB; border:none; padding:12px 18px; border-radius:8px; font-weight:700; cursor:pointer;">
-          ยกเลิก (ไม่ได้ตั้งใจกด)
-        </button>
-        <a href="tel:1669" style="background:var(--brand-crimson); color:#fff; text-decoration:none; padding:12px 24px; border-radius:8px; font-weight:700; font-size:16px;">
-          📞 ยืนยันโทรออก 1669 เดี๋ยวนี้
+      <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px;">
+        <a href="https://www.google.com/maps/search/hospital+emergency/" target="_blank" rel="noopener" style="display: block; text-align: center; background: var(--brand-navy); color: #fff; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">
+          📍 ค้นหาห้องฉุกเฉินโรงพยาบาลใกล้ฉันที่สุด (Google Maps)
         </a>
       </div>
     </div>
   </div>
 
-  <script>
-    const HOSPITALS = [
-      {
-        nameTh: "โรงพยาบาลศิริราช (Siriraj Hospital / SiPH)",
-        tel: "02-419-7000",
-        lat: 13.7587,
-        lng: 100.4859,
-        detail: "ศูนย์หลอดเลือดสมองและหัวใจ 24 ชม. • คลินิกวาร์ฟารินอันดับ 1 ของไทย"
-      },
-      {
-        nameTh: "โรงพยาบาลกรุงเทพ สำนักงานใหญ่ (ซอยศูนย์วิจัย)",
-        tel: "02-310-3000",
-        lat: 13.7483,
-        lng: 100.5833,
-        detail: "มาตรฐานสากล JCI • ล่ามภาษาอังกฤษและจีนพร้อมตลอด 24 ชม."
-      },
-      {
-        nameTh: "โรงพยาบาลบำรุงราษฎร์ อินเตอร์เนชั่นแนล",
-        tel: "02-066-8888",
-        lat: 13.7466,
-        lng: 100.5529,
-        detail: "ศูนย์ฉุกเฉินระดับนานาชาติ • รองรับชาวต่างชาติกว่า 30 ภาษา"
-      },
-      {
-        nameTh: "โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย",
-        tel: "02-256-4000",
-        lat: 13.7314,
-        lng: 100.5342,
-        detail: "ศูนย์ความเป็นเลิศทางการแพทย์ด้านโรคหัวใจและหลอดเลือดสมองครบวงจร"
-      }
-    ];
+  <!-- UNIVERSAL LEGAL & COPYRIGHT FOOTER -->
+  <footer style="background: #1F4E79; color: #FFFFFF; padding: 22px 20px; margin-top: 40px; border-top: 4px solid #C65911; font-family: 'Sarabun', sans-serif;">
+    <div style="max-width: 1040px; margin: 0 auto; font-size: 13.5px; line-height: 1.7;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 12px;">
+        <div>
+          <strong style="font-size: 15px;">🛡️ ประกาศลิขสิทธิ์และข้อกำหนดการใช้งาน (Terms of Use & Copyright)</strong><br>
+          <span>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> • ผู้ก่อตั้งโครงการ <strong>Elder CGF (เพื่อนดูแลผู้สูงวัย)</strong></span>
+        </div>
+        <div style="background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;">
+          FREE COMMUNITY SERVICE
+        </div>
+      </div>
+      <p style="margin: 0 0 10px 0;">
+        <strong>เงื่อนไขการใช้งาน:</strong> ฟังก์ชันพื้นฐานในการประเมินอาการฉุกเฉิน โภชนาการ และการดูแลสุขภาพเบื้องต้น เปิดให้ประชาชนทั่วไปและผู้ดูแล (Caregiver) ใช้งานฟรีเพื่อสาธารณประโยชน์ 
+        <span style="color: #FCE4D6; font-weight: bold;">
+          สงวนลิขสิทธิ์ห้ามบุคคลภายนอกคัดลอก ดัดแปลง ทำซ้ำ หรือนำส่วนหนึ่งส่วนใดไปใช้เพื่อการพาณิชย์โดยเด็ดขาด (All Rights Reserved by Areeluk Gantuptim)
+        </span>
+      </p>
+      <p style="margin: 0; font-size: 12.5px; color: #D9E2EC;">
+        <strong>เอกสารอ้างอิงทางวิชาการและข้อจำกัดความรับผิด (Medical References & Disclaimer):</strong> รวบรวมและเรียบเรียงตามคู่มือมาตรฐานของ คณะแพทยศาสตร์ศิริราชพยาบาล, โรงพยาบาลสถาบันโรคไตภูมิราชนครินทร์, สภาเภสัชกรรม, ศูนย์ข้อมูลสมุนไพร ม.มหิดล (MedPlant), สำนักโภชนาการ กรมอนามัย, กองควบคุมอาหาร สำนักงานคณะกรรมการอาหารและยา (อย.) และสถาบันโภชนาการ มหาวิทยาลัยมหิดล เพื่อเป็นเครื่องมือช่วยตัดสินใจเบื้องต้นเท่านั้น <em>ไม่ใช่การสั่งการรักษาทางการแพทย์</em> ในภาวะวิกฤตให้โทรแจ้ง <strong>1669</strong> ทันที
+      </p>
+    </div>
+  </footer>
 
+  <script>
     function openSosModal() {
       document.getElementById('sosModal').classList.add('open');
     }
     function closeSosModal() {
       document.getElementById('sosModal').classList.remove('open');
     }
-
-    function locateNearestHospitals() {
-      const listDiv = document.getElementById('hospitalsList');
-      listDiv.style.display = 'block';
-      listDiv.innerHTML = '<p style="color:#666;">กำลังค้นหาพิกัดของคุณผ่าน GPS... (โปรดกดยอมรับให้เบราว์เซอร์เข้าถึงตำแหน่ง)</p>';
-
-      if (!navigator.geolocation) {
-        listDiv.innerHTML = '<p style="color:#9E2A2B;">เบราว์เซอร์นี้ไม่รองรับระบบ GPS แนะนำให้กดเปิดบน Google Maps ด้านบนแทนค่ะ</p>';
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-
-          const sorted = HOSPITALS.map(h => {
-            const d = getDist(lat, lng, h.lat, h.lng);
-            return { ...h, dist: d };
-          }).sort((a,b) => a.dist - b.dist);
-
-          listDiv.innerHTML = sorted.map(h => `
-            <div style="border:1px solid #E5E7EB; border-radius:8px; padding:14px; margin-bottom:10px; background:#F9FAFB;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                <strong style="color:var(--brand-navy); font-size:16px;">${h.nameTh}</strong>
-                <span style="background:var(--brand-teal); color:#fff; padding:3px 8px; border-radius:4px; font-size:12.5px; font-weight:700;">
-                  ห่างประมาณ ${h.dist.toFixed(1)} กม.
-                </span>
-              </div>
-              <div style="font-size:13.5px; color:#555; margin: 4px 0 10px;">${h.detail}</div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener" style="background:var(--brand-navy); color:#fff; text-decoration:none; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:700;">
-                  🚗 เปิด Google Maps นำทาง
-                </a>
-                <a href="tel:${h.tel}" style="background:#fff; color:var(--brand-crimson); border:1.5px solid var(--brand-crimson); text-decoration:none; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:700;">
-                  📞 โทรเข้าห้องฉุกเฉิน (${h.tel})
-                </a>
-              </div>
-            </div>
-          `).join('');
-        },
-        (err) => {
-          listDiv.innerHTML = '<p style="color:#9E2A2B;">ไม่สามารถดึงตำแหน่งได้ กรุณากดปุ่มเปิด Google Maps เพื่อค้นหาโรงพยาบาลใกล้ฉันนะคะ</p>';
-        }
-      );
-    }
-
-    function getDist(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon/2) * Math.sin(dLon/2);
-      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
-    }
+    document.getElementById('sosModal').addEventListener('click', function(e) {
+      if (e.target === this) closeSosModal();
+    });
   </script>
 </body>
 </html>
