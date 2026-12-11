@@ -3,490 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNav: ระบบนำทางผู้ป่วยไป รพ.ศิริราช (Elder CGF CaregiverFriends)</title>
-
+  <title>CareNav: ระบบค้นหา รพ. ฉุกเฉิน 24 ชม. ทั่วไทย & ปลอดภัย ไร้น้ำท่วม (Elder CGF)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    #map { height: 380px; width: 100%; border-radius: 0.75rem; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Kanit", sans-serif; }
+    body { font-family: 'Sarabun', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between">
 
+  <!-- Header Sticky Bar -->
   <header class="bg-sky-900 text-white sticky top-0 z-50 shadow-md">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between">
       <div>
         <h1 class="text-base font-bold flex items-center gap-1.5">
-          <span>🚑</span> CareNav มุ่งสู่ รพ.ศิริราช
+          <span>🚑</span> CareNav: รพ. ฉุกเฉิน 24 ชม. ทั่วไทย
         </h1>
-        <p class="text-[11px] text-sky-200">Elder CGF CaregiverFriends • ปลอดภัย ไร้น้ำท่วม</p>
+        <p class="text-[11px] text-sky-200">Elder CGF • ค้นหา รพ. ใหญ่พร้อมรับ 24 ชม. ปลอดภัย ไม่เสียเวลา</p>
       </div>
       <div class="flex gap-2">
-        <a href="tel:1669" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow animate-pulse flex items-center gap-1">
+        <a href="index.html" class="bg-sky-800 hover:bg-sky-700 text-white text-xs px-2.5 py-1.5 rounded-lg border border-sky-600 font-semibold">
+          🏠 SOS Hub
+        </a>
+        <button onclick="show1669Modal()" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow flex items-center gap-1">
           🚨 1669
-        </a>
-        <a href="tel:*********" class="bg-slate-800 text-white text-xs px-2.5 py-2 rounded-lg border border-slate-600">
-          ER ศิริราช
-        </a>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- แบนเนอร์เตือน + ปุ่มบังคับเปิดในเบราว์เซอร์จริง (แสดงอัตโนมัติเฉพาะเมื่อเปิดผ่าน Facebook/LINE) -->
+  <!-- In-app Warning for Facebook/LINE -->
   <div id="inapp-warning" class="hidden max-w-2xl mx-auto mt-2 mx-3 p-3 bg-red-50 border border-red-300 text-red-800 text-[12px] rounded-lg leading-relaxed">
-    <div class="font-bold mb-1.5">⚠️ กำลังเปิดผ่านแอป Facebook/LINE — GPS และข้อมูลสดจะใช้งานไม่ได้</div>
-    <div class="mb-2">แผนที่/ระยะทางประมาณยังใช้ได้ตามปกติ แต่เพื่อความแม่นยำสูงสุด กรุณาเปิดในเบราว์เซอร์จริง:</div>
-    <button onclick="forceOpenInBrowser()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 rounded-lg">
-      🌐 เปิดในเบราว์เซอร์ทันที (Chrome/Safari)
+    <div class="font-bold mb-1">⚠️ เปิดผ่านแอป Facebook/LINE — GPS อาจไม่แม่นยำ</div>
+    <div class="mb-1.5">เพื่อการนำทางและระบุพิกัดฉุกเฉินที่แม่นยำที่สุด กรุณากดปุ่มเปิดในเบราว์เซอร์จริง:</div>
+    <button onclick="forceOpenBrowser()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 rounded-lg">
+      🌐 เปิดใน Chrome / Safari ทันที
     </button>
-    <div class="text-[10px] text-red-600 mt-1.5">ถ้าปุ่มนี้ไม่ทำงาน: แตะไอคอน ⋮ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์"</div>
   </div>
 
-  <main class="max-w-2xl mx-auto p-3 space-y-3">
-    <!-- ส่วนที่ 1: เลือกจุดเริ่มต้น -->
-    <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200">
-      <div class="flex justify-between items-center mb-2">
-        <span class="text-xs font-bold text-slate-700">📍 1. จุดเริ่มต้นเดินทาง (บ้าน / จุดฉุกเฉิน)</span>
-        <span id="start-label" class="text-[11px] text-sky-700 font-semibold truncate max-w-[180px]">เลือกจากโซนหรือ GPS</span>
-      </div>
+  <main class="max-w-2xl mx-auto p-3 space-y-3 flex-grow w-full">
 
-      <div class="mb-2">
-        <button onclick="getCurrentLocation()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
-          <span>📡</span> ใช้ตำแหน่งปัจจุบัน (GPS จุดเกิดเหตุ)
-        </button>
-      </div>
-
-      <div class="mb-3">
-        <a id="google-nav-link" href="#" target="_blank" rel="noopener" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
-          <span>🧭</span> เปิด Google Maps นำทางจริง (แนะนำถ้ารีบ)
-        </a>
-      </div>
-
-      <div class="text-[11px] text-slate-500 mb-1.5">หรือเลือกโซนจุดเริ่มต้นด่วน (ครอบคลุม กทม. และปริมณฑล):</div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-        <button onclick="setPresetLocation(13.8585, 100.5288, 'งามวงศ์วาน - แคราย (นนทบุรี)')" class="p-2.5 bg-slate-50 hover:bg-sky-50 border rounded-lg text-slate-700 text-center font-medium">
-          🏢 งามวงศ์วาน / แคราย (นนท์)
-        </button>
-        <button onclick="setPresetLocation(13.9888, 100.6177, 'รังสิต - ดอนเมือง (ปทุมธานี)')" class="p-2.5 bg-slate-50 hover:bg-sky-50 border rounded-lg text-slate-700 text-center font-medium">
-          ✈️ รังสิต / ดอนเมือง (ปทุมฯ)
-        </button>
-        <button onclick="setPresetLocation(13.8388, 100.5509, 'ประชานิเวศน์ 1 - ประชาชื่น')" class="p-2.5 bg-slate-50 hover:bg-sky-50 border rounded-lg text-slate-700 text-center font-medium">
-          🌳 ประชานิเวศน์ 1 / ประชาชื่น
-        </button>
-        <button onclick="setPresetLocation(13.8050, 100.6400, 'เกษตรนวมินทร์ - ลาดพร้าว / นิด้า')" class="p-2.5 bg-slate-50 hover:bg-sky-50 border rounded-lg text-slate-700 text-center font-medium">
-          🎓 เกษตรนวมินทร์ / นิด้า
-        </button>
-        <button onclick="setPresetLocation(13.8035, 100.5300, 'เตาปูน / บางซื่อ / วงศ์สว่าง')" class="p-2.5 bg-slate-50 hover:bg-sky-50 border rounded-lg text-slate-700 text-center font-medium col-span-2 sm:col-span-1">
-          🚆 เตาปูน / บางซื่อ
-        </button>
-      </div>
-      <p class="text-[10px] text-slate-400 mt-2">* ท่านสามารถคลิกบนแผนที่โดยตรง เพื่อเปลี่ยนตำแหน่งบ้านหรือจุดเกิดเหตุได้ทันที</p>
-    </div>
-
-    <!-- ส่วนที่ 2: เช็กประเภทรถ -->
-    <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200">
-      <div class="text-xs font-bold text-slate-700 mb-2">🚗 2. เลือกรถที่ใช้เดินทาง</div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button onclick="setVehicle('small')" id="btn-small" class="p-2.5 border-2 border-sky-600 bg-sky-50 font-bold rounded-lg text-sky-900 text-left">
-          🚙 รถเก๋ง / รถเล็ก
-          <div class="text-[10px] font-normal text-slate-500">ทนน้ำไม่เกิน 15 ซม.</div>
-        </button>
-        <button onclick="setVehicle('suv')" id="btn-suv" class="p-2.5 border border-slate-200 bg-white font-medium rounded-lg text-slate-700 text-left">
-          🚐 SUV / รถยกสูง
-          <div class="text-[10px] font-normal text-slate-500">ทนน้ำได้ 25–35 ซม.</div>
-        </button>
-      </div>
-
-      <div id="status-box" class="mt-2.5 text-xs bg-amber-50 text-amber-900 border border-amber-200 p-2.5 rounded-lg flex items-start gap-2">
-        <span class="text-base">⚠️</span>
-        <div><strong>คำแนะนำ (รถเล็ก):</strong> โปรดดูสรุปสภาพฝนด้านล่างก่อนออกเดินทางทุกครั้ง</div>
-      </div>
-    </div>
-
-    <!-- ส่วนที่ 3: แผนที่ -->
-    <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200">
-      <div class="flex justify-between items-center mb-2">
-        <span class="text-xs font-bold text-slate-700">🗺️ 3. แนวเส้นทางมุ่งหน้าสู่ รพ.ศิริราช</span>
-        <span class="text-[11px] text-slate-400">ปลายทาง: ตึก ER วังหลัง</span>
-      </div>
-
-      <div id="map"></div>
-      <p class="text-[10px] text-slate-400 mt-1.5">🌧️ ชั้นสีบนแผนที่ (ถ้าโหลดได้) = เรดาร์ฝนสด: ฟ้า/เขียว = ฝนเบา, เหลือง/ส้ม = ปานกลาง, แดง/ม่วง = ฝนตกหนัก</p>
-
-      <div id="weather-narrative" class="mt-2 p-2.5 bg-sky-50 border border-sky-200 rounded-lg text-[11px] text-sky-900 leading-relaxed">
-        กำลังตรวจสอบสภาพฝนตามเส้นทาง...
-      </div>
-
-      <div class="mt-2.5 p-2 bg-slate-50 rounded-lg border text-xs flex justify-between items-center text-slate-700">
+    <!-- Card 1: One-Tap GPS Hospital Finder (ทั่วไทย ไม่ใช้ Dropdown) -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xl">📍</span>
         <div>
-          <span class="font-bold text-sky-900">ปลายทาง:</span> ประตู 8 ตึกนวมินทรบพิตรฯ (ER)
-        </div>
-        <div id="distance-info" class="font-bold text-slate-800 text-right">
-          กำลังคำนวณเส้นทาง...
+          <h2 class="text-sm font-bold text-slate-800">ค้นหาโรงพยาบาล 24 ชม. ใกล้ฉันที่สุด (ทุกจังหวัดทั่วไทย)</h2>
+          <p class="text-[11.5px] text-slate-500">ระบบจะใช้ GPS ค้นหา รพ. เอกชน/รพ. ประจำจังหวัดขนาดใหญ่ที่เปิด 24 ชม. และมีล่ามรองรับ</p>
         </div>
       </div>
 
-      <div class="mt-1.5 flex justify-between items-center text-[10px] text-slate-500">
-        <span id="last-updated">อัปเดตล่าสุด: -</span>
-        <button onclick="refreshAll()" class="bg-slate-700 hover:bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
-          🔄 รีเฟรชสด (เช็คก่อนออกเดินทาง)
+      <div class="space-y-2.5 mt-3">
+        <!-- ปุ่มที่ 1: รพ. เอกชน / อินเตอร์เนชั่นแนล 24 ชม. (เหมาะกับชาวต่างชาติ & ผู้มีสิทธิ์ประกัน) -->
+        <button onclick="openSmartHospitalSearch('private')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-between shadow-sm transition">
+          <div class="flex items-center gap-2 text-left">
+            <span class="text-lg">🏥</span>
+            <div>
+              <div class="text-[13px]">รพ. เอกชน / อินเตอร์ 24 ชม. (มีล่ามต่างชาติ)</div>
+              <div class="text-[10.5px] text-emerald-100 font-normal">Private & International Hospital 24/7 ER (English/Chinese staff)</div>
+            </div>
+          </div>
+          <span class="text-xs bg-emerald-800 px-2 py-1 rounded">เปิดแผนที่ ➔</span>
+        </button>
+
+        <!-- ปุ่มที่ 2: รพ. ศูนย์ / รพ. ประจำจังหวัด (รพ. รัฐขนาดใหญ่ พร้อมห้องผ่าตัดและเครื่องมือวิกฤต 24 ชม.) -->
+        <button onclick="openSmartHospitalSearch('public_major')" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-between shadow-sm transition">
+          <div class="flex items-center gap-2 text-left">
+            <span class="text-lg">🏛️</span>
+            <div>
+              <div class="text-[13px]">รพ. ศูนย์ประจำจังหวัด / รพ. รัฐขนาดใหญ่ (24 ชม.)</div>
+              <div class="text-[10.5px] text-blue-100 font-normal">Provincial General Hospital (Full Emergency Equipment & ICU)</div>
+            </div>
+          </div>
+          <span class="text-xs bg-blue-800 px-2 py-1 rounded">เปิดแผนที่ ➔</span>
+        </button>
+
+        <!-- ปุ่มที่ 3: ศูนย์หลอดเลือดสมอง & หัวใจ 24 ชม. (Stroke / Cath-Lab Center) -->
+        <button onclick="openSmartHospitalSearch('stroke_heart')" class="w-full bg-amber-600 hover:bg-amber-700 active:scale-98 text-white font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-between shadow-sm transition">
+          <div class="flex items-center gap-2 text-left">
+            <span class="text-lg">🧠</span>
+            <div>
+              <div class="text-[13px]">ศูนย์โรคหลอดเลือดสมอง & หัวใจ 24 ชม.</div>
+              <div class="text-[10.5px] text-amber-100 font-normal">Comprehensive Stroke / Heart Center 24/7 (สำหรับผู้ทานยาวาร์ฟาริน)</div>
+            </div>
+          </div>
+          <span class="text-xs bg-amber-800 px-2 py-1 rounded">เปิดแผนที่ ➔</span>
         </button>
       </div>
+
+      <div class="mt-3 p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-[11.5px] text-amber-900 leading-relaxed">
+        <strong>⚠️ ทำไมถึงไม่แนะนำให้ไปคลินิกหรือสถานีอนามัย (รพ.สต.) ยามวิกฤต?</strong><br>
+        สถานีอนามัยหรือคลินิกในต่างจังหวัดมักปิดนอกเวลาทำการ และไม่มีแพทย์เฉพาะทาง เครื่องเอกซเรย์คอมพิวเตอร์ (CT) หรือห้อง ICU หากผู้ป่วยมีภาวะเลือดออกในสมอง แน่นหน้าอก หรือหัวใจวาย การแวะ รพ. ขนาดเล็กจะทำให้เสียเวลาและต้องส่งตัวต่อ แนะนำให้มุ่งตรงไปยัง <strong>รพ. ประจำจังหวัด หรือ รพ. เอกชนขนาดใหญ่</strong> ตามปุ่มด้านบนทันทีค่ะ
+      </div>
     </div>
 
-    <!-- ส่วนที่ 4: ข้อมูลฉุกเฉินและกล้อง CCTV -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-      <div class="bg-white p-3 rounded-xl border border-slate-200">
-        <div class="font-bold text-slate-800 mb-1 flex items-center gap-1">
-          <span>🚨</span> จุดส่งผู้ป่วยฉุกเฉิน (รพ.ศิริราช)
+    <!-- Card 2: สายด่วนสำคัญในประเทศไทย (สำหรับชาวต่างชาติ & ท่องเที่ยว) -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <h3 class="text-xs font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+        <span>📞</span> เบอร์โทรฉุกเฉินและหน่วยประสานงานภาษาต่างประเทศ (Thailand Hotlines)
+      </h3>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="p-2.5 bg-slate-50 border rounded-lg">
+          <div class="font-bold text-red-700">🚨 สายด่วนกู้ชีพ 1669</div>
+          <div class="text-[10.5px] text-slate-500">การแพทย์ฉุกเฉินทั่วไทย ฟรี 24 ชม.</div>
+          <a href="tel:1669" class="mt-1.5 inline-block text-red-700 font-bold underline">โทร 1669 ➔</a>
         </div>
-        <p class="text-slate-600 leading-relaxed text-[11px]">
-          นำส่งที่ <strong>อาคารนวมินทรบพิตร ๘๔ พรรษา (ชั้น 1 ห้องฉุกเฉิน)</strong> ฝั่งถนนวังหลัง จอดถ่ายผู้ป่วยลงเปลได้ทันที
-        </p>
-      </div>
-
-      <div class="bg-white p-3 rounded-xl border border-slate-200">
-        <div class="font-bold text-slate-800 mb-1 flex items-center gap-1">
-          <span>🎥</span> กล้องสด/จราจร ตรวจสภาพจริง
-        </div>
-        <div id="cctv-links" class="space-y-1">
-          <a id="start-traffic-link" href="#" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px] font-semibold">
-            • 📍 ดูจราจรสด ณ จุดเริ่มต้น (Google Maps)
-          </a>
-          <a id="mid-traffic-link" href="#" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px] font-semibold">
-            • 📍 ดูจราจรสด กลางเส้นทาง (Google Maps)
-          </a>
-          <a id="dest-traffic-link" href="#" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px] font-semibold">
-            • 📍 ดูจราจรสด ใกล้ศิริราช (Google Maps)
-          </a>
-          <div class="pt-1 mt-1 border-t border-slate-100 text-[10px] text-slate-400">ลิงก์ทั่วไป (ต้องค้นหาโซนเอง):</div>
-          <a href="http://www.bmatraffic.com" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px]">
-            • ส่องกล้อง กทม. ภาพรวมทุกเขต
-          </a>
-          <a href="https://dds.bangkok.go.th" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px]">
-            • เรดาร์ฝน/ระดับน้ำ สนง.ระบายน้ำ กทม.
-          </a>
-          <div id="nearest-checkpoint-links" class="pt-1 mt-1 border-t border-slate-100"></div>
+        <div class="p-2.5 bg-slate-50 border rounded-lg">
+          <div class="font-bold text-blue-700">👮 ตำรวจท่องเที่ยว 1155</div>
+          <div class="text-[10.5px] text-slate-500">Tourist Police (สื่อสาร อังกฤษ/จีน 24 ชม.)</div>
+          <a href="tel:1155" class="mt-1.5 inline-block text-blue-700 font-bold underline">Call 1155 ➔</a>
         </div>
       </div>
     </div>
 
-    <!-- START: UPDATED FOOTER FOR SIRIRAJ-NAV.HTML -->
-<footer class="text-center text-[11px] text-slate-500 py-4 border-t border-slate-200 space-y-1 bg-slate-50 font-sans">
-  <p class="font-semibold text-slate-700">Elder CGF CaregiverFriends (เพื่อนดูแลผู้สูงวัย) • จัดทำขึ้นเพื่อช่วยเหลือสังคมและผู้ดูแล</p>
-  <p>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> — ให้บริการฟรีเพื่อสาธารณประโยชน์ ห้ามนำไปคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยเด็ดขาด (All Rights Reserved)</p>
-  <p class="pt-1 text-[10px] text-slate-400">Third-Party Notices: Tailwind CSS (MIT) • Leaflet.js (BSD-2-Clause) • แผนที่ฐาน © OpenStreetMap contributors</p>
-</footer>
-<!-- END: UPDATED FOOTER FOR SIRIRAJ-NAV.HTML -->
+    <!-- Card 3: สคริปต์ภาษาไทยสำหรับชาวต่างชาติ ยื่นให้คนขับรถ / กู้ชีพ -->
+    <div class="bg-sky-50 border border-sky-200 p-3.5 rounded-xl text-xs text-sky-900">
+      <div class="font-bold mb-1 flex items-center gap-1">
+        <span>📱</span> Show this to Driver / Thai Local (ยื่นหน้านี้ให้คนขับรถ/คนไทยดู):
+      </div>
+      <div class="bg-white p-3 rounded-lg border border-sky-200 text-slate-800 text-[13px] leading-relaxed font-medium">
+        "ช่วยพาไป <strong>ห้องฉุกเฉิน (ER) ของโรงพยาบาลเอกชนขนาดใหญ่ หรือโรงพยาบาลศูนย์ประจำจังหวัดที่ใกล้ที่สุดที่เปิด 24 ชั่วโมง</strong> ด่วนด้วยครับ/ค่ะ ผู้ป่วยเป็นชาวต่างชาติและมีอาการวิกฤต ขอบคุณมากครับ/ค่ะ"
+      </div>
+    </div>
 
   </main>
 
+  <!-- Two-Step 1669 Modal -->
+  <div id="modal-1669" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-4 text-center border-t-4 border-red-600 shadow-xl">
+      <h3 class="text-base font-bold text-red-700 mb-1">⚠️ ยืนยันการโทร 1669</h3>
+      <p class="text-xs text-slate-600 mb-3">สายด่วนสถาบันการแพทย์ฉุกเฉินแห่งชาติ (ฟรี 24 ชม.)</p>
+      <a href="tel:1669" class="block w-full bg-red-600 text-white font-bold py-2.5 rounded-lg text-sm mb-2 shadow">
+        📞 กดยืนยันโทรออก 1669
+      </a>
+      <button onclick="hide1669Modal()" class="w-full bg-slate-100 text-slate-600 font-semibold py-2 rounded-lg text-xs">
+        ✕ ยกเลิก (Cancel)
+      </button>
+    </div>
+  </div>
+
+  <!-- Standard Legal Footer -->
+  <footer class="text-center text-[11px] text-slate-500 py-4 border-t border-slate-200 space-y-1 bg-slate-50 font-sans mt-4">
+    <p class="font-semibold text-slate-700">Elder CGF CaregiverFriends (เพื่อนดูแลผู้สูงวัย) • จัดทำขึ้นเพื่อช่วยเหลือสังคมและผู้ดูแล</p>
+    <p>สงวนลิขสิทธิ์ © 2026 โดย <strong>Areeluk Gantuptim</strong> — ให้บริการฟรีเพื่อสาธารณประโยชน์ ห้ามนำไปคัดลอก ดัดแปลง หรือใช้ในเชิงพาณิชย์โดยเด็ดขาด (All Rights Reserved)</p>
+    <p class="pt-1 text-[10px] text-slate-400">Map & Geolocation Intent Integration via Google Maps Engine</p>
+  </footer>
+
   <script>
-    const sirirajCoords = [13.7568, 100.4835];
-    let currentStart = [13.8388, 100.5509];
-    let currentLabel = "ตลาดบองมาร์เช่ มาร์เก็ตพาร์ค";
-    let startMarker = null;
-    let routePolyline = null;
-    let rainLayer = null;
+    function show1669Modal() { document.getElementById('modal-1669').classList.remove('hidden'); }
+    function hide1669Modal() { document.getElementById('modal-1669').classList.add('hidden'); }
 
-    const pageUrl = window.location.href;
-    const isAndroid = /Android/i.test(navigator.userAgent);
-
-    function forceOpenInBrowser() {
-      if (isAndroid) {
-        // ใช้ Android Intent บังคับเปิดใน Chrome โดยตรง (ได้ผลกับ Facebook/LINE in-app browser บน Android)
-        const cleanUrl = pageUrl.replace(/^https?:\/\//, '');
-        window.location.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
-      } else {
-        alert("บน iPhone: กรุณาแตะไอคอน ••• หรือ ⋮ ที่มุมขวาบนของหน้าจอ แล้วเลือก 'เปิดใน Safari' หรือ 'Open in Browser'");
-      }
-    }
-
-    (function detectInAppBrowser() {
+    // In-app browser detection
+    (function checkInApp() {
       const ua = navigator.userAgent || "";
-      const isInApp = /FBAN|FBAV|FB_IAB|Line\//i.test(ua);
-      if (isInApp) {
+      if (/FBAN|FBAV|FB_IAB|Line\//i.test(ua)) {
         document.getElementById('inapp-warning').classList.remove('hidden');
       }
     })();
 
-    const map = L.map('map').setView([13.7980, 100.5100], 12);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors',
-      maxZoom: 19
-    }).addTo(map);
-
-    L.marker(sirirajCoords, {
-      icon: L.icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-        iconSize: [25, 41],
-        iconAnchor: [12, 41]
-      })
-    }).addTo(map).bindPopup('<b>ปลายทาง: รพ.ศิริราช</b><br>ห้องฉุกเฉิน (ตึกนวมินทรบพิตรฯ)').openPopup();
-
-    function googleTrafficLink(lat, lng) {
-      return `https://www.google.com/maps/@${lat},${lng},15z/data=!5m1!1e1`;
-    }
-    function googleNavLink(startLat, startLng) {
-      return `https://www.google.com/maps/dir/?api=1&origin=${startLat},${startLng}&destination=${sirirajCoords[0]},${sirirajCoords[1]}&travelmode=driving`;
-    }
-
-    const checkpoints = [
-      { name: "แยกงามวงศ์วาน", coords: [13.8497, 100.5407] },
-      { name: "แยกประชานุกูล", coords: [13.8290, 100.5401] },
-      { name: "แยกวงศ์สว่าง", coords: [13.8285, 100.5273] },
-      { name: "สะพานพระราม 7", coords: [13.8142, 100.5135] },
-      { name: "แยกเกษตร (พหลโยธิน)", coords: [13.8460, 100.5710] },
-      { name: "ถนนจรัญสนิทวงศ์ (บางพลัด)", coords: [13.7845, 100.4965] },
-      { name: "แยกอรุณอมรินทร์", coords: [13.7661, 100.4880] },
-      { name: "แยกรัชโยธิน / เกษตรนวมินทร์", coords: [13.8180, 100.5900] },
-      { name: "แยกดอนเมือง / วิภาวดี", coords: [13.9200, 100.6050] }
-    ];
-
-    checkpoints.forEach(cp => {
-      L.circleMarker(cp.coords, {
-        color: '#f59e0b',
-        fillColor: '#f59e0b',
-        fillOpacity: 0.85,
-        radius: 6
-      }).addTo(map).bindPopup(
-        `<b>จุดเฝ้าระวัง: ${cp.name}</b><br>
-         <span style="color:#b45309;font-size:11px;">⚠️ สถานะนี้ไม่ได้เช็คเรียลไทม์อัตโนมัติ</span><br>
-         <a href="${googleTrafficLink(cp.coords[0], cp.coords[1])}" target="_blank" rel="noopener" style="font-size:11px;">ดูจราจรสดจุดนี้ (Google Maps) →</a>`
-      );
-    });
-
-    async function loadRainRadar() {
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch('https://api.rainviewer.com/public/weather-maps.json', { signal: controller.signal });
-        clearTimeout(timeout);
-        const data = await res.json();
-        const frames = data?.radar?.past;
-        if (!frames || frames.length === 0) return;
-        const latest = frames[frames.length - 1];
-        if (rainLayer) map.removeLayer(rainLayer);
-        rainLayer = L.tileLayer(
-          `https://tilecache.rainviewer.com/v2/radar/${latest.time}/256/{z}/{x}/{y}/2/1_1.png`,
-          { opacity: 0.55, attribution: 'RainViewer', maxNativeZoom: 9 }
-        ).addTo(map);
-      } catch (e) {
-        console.warn("โหลดเรดาร์ฝนไม่สำเร็จ (อาจถูกบล็อกโดยเบราว์เซอร์ในแอป):", e);
-      }
-    }
-
-    function weatherCodeToText(code) {
-      if (code === 0) return "ท้องฟ้าแจ่มใส";
-      if ([1, 2, 3].includes(code)) return "มีเมฆบางส่วน";
-      if ([45, 48].includes(code)) return "มีหมอก";
-      if ([51, 53, 55, 56, 57].includes(code)) return "ฝนปรอย";
-      if ([61, 63, 65].includes(code)) return "ฝนตก";
-      if ([66, 67].includes(code)) return "ฝนตกหนักผิดปกติ";
-      if ([80, 81, 82].includes(code)) return "ฝนซู่ฉับพลัน";
-      if ([95, 96, 99].includes(code)) return "พายุฝนฟ้าคะนอง ⚠️";
-      return "ไม่ทราบสภาพอากาศ";
-    }
-    function precipToText(mm) {
-      if (mm <= 0) return "ไม่มีฝนตอนนี้";
-      if (mm < 2.5) return `ฝนเบา (${mm.toFixed(1)} มม./ชม.)`;
-      if (mm < 7.6) return `ฝนปานกลาง (${mm.toFixed(1)} มม./ชม.) — เริ่มเสี่ยงน้ำขัง`;
-      return `ฝนตกหนัก (${mm.toFixed(1)} มม./ชม.) ⚠️ เสี่ยงน้ำท่วมขังสูง`;
-    }
-
-    async function fetchPointWeather(lat, lng) {
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=precipitation,weather_code&timezone=Asia%2FBangkok`;
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeout);
-        const data = await res.json();
-        return { precip: data.current.precipitation ?? 0, code: data.current.weather_code ?? -1, ok: true };
-      } catch (e) {
-        return { ok: false };
-      }
-    }
-
-    async function updateWeatherNarrative(lat, lng, label) {
-      const narrativeBox = document.getElementById('weather-narrative');
-      narrativeBox.innerText = "กำลังตรวจสอบสภาพฝนตามเส้นทาง...";
-
-      const midLat = (lat + sirirajCoords[0]) / 2;
-      const midLng = (lng + sirirajCoords[1]) / 2;
-
-      const [startW, midW, destW] = await Promise.all([
-        fetchPointWeather(lat, lng),
-        fetchPointWeather(midLat, midLng),
-        fetchPointWeather(sirirajCoords[0], sirirajCoords[1])
-      ]);
-
-      const allFailed = !startW.ok && !midW.ok && !destW.ok;
-
-      if (allFailed) {
-        narrativeBox.innerHTML = `
-          <div class="text-red-700 font-bold">⚠️ ไม่สามารถดึงข้อมูลสภาพอากาศได้</div>
-          <div class="mt-1">มักเกิดเมื่อเปิดผ่านแอป Facebook/LINE ที่บล็อกการเชื่อมต่อภายนอก กรุณากดปุ่ม "เปิดในเบราว์เซอร์ทันที" ด้านบนสุดของหน้า</div>
-          <button onclick="updateWeatherNarrative(currentStart[0], currentStart[1], currentLabel)" class="mt-2 bg-sky-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">🔄 ลองดึงข้อมูลอีกครั้ง</button>
-        `;
-        return;
-      }
-
-      function line(w) {
-        if (!w.ok) return `⚠️ ดึงไม่ได้จุดนี้`;
-        return `${weatherCodeToText(w.code)} • ${precipToText(w.precip)}`;
-      }
-
-      const hasHeavyRain = [startW, midW, destW].some(w => w.ok && w.precip >= 7.6);
-      const warningLine = hasHeavyRain
-        ? '<div class="font-bold text-red-700 mt-1">⚠️ พบฝนตกหนักบางจุดในเส้นทาง แนะนำใช้ SUV หรือตรวจสอบกล้องสดก่อนออกเดินทาง</div>'
-        : '';
-
-      narrativeBox.innerHTML = `
-        <div><strong>📍 ${label}:</strong> ${line(startW)}</div>
-        <div><strong>🛣️ กลางเส้นทาง:</strong> ${line(midW)}</div>
-        <div><strong>🏥 ใกล้ศิริราช:</strong> ${line(destW)}</div>
-        ${warningLine}
-      `;
-    }
-
-    function updateNearestCheckpoints(lat, lng) {
-      const withDist = checkpoints.map(cp => ({ ...cp, dist: map.distance([lat, lng], cp.coords) })).sort((a, b) => a.dist - b.dist);
-      const nearest = withDist.slice(0, 3);
-      const container = document.getElementById('nearest-checkpoint-links');
-      if (!container) return;
-      container.innerHTML = '<div class="text-[10px] text-slate-400 mb-1">📍 จุดเฝ้าระวังใกล้เส้นทางที่เลือกที่สุด:</div>' +
-        nearest.map(cp => `
-          <a href="${googleTrafficLink(cp.coords[0], cp.coords[1])}" target="_blank" rel="noopener" class="block text-sky-700 underline text-[11px]">
-            • ${cp.name} (~${(cp.dist / 1000).toFixed(1)} กม.)
-          </a>
-        `).join('');
-    }
-
-    async function fetchRealRoute(lat, lng) {
-      const url = `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${sirirajCoords[1]},${sirirajCoords[0]}?overview=full&geometries=geojson`;
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeout);
-        const data = await res.json();
-        if (data.code !== "Ok" || !data.routes?.length) throw new Error("no route");
-        const route = data.routes[0];
-        const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
-        const distKm = (route.distance / 1000).toFixed(1);
-        const durationMin = Math.round(route.duration / 60);
-        return { coords, distKm, durationMin, isReal: true };
-      } catch (e) {
-        console.warn("OSRM ใช้ไม่ได้ ใช้ค่าประมาณเส้นตรงแทน:", e);
-        const distKm = (map.distance([lat, lng], sirirajCoords) / 1000 * 1.3).toFixed(1);
-        return {
-          coords: [[lat, lng], [13.8142, 100.5135], [13.7845, 100.4965], sirirajCoords],
-          distKm, durationMin: null, isReal: false
-        };
-      }
-    }
-
-    function setUpdatedTime() {
-      const now = new Date();
-      document.getElementById('last-updated').innerText =
-        `อัปเดตล่าสุด: ${now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}`;
-    }
-
-    async function updateRoute(lat, lng, labelText) {
-      currentStart = [lat, lng];
-      currentLabel = labelText;
-      document.getElementById('start-label').innerText = labelText;
-      document.getElementById('distance-info').innerText = "กำลังคำนวณเส้นทาง...";
-
-      document.getElementById('google-nav-link').href = googleNavLink(lat, lng);
-      document.getElementById('start-traffic-link').href = googleTrafficLink(lat, lng);
-      const midLat = (lat + sirirajCoords[0]) / 2;
-      const midLng = (lng + sirirajCoords[1]) / 2;
-      document.getElementById('mid-traffic-link').href = googleTrafficLink(midLat, midLng);
-      document.getElementById('dest-traffic-link').href = googleTrafficLink(sirirajCoords[0], sirirajCoords[1]);
-
-      if (startMarker) map.removeLayer(startMarker);
-      if (routePolyline) map.removeLayer(routePolyline);
-
-      startMarker = L.marker([lat, lng], { draggable: true }).addTo(map)
-        .bindPopup(`<b>จุดเริ่มต้น:</b><br>${labelText}`).openPopup();
-
-      startMarker.on('dragend', function (e) {
-        const pos = e.target.getLatLng();
-        updateRoute(pos.lat, pos.lng, "จุดที่เลือกบนแผนที่");
-      });
-
-      const result = await fetchRealRoute(lat, lng);
-      routePolyline = L.polyline(result.coords, { color: '#0284c7', weight: 5, opacity: 0.85 }).addTo(map);
-      map.fitBounds(L.latLngBounds([[lat, lng], sirirajCoords]), { padding: [40, 40] });
-
-      if (result.isReal) {
-        document.getElementById('distance-info').innerText =
-          `เส้นทางจริง: ~${result.distKm} กม. • ~${result.durationMin} นาที (ยังไม่รวมจราจรสด)`;
+    function forceOpenBrowser() {
+      const cleanUrl = window.location.href.replace(/^https?:\/\//, '');
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
       } else {
-        document.getElementById('distance-info').innerText =
-          `⚠️ ประเมินเส้นตรง: ~${result.distKm} กม. (กดปุ่ม 'เปิด Google Maps นำทางจริง' เพื่อความแม่นยำ)`;
+        alert("บน iPhone: กรุณาแตะไอคอน ••• หรือแชร์ แล้วเลือก 'Open in Safari' เพื่อให้ดึง GPS ได้แม่นยำค่ะ");
+      }
+    }
+
+    // Smart Nationwide Hospital Query (ไม่ต้องง้อ Dropdown)
+    function openSmartHospitalSearch(type) {
+      let query = "";
+      if (type === 'private') {
+        // ค้นหา รพ. เอกชน หรือ โรงพยาบาลนานาชาติ 24 ชม.
+        query = "private+hospital+emergency+24+hours+near+me";
+      } else if (type === 'public_major') {
+        // ค้นหา รพ. ศูนย์ หรือ รพ. ประจำจังหวัดขนาดใหญ่ 24 ชม.
+        query = "provincial+hospital+emergency+center+24+hours+near+me";
+      } else if (type === 'stroke_heart') {
+        // ค้นหา ศูนย์สโตรก/หัวใจ 24 ชม.
+        query = "comprehensive+stroke+center+heart+hospital+24+hours+near+me";
       }
 
-      updateNearestCheckpoints(lat, lng);
-      updateWeatherNarrative(lat, lng, labelText);
-      setUpdatedTime();
-    }
-
-    function getCurrentLocation() {
-      if (!navigator.geolocation) {
-        alert("อุปกรณ์ของท่านไม่รองรับระบบ GPS โปรดกดปุ่ม 'เปิด Google Maps นำทางจริง' แทน");
-        return;
-      }
-      document.getElementById('start-label').innerText = "กำลังค้นหาพิกัด GPS...";
-      navigator.geolocation.getCurrentPosition(
-        function (pos) {
-          updateRoute(pos.coords.latitude, pos.coords.longitude, "พิกัดปัจจุบัน (จุดเกิดเหตุ)");
-        },
-        function (err) {
-          let msg = "ไม่สามารถดึงตำแหน่ง GPS ได้ กรุณากดปุ่ม 'เปิด Google Maps นำทางจริง' หรือเลือกจุดบนแผนที่แทน";
-          if (err.code === 1) msg = "GPS ถูกบล็อกสิทธิ์ (มักเกิดจากเปิดผ่านแอป Facebook/LINE) กรุณากดปุ่ม 'เปิดในเบราว์เซอร์ทันที' ด้านบนสุด";
-          alert(msg);
-          document.getElementById('start-label').innerText = "เลือกจุดบนแผนที่";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    }
-
-    function setPresetLocation(lat, lng, name) {
-      updateRoute(lat, lng, name);
-    }
-
-    map.on('click', function(e) {
-      updateRoute(e.latlng.lat, e.latlng.lng, "จุดที่เลือกบนแผนที่");
-    });
-
-    function setVehicle(type) {
-      const btnSmall = document.getElementById('btn-small');
-      const btnSuv = document.getElementById('btn-suv');
-      const statusBox = document.getElementById('status-box');
-      if (type === 'small') {
-        btnSmall.className = "p-2.5 border-2 border-sky-600 bg-sky-50 font-bold rounded-lg text-sky-900 text-left";
-        btnSuv.className = "p-2.5 border border-slate-200 bg-white font-medium rounded-lg text-slate-700 text-left";
-        statusBox.innerHTML = '<span class="text-base">⚠️</span><div><strong>คำแนะนำ (รถเล็ก):</strong> ทนน้ำได้ไม่เกิน 15 ซม. ดูสรุปสภาพฝนด้านล่างก่อนออกเดินทางเสมอ</div>';
+      // ถ้าอุปกรณ์รองรับ Geolocation ให้พยายามดึงพิกัดเพื่อความแม่นยำสูงสุด
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(pos) {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            // เปิด Google Maps แบบเจาะจงพิกัดปัจจุบัน
+            window.open(`https://www.google.com/maps/search/${query}/@${lat},${lng},13z`, '_blank');
+          },
+          function(err) {
+            // หากดึงพิกัดไม่ได้ ให้ใช้ Near me intent ปกติ
+            window.open(`https://www.google.com/maps/search/${query}`, '_blank');
+          },
+          { timeout: 5000, enableHighAccuracy: true }
+        );
       } else {
-        btnSuv.className = "p-2.5 border-2 border-sky-600 bg-sky-50 font-bold rounded-lg text-sky-900 text-left";
-        btnSmall.className = "p-2.5 border border-slate-200 bg-white font-medium rounded-lg text-slate-700 text-left";
-        statusBox.innerHTML = '<span class="text-base">✅</span><div><strong>คำแนะนำ (SUV/รถยกสูง):</strong> ทนน้ำได้ 25–35 ซม. ยังควรดูสรุปสภาพฝนก่อนออกเดินทาง</div>';
+        window.open(`https://www.google.com/maps/search/${query}`, '_blank');
       }
     }
-
-    function refreshAll() {
-      loadRainRadar();
-      updateRoute(currentStart[0], currentStart[1], currentLabel);
-    }
-
-    loadRainRadar();
-    updateRoute(13.8388, 100.5509, "ตลาดบองมาร์เช่ มาร์เก็ตพาร์ค");
   </script>
 </body>
 </html>
